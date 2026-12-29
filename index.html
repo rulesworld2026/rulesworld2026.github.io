@@ -7,34 +7,35 @@
 <style>
 :root{--bg:#080b10;--panel:#10161e;--panel2:#151d27;--line:#243040;--txt:#cbd5e1;--dim:#778394;--gold:#b8942e;--red:#d64545;--green:#3f9d68;--blue:#4a86c9;}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px}
 button{font-family:inherit}
-#app{height:100dvh;display:flex;flex-direction:column}
-header{flex:0 0 38px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);background:#0a0f15}
-.brand{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:13px;white-space:nowrap}
-nav{display:flex;gap:5px;margin-left:6px}
-nav button,.mini{background:none;border:1px solid var(--line);color:var(--dim);padding:4px 10px;border-radius:4px;font-size:11.5px;cursor:pointer}
+#app{width:100vw;height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+body.force-landscape #app{
+  position:fixed;top:50%;left:50%;
+  width:100dvh;height:100vw;
+  transform:translate(-50%,-50%) rotate(90deg);
+  transform-origin:center center;
+}
+header{flex:0 0 36px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);background:#0a0f15;overflow:hidden}
+.brand{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:12.5px;white-space:nowrap}
+nav{display:flex;gap:5px;margin-left:4px}
+nav button,.mini{background:none;border:1px solid var(--line);color:var(--dim);padding:4px 10px;border-radius:4px;font-size:11.5px;cursor:pointer;white-space:nowrap}
 nav button.on{color:var(--gold);border-color:var(--gold)}
 .head-actions{margin-left:auto;display:flex;gap:5px}
-.mini{color:var(--gold);border-color:#3c3420}
-main{flex:1;min-height:0;padding:7px;overflow:hidden}
+.mini{color:var(--gold);border-color:#4a3d1c;background:#17140c}
+main{flex:1;min-height:0;padding:7px;overflow:hidden;position:relative}
 .view{height:100%;display:none}
 .view.on{display:block}
 
-/* 横屏提示 */
-#rotateTip{display:none;position:fixed;inset:0;z-index:999;background:#05080c;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}
-#rotateTip .ico{font-size:56px;color:var(--gold);margin-bottom:10px;animation:rot 1.8s infinite}
-#rotateTip h2{font-size:18px;margin-bottom:8px;color:var(--gold)}
-#rotateTip p{color:var(--dim);margin-bottom:18px;font-size:13px}
-@keyframes rot{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
-@media (orientation:portrait) and (max-width:900px){
-  body:not(.skip-rotate) #rotateTip{display:flex}
-}
+/* 提示条（不遮挡） */
+#tipBar{display:none;position:absolute;top:0;left:0;right:0;z-index:20;background:#1a1508;border-bottom:1px solid #5a4a20;padding:6px 10px;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#e5d39a}
+#tipBar button{background:var(--gold);color:#0a0d12;border:none;padding:5px 12px;border-radius:4px;font-weight:700;font-size:11.5px}
+#tipBar .close{background:none;color:var(--dim);border:1px solid var(--line);font-weight:400;padding:4px 8px}
 
 /* 设定集 */
 #wiki.view.on{display:grid;grid-template-columns:150px 1fr;gap:10px;height:100%}
 #wikiNav{overflow-y:auto;border-right:1px solid var(--line);padding-right:6px}
-#wikiNav a{display:block;padding:7px 8px;color:var(--dim);font-size:12px;border-left:2px solid transparent;cursor:pointer;border-radius:0 4px 4px 0}
+#wikiNav a{display:block;padding:7px 8px;color:var(--dim);font-size:12px;border-left:2px solid transparent;cursor:pointer}
 #wikiNav a.on{color:var(--gold);border-color:var(--gold);background:#121a24}
 #wikiBody{overflow-y:auto;padding-right:6px;font-size:12.5px;line-height:1.75}
 #wikiBody h2{color:var(--gold);font-size:16px;margin-bottom:8px}
@@ -43,12 +44,12 @@ main{flex:1;min-height:0;padding:7px;overflow:hidden}
 #wikiBody li{margin:0 0 4px 18px}
 .tag{display:inline-block;background:#182231;color:var(--gold);padding:1px 6px;border-radius:3px;font-size:11px;margin:0 3px 4px 0}
 
-/* 沙盘创建 */
-#simSetup{height:100%;display:flex;align-items:center;justify-content:center}
-.setup-card{width:min(680px,95%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+/* 创建角色 */
+#simSetup{height:100%;display:flex;align-items:center;justify-content:center;overflow:auto}
+.setup-card{width:min(660px,96%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
 .setup-card h2{color:var(--gold);font-size:16px;margin-bottom:4px}
 .setup-card .sub{color:var(--dim);font-size:11.5px;margin-bottom:12px}
-.form-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.form-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
 label{display:block;font-size:10.5px;color:var(--dim);margin-bottom:3px}
 input,select{width:100%;background:#18212c;border:1px solid var(--line);color:var(--txt);padding:7px 8px;border-radius:4px;font-size:12px;outline:none}
 .btn{background:var(--gold);color:#0a0d12;border:none;padding:8px 18px;border-radius:4px;font-weight:700;font-size:12.5px;cursor:pointer}
@@ -57,94 +58,75 @@ input,select{width:100%;background:#18212c;border:1px solid var(--line);color:va
 .btn.small{padding:4px 9px;font-size:11px}
 
 /* 沙盘主界面 */
-#simGame{height:100%;display:none;grid-template-columns:168px 1fr 188px;gap:7px}
+#simGame{height:100%;display:none;grid-template-columns:156px 1fr 176px;gap:6px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 .char-panel{padding:8px;overflow-y:auto}
 .char-title{color:var(--gold);font-size:12.5px;font-weight:700;line-height:1.4;margin-bottom:2px}
 .char-sub{color:var(--dim);font-size:10.5px;margin-bottom:8px}
-.bar-row{display:grid;grid-template-columns:44px 1fr 26px;align-items:center;gap:4px;margin-bottom:5px;font-size:10.5px}
+.bar-row{display:grid;grid-template-columns:42px 1fr 24px;align-items:center;gap:4px;margin-bottom:5px;font-size:10.5px}
 .bar-row span{color:var(--dim)}
 .bar-row b{text-align:right;color:var(--txt);font-size:11px}
 .bar{height:6px;background:#1d2733;border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:3px;transition:width .25s}
-.bar.rev i{background:var(--red);box-shadow:0 0 6px rgba(214,69,69,.7)}
 .char-meta{margin-top:8px;padding-top:7px;border-top:1px dashed #223040;font-size:10.5px;color:var(--dim);line-height:1.7}
 .char-meta b{color:var(--gold)}
 .char-panel .btn.ghost{width:100%;margin-top:8px;padding:4px}
 
-.stage-panel{padding:7px;gap:6px}
-#locBar{display:flex;gap:4px;overflow-x:auto;flex:0 0 auto;padding-bottom:1px}
-.loc-btn{flex:1;min-width:62px;background:#141d27;border:1px solid var(--line);color:var(--dim);border-radius:4px;padding:4px 4px;font-size:10.5px;cursor:pointer;white-space:nowrap;text-align:center}
+.stage-panel{padding:6px;gap:5px}
+#locBar{display:flex;gap:4px;overflow-x:auto;flex:0 0 auto}
+.loc-btn{flex:1;min-width:60px;background:#141d27;border:1px solid var(--line);color:var(--dim);border-radius:4px;padding:4px 3px;font-size:10px;cursor:pointer;text-align:center;white-space:nowrap}
 .loc-btn.active{color:var(--gold);border-color:var(--gold);background:#1a2229}
-.loc-btn b{display:block;font-size:11px}
-.loc-btn small{font-size:9px;opacity:.75}
+.loc-btn b{display:block;font-size:10.5px}
+.loc-btn small{font-size:8.8px;opacity:.75}
 
-#sceneBox{flex:1;min-height:0;display:grid;grid-template-columns:98px 1fr;gap:8px;background:linear-gradient(160deg,#0d141c,#101821);border:1px solid var(--line);border-radius:6px;padding:8px;overflow:hidden;position:relative}
-#sceneBox::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+#sceneBox{flex:1;min-height:0;display:grid;grid-template-columns:88px 1fr;gap:7px;background:linear-gradient(160deg,#0d141c,#101821);border:1px solid var(--line);border-radius:6px;padding:7px;overflow:hidden}
 .ghost-box{display:flex;align-items:center;justify-content:center;position:relative;border-right:1px dashed #223040;padding-right:4px}
-.ghost-svg{width:100%;max-height:140px;filter:drop-shadow(0 0 9px rgba(214,69,69,.5));animation:flick 2.8s infinite}
+.ghost-svg{width:100%;max-height:130px;filter:drop-shadow(0 0 9px rgba(214,69,69,.5));animation:flick 2.8s infinite}
 @keyframes flick{0%,100%{opacity:.92}45%{opacity:.85}48%{opacity:.25}52%{opacity:.88}80%{opacity:.6}}
-.ghost-tag{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:9.5px;color:var(--dim)}
-.scene-text{overflow-y:auto;font-size:11.5px;line-height:1.65;padding-right:4px}
-.scene-title{color:var(--red);font-weight:700;font-size:12.5px;margin-bottom:3px}
+.ghost-tag{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:9px;color:var(--dim)}
+.scene-text{overflow-y:auto;font-size:11px;line-height:1.6;padding-right:3px}
+.scene-title{color:var(--red);font-weight:700;font-size:12px;margin-bottom:3px}
 .clue-line{margin-bottom:4px}
 .clue-line b{color:var(--gold)}
-.law-box{margin-top:5px;padding:5px 7px;border-radius:4px;background:#151f2a;border-left:2px solid var(--gold);font-size:11px}
+.law-box{margin-top:5px;padding:5px 7px;border-radius:4px;background:#151f2a;border-left:2px solid var(--gold);font-size:10.5px}
 .law-box.known{border-color:var(--green);color:#d8f3e3}
-.map-intro{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--dim);font-size:11.5px;line-height:1.8;padding:8px}
-.map-intro b{color:var(--gold);font-size:13px}
+.map-intro{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--dim);font-size:11px;line-height:1.75;padding:8px}
+.map-intro b{color:var(--gold);font-size:12.5px}
 
 #actions{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
-.act-btn{background:#16212d;border:1px solid #2b3b4e;color:var(--txt);border-radius:4px;padding:5px 6px;font-size:11px;cursor:pointer;text-align:left;line-height:1.35}
-.act-btn b{color:var(--gold);font-size:11px}
-.act-btn small{display:block;color:var(--dim);font-size:9.5px}
-.act-btn:disabled{opacity:.4;cursor:not-allowed}
+.act-btn{background:#16212d;border:1px solid #2b3b4e;color:var(--txt);border-radius:4px;padding:5px 6px;font-size:10.5px;cursor:pointer;text-align:left;line-height:1.3}
+.act-btn b{color:var(--gold);font-size:10.8px}
+.act-btn small{display:block;color:var(--dim);font-size:9.2px}
+.act-btn:disabled{opacity:.4}
 .act-btn.gold{border-color:#5a4a20}
 .act-btn.red{border-color:#5c2a2a}
 
-.side-panel{padding:7px;gap:6px}
-.side-box{flex:1;min-height:0;display:flex;flex-direction:column;background:#0d141c;border:1px solid var(--line);border-radius:5px;padding:6px;overflow:hidden}
-.side-title{font-size:10.5px;color:var(--gold);letter-spacing:1px;margin-bottom:4px;flex:0 0 auto}
-.note-list,.log-list{overflow-y:auto;font-size:10.5px;line-height:1.6;flex:1;min-height:0}
-.note-item{padding:3px 0;border-bottom:1px dashed #1e2a36;color:#cdd7e3}
-.log-item{padding:2px 0;border-bottom:1px dashed #1a242f;color:var(--dim);font-family:ui-monospace,monospace;font-size:9.8px}
+.side-panel{padding:6px;gap:5px}
+.side-box{flex:1;min-height:0;display:flex;flex-direction:column;background:#0d141c;border:1px solid var(--line);border-radius:5px;padding:5px;overflow:hidden}
+.side-title{font-size:10px;color:var(--gold);letter-spacing:1px;margin-bottom:3px;flex:0 0 auto}
+.note-list,.log-list{overflow-y:auto;font-size:10px;line-height:1.55;flex:1;min-height:0}
+.note-item{padding:2px 0;border-bottom:1px dashed #1e2a36;color:#cdd7e3}
+.log-item{padding:2px 0;border-bottom:1px dashed #1a242f;color:var(--dim);font-family:ui-monospace,monospace;font-size:9.3px}
 .log-item.warn{color:#e3a5a5}
 .log-item.good{color:#9bd6b3}
 
 /* 死亡弹窗 */
 .modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(3,5,8,.88);align-items:center;justify-content:center;padding:16px}
 .modal.on{display:flex}
-.modal-card{width:min(520px,94%);background:#111821;border:1px solid #4a2c2c;border-radius:8px;padding:16px 18px}
-.modal-card h2{color:var(--red);font-size:17px;margin-bottom:6px}
-.modal-card p{font-size:12px;line-height:1.7;margin-bottom:8px}
+.modal-card{width:min(500px,94%);background:#111821;border:1px solid #4a2c2c;border-radius:8px;padding:16px 18px}
+.modal-card h2{color:var(--red);font-size:16px;margin-bottom:6px}
+.modal-card p{font-size:11.5px;line-height:1.7;margin-bottom:8px}
 .modal-card .row{display:flex;gap:6px;margin:10px 0}
 .modal-card .row input{flex:1}
-@media (max-width:760px){
-  #simGame{grid-template-columns:150px 1fr 170px;gap:5px}
-  main{padding:5px}
-  .brand{font-size:11.5px;letter-spacing:1px}
-  #sceneBox{grid-template-columns:82px 1fr;padding:6px;gap:5px}
-  .act-btn{padding:4px 5px;font-size:10.5px}
-}
-@media (max-height:380px){
-  header{flex-basis:33px}
-  main{padding:4px}
-  .char-panel{padding:6px}
-  .stage-panel{padding:5px;gap:4px}
-  .side-panel{padding:5px;gap:4px}
-  .bar-row{margin-bottom:3px}
+
+/* 竖屏未旋转时 */
+body:not(.force-landscape) .portrait-hint{display:flex}
+@media (max-width:760px) and (not (min-width:900px)){
+  body:not(.force-landscape) #simGame{grid-template-columns:130px 1fr 140px}
 }
 </style>
 </head>
 <body>
-
-<div id="rotateTip">
-  <div class="ico">📱</div>
-  <h2>请横屏进入规则世界</h2>
-  <p>横屏后是完整沙盘界面：角色状态 / 鬼域现场 / 规则笔记与日志</p>
-  <button class="btn" onclick="enterLandscape()">一键横屏全屏</button>
-  <button class="btn ghost" style="margin-top:8px" onclick="document.body.classList.add('skip-rotate')">仍要竖屏</button>
-</div>
 
 <div id="app">
   <header>
@@ -154,11 +136,19 @@ input,select{width:100%;background:#18212c;border:1px solid var(--line);color:va
       <button id="tab-sim" onclick="show('sim')">沙盘模拟</button>
     </nav>
     <div class="head-actions">
-      <button class="mini" onclick="enterLandscape()">横屏全屏</button>
+      <button class="mini" id="rotateBtn" onclick="toggleLandscape()">🔄 横屏模式</button>
     </div>
   </header>
 
   <main>
+    <div id="tipBar">
+      <span>建议横屏玩：点右侧按钮直接旋转成横屏（不用开手机自动旋转）</span>
+      <div style="display:flex;gap:6px">
+        <button onclick="toggleLandscape(true)">立即横屏</button>
+        <button class="close" onclick="document.getElementById('tipBar').style.display='none'">关闭</button>
+      </div>
+    </div>
+
     <!-- 设定集 -->
     <section id="wiki" class="view on">
       <aside id="wikiNav"></aside>
@@ -170,7 +160,7 @@ input,select{width:100%;background:#18212c;border:1px solid var(--line);color:va
       <div id="simSetup">
         <div class="setup-card">
           <h2>创建角色 · 踏入规则世界</h2>
-          <p class="sub">出身决定起点资源，但命要靠自己走。进入街区后，每处地点都会遇到一只鬼和它的杀人规律。</p>
+          <p class="sub">出身决定起点资源。进入街区后，每处地点都会生成一只鬼、一条表面线索和一条隐藏杀人规律。</p>
           <div class="form-row">
             <div>
               <label>姓名</label>
@@ -200,7 +190,7 @@ input,select{width:100%;background:#18212c;border:1px solid var(--line);color:va
               </select>
             </div>
           </div>
-          <button class="btn" onclick="startGame()">进入横屏沙盘</button>
+          <button class="btn" onclick="startGame()">进入沙盘</button>
         </div>
       </div>
 
@@ -250,7 +240,23 @@ input,select{width:100%;background:#18212c;border:1px solid var(--line);color:va
 </div>
 
 <script>
-/* ============ 设定集 ============ */
+/* 横屏切换：纯 CSS 旋转，不依赖系统旋转 */
+function toggleLandscape(forceOn){
+  const isOn=document.body.classList.contains('force-landscape');
+  if(forceOn===true || !isOn){
+    document.body.classList.add('force-landscape');
+    document.getElementById('rotateBtn').textContent='↩ 恢复竖屏';
+    document.getElementById('tipBar').style.display='none';
+  }else{
+    document.body.classList.remove('force-landscape');
+    document.getElementById('rotateBtn').textContent='🔄 横屏模式';
+  }
+}
+if(window.innerHeight>window.innerWidth){
+  setTimeout(()=>{document.getElementById('tipBar').style.display='flex';},300);
+}
+
+/* 设定集 */
 const WIKI=[
 {title:'核心铁律',html:`<p>整部作品的根基，只有三条。违反其中任何一条，普通人的命就不再是自己的。</p>
 <h3>① 鬼无法被杀死</h3><p>物理、火焰、爆炸、符咒、法事均无效。粉碎、烧灰、碾成肉泥，它也会重新出现。</p>
@@ -319,19 +325,7 @@ function pick(i){
   document.getElementById('wikiBody').innerHTML=`<h2>${WIKI[i].title}</h2>${WIKI[i].html}`;
 }
 
-/* ============ 横屏 ============ */
-function enterLandscape(){
-  document.body.classList.add('skip-rotate');
-  const el=document.documentElement;
-  if(el.requestFullscreen){ el.requestFullscreen().catch(()=>{}); }
-  setTimeout(()=>{
-    if(screen.orientation&&screen.orientation.lock){
-      screen.orientation.lock('landscape').catch(()=>{});
-    }
-  },350);
-}
-
-/* ============ 沙盘数据 ============ */
+/* 沙盘数据 */
 const LOCS=[
   {id:'street',name:'老街巷口',icon:'🏮',risk:1,tip:'日常规矩'},
   {id:'hospital',name:'第三医院',icon:'🏥',risk:2,tip:'夜班走廊'},
@@ -345,19 +339,19 @@ const GHOSTS=[
   {name:'无脸住户',clues:['邻居总在同一时间倒垃圾','他家门牌数字缺了一角'],laws:['不可直视其脸部空白','不可替他签收任何包裹','电梯里不可站在他正前方']},
   {name:'夜班脚步声',clues:['走廊尽头多出一双湿脚印','值班表上多了一个名字'],laws:['不可在熄灯后数脚步','不可穿红鞋走过值班室','听到第四声脚步必须停住']},
   {name:'吊灯影',clues:['灯灭后天花板多出一团黑影','灯泡温度异常冰冷'],laws:['不可在灯灭时抬头','不可让影子脱离脚下','不可用打火机照明']},
-  {name:'十三层电梯',clues:['楼层按钮多出十三','电梯镜面有裂痕'],laws:['不可按十三层按钮','电梯停稳后不可抢先出','不可在电梯里说“到了”']}
+  {name:'十三层电梯',clues:['楼层按钮多出十三','电梯镜面有裂痕'],laws:['不可按十三层按钮','电梯停稳后不可抢先出','不可在电梯里说到了']}
 ];
 const ORIGINS={
-  '普通学生':{规则理解:30,平衡:10,黄金:15,体力:85,鬼复苏:5,desc:'学得快，起点普通'},
-  '上班族':{规则理解:22,平衡:10,黄金:25,体力:75,鬼复苏:5,desc:'资源稍稳，命很脆'},
-  '医生护士':{规则理解:32,平衡:10,黄金:20,体力:75,鬼复苏:8,desc:'熟悉异常体征'},
-  '黄金家庭':{规则理解:18,平衡:12,黄金:55,体力:75,鬼复苏:10,desc:'有黄金，也容易被盯上'},
-  '幸存者旁支':{规则理解:28,平衡:18,黄金:20,体力:80,鬼复苏:18,desc:'祖辈见过鬼，体内有旧账'},
-  '组织相关':{规则理解:30,平衡:15,黄金:30,体力:80,鬼复苏:12,desc:'知道流程，也知道代价'},
-  '孤儿/善堂':{规则理解:20,平衡:12,黄金:10,体力:90,鬼复苏:5,desc:'命硬，什么都没有'},
-  '规则学徒':{规则理解:42,平衡:12,黄金:20,体力:70,鬼复苏:8,desc:'熟悉规律，身体偏弱'},
-  '快递骑手':{规则理解:20,平衡:10,黄金:18,体力:95,鬼复苏:5,desc:'跑遍街区，体力最好'},
-  '正行商家':{规则理解:22,平衡:10,黄金:40,体力:80,鬼复苏:8,desc:'会用黄金换命'}
+  '普通学生':{规则理解:30,平衡:10,黄金:15,体力:85,鬼复苏:5},
+  '上班族':{规则理解:22,平衡:10,黄金:25,体力:75,鬼复苏:5},
+  '医生护士':{规则理解:32,平衡:10,黄金:20,体力:75,鬼复苏:8},
+  '黄金家庭':{规则理解:18,平衡:12,黄金:55,体力:75,鬼复苏:10},
+  '幸存者旁支':{规则理解:28,平衡:18,黄金:20,体力:80,鬼复苏:18},
+  '组织相关':{规则理解:30,平衡:15,黄金:30,体力:80,鬼复苏:12},
+  '孤儿/善堂':{规则理解:20,平衡:12,黄金:10,体力:90,鬼复苏:5},
+  '规则学徒':{规则理解:42,平衡:12,黄金:20,体力:70,鬼复苏:8},
+  '快递骑手':{规则理解:20,平衡:10,黄金:18,体力:95,鬼复苏:5},
+  '正行商家':{规则理解:22,平衡:10,黄金:40,体力:80,鬼复苏:8}
 };
 
 let G=null, scene=null, lastGhost='';
@@ -369,11 +363,9 @@ function startGame(){
   const origin=document.getElementById('originSelect').value;
   const era=document.getElementById('eraSelect').value;
   const o=ORIGINS[origin];
-  G={
-    name,origin,era,gen:1,turn:0,sealed:0,alive:true,achieved:false,
+  G={name,origin,era,gen:1,turn:0,sealed:0,alive:true,achieved:false,
     stats:{规则理解:o.规则理解,平衡:o.平衡,黄金:o.黄金,体力:o.体力,鬼复苏:o.鬼复苏},
-    notes:[],log:[]
-  };
+    notes:[],log:[]};
   scene=null; lastGhost='';
   document.getElementById('simSetup').style.display='none';
   document.getElementById('simGame').style.display='grid';
@@ -397,17 +389,14 @@ function clampStats(){
   G.stats.鬼复苏=clamp(Math.round(G.stats.鬼复苏),0,100);
 }
 function hasNote(g,l){ return G.notes.includes(g+'｜'+l); }
-function addNote(g,l){
-  const key=g+'｜'+l;
-  if(!G.notes.includes(key)) G.notes.push(key);
-}
+function addNote(g,l){ const key=g+'｜'+l; if(!G.notes.includes(key)) G.notes.push(key); }
 function eraMod(){ return G.era==='复苏初期'?-1:G.era==='规则常态'?1:0; }
 
 function enterLoc(id){
   if(!G||!G.alive) return;
   if(scene&&!scene.resolved){
     G.stats.鬼复苏+=4;
-    addLog(`你丢下【${scene.loc.name}】的现场退回街区，鬼复苏+4。`,'warn');
+    addLog(`丢下【${scene.loc.name}】现场撤退，鬼复苏+4。`,'warn');
     clampStats();
     if(checkDeath()) return;
   }
@@ -421,3 +410,11 @@ function enterLoc(id){
   G.turn++;
   scene={loc,ghost,law,surface,danger,known:hasNote(ghost.name,law),resolved:false};
   addLog(`进入【${loc.name}】，遭遇「${ghost.name}」（危险${danger}）。`);
+  renderAll();
+}
+function leaveResolved(){ scene=null; renderAll(); }
+
+function insightChance(){ return scene?clamp(30+G.stats.规则理解*0.75-scene.danger*6,10,96):0; }
+function obeyChance(){ if(!scene) return 0; return scene.known?94:clamp(12+G.stats.规则理解*0.4-scene.danger*5,5,68); }
+function goldCost(){ return scene?10+scene.danger*3:0; }
+function goldChance(){ re
