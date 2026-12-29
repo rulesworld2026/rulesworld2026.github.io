@@ -2,17 +2,19 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
 <title>神秘复苏 · 规则沙盘</title>
 <style>
 :root{--bg:#080b10;--panel:#10161e;--line:#243040;--txt:#cbd5e1;--dim:#778394;--gold:#b8942e;--red:#d64545;--green:#3f9d68;--blue:#4a86c9}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:system-ui,"PingFang SC",sans-serif;font-size:13px}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:system-ui,"PingFang SC",sans-serif;font-size:12.5px}
 button{font-family:inherit}
 #app{width:100vw;height:100dvh;display:flex;flex-direction:column}
 header{flex:0 0 36px;display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid var(--line);background:#0a0f15;overflow:hidden}
+@media (orientation:landscape) and (max-height:520px){
+  header{padding-left:88px;padding-right:88px}
+}
 .brand{color:var(--gold);font-weight:700;letter-spacing:1px;font-size:12px;white-space:nowrap}
 nav{display:flex;gap:4px}
 nav button,.mini{background:none;border:1px solid var(--line);color:var(--dim);padding:4px 9px;border-radius:4px;font-size:11px;cursor:pointer;white-space:nowrap}
@@ -21,7 +23,7 @@ nav button.on{color:var(--gold);border-color:var(--gold)}
 .mini{color:var(--gold);border-color:#4a3d1c;background:#17140c}
 main{flex:1;min-height:0;padding:6px;overflow:hidden}
 .view{height:100%;display:none}.view.on{display:block}
-#wiki.view.on{display:grid;grid-template-columns:140px 1fr;gap:8px;height:100%}
+#wiki.view.on{display:grid;grid-template-columns:136px 1fr;gap:8px;height:100%}
 #wikiNav{overflow-y:auto;border-right:1px solid var(--line);padding-right:5px}
 #wikiNav a{display:block;padding:6px 7px;color:var(--dim);font-size:11.5px;border-left:2px solid transparent;cursor:pointer}
 #wikiNav a.on{color:var(--gold);border-color:var(--gold);background:#121a24}
@@ -57,6 +59,9 @@ input,select{width:100%;background:#18212c;border:1px solid var(--line);color:va
 .loc-btn{flex:1;min-width:58px;background:#141d27;border:1px solid var(--line);color:var(--dim);border-radius:4px;padding:4px 2px;font-size:9.5px;cursor:pointer;text-align:center;white-space:nowrap}
 .loc-btn.active{color:var(--gold);border-color:var(--gold)}
 .loc-btn b{display:block;font-size:10px}
+#serviceBar{flex:0 0 auto;display:flex;gap:4px;flex-wrap:wrap}
+.srv-btn{background:#17140c;border:1px solid #4a3d1c;color:var(--gold);border-radius:4px;padding:3px 7px;font-size:9.8px;cursor:pointer}
+.srv-btn.blue{border-color:#2b4c6b;color:#9cc6ee;background:#101a24}
 #sceneBox{flex:1;min-height:0;display:grid;grid-template-columns:84px 1fr;gap:6px;background:#0d141c;border:1px solid var(--line);border-radius:6px;padding:6px;overflow:hidden}
 .ghost-box{display:flex;align-items:center;justify-content:center;position:relative;border-right:1px dashed #223040}
 .ghost-tag{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:8.5px;color:var(--dim)}
@@ -65,13 +70,16 @@ input,select{width:100%;background:#18212c;border:1px solid var(--line);color:va
 .clue-line b{color:var(--gold)}
 .law-box{margin-top:4px;padding:4px 6px;border-radius:4px;background:#151f2a;border-left:2px solid var(--gold);font-size:10px}
 .law-box.known{border-color:var(--green);color:#d8f3e3}
+.law-options{display:flex;flex-direction:column;gap:3px;margin-top:4px}
+.law-btn{background:#141e29;border:1px solid #2b3b4e;color:var(--txt);border-radius:4px;padding:4px 6px;font-size:10px;text-align:left;cursor:pointer}
+.law-btn.bad{border-color:#3a2323;color:#6d4c4c;text-decoration:line-through}
+.law-btn:disabled{opacity:.55}
 .map-intro{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--dim);font-size:10.5px;line-height:1.7;padding:6px}
 .map-intro b{color:var(--gold);font-size:12px}
 #actions{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
 .act-btn{background:#16212d;border:1px solid #2b3b4e;color:var(--txt);border-radius:4px;padding:4px 5px;font-size:10px;cursor:pointer;text-align:left;line-height:1.3}
 .act-btn b{color:var(--gold);font-size:10.5px}
 .act-btn small{display:block;color:var(--dim);font-size:8.8px}
-.act-btn:disabled{opacity:.4}
 .act-btn.gold{border-color:#5a4a20}
 .act-btn.red{border-color:#5c2a2a}
 .side-panel{padding:5px;gap:4px}
@@ -89,9 +97,7 @@ input,select{width:100%;background:#18212c;border:1px solid var(--line);color:va
 .modal-card p{font-size:11px;line-height:1.6;margin-bottom:6px}
 .modal-card .row{display:flex;gap:5px;margin:8px 0}
 .modal-card .row input{flex:1}
-@media (orientation:portrait) and (max-width:800px){
-  #simGame{grid-template-columns:120px 1fr 130px}
-}
+@media (orientation:portrait) and (max-width:800px){#simGame{grid-template-columns:120px 1fr 130px}}
 </style>
 </head>
 <body>
@@ -115,7 +121,7 @@ input,select{width:100%;background:#18212c;border:1px solid var(--line);color:va
       <div id="simSetup">
         <div class="setup-card">
           <h2>创建角色 · 踏入规则世界</h2>
-          <p class="sub">出身决定起点。进入街区后，每个地点会遇到一只鬼、一条表面线索和一条隐藏杀人规律。</p>
+          <p class="sub">地点绑定专属鬼；每只鬼有表面线索和隐藏杀人规律。推断正确规律再撤离，游戏自动存档。</p>
           <div class="form-row">
             <div><label>姓名</label><input id="nameInput" placeholder="例：陈默"></div>
             <div><label>年代</label><select id="eraSelect"><option>复苏初期</option><option>复苏高峰</option><option>规则常态</option></select></div>
@@ -134,6 +140,7 @@ input,select{width:100%;background:#18212c;border:1px solid var(--line);color:va
         </aside>
         <section class="panel stage-panel">
           <div id="locBar"></div>
+          <div id="serviceBar"></div>
           <div id="sceneBox"></div>
           <div id="actions"></div>
         </section>
@@ -160,6 +167,7 @@ function goFullscreen(){
   if(!document.fullscreenElement&&el.requestFullscreen) el.requestFullscreen().catch(()=>{});
   if(screen.orientation&&screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{});
 }
+const SAVE_KEY='guiyu_sandbox_v5';
 const WIKI=[
 {title:'核心铁律',html:'<p>整部作品的根基只有三条：违反任何一条，命就不再是自己的。</p><h3>① 鬼无法被杀死</h3><p>物理、火焰、爆炸、符咒均无效，粉碎烧灰也会重新出现。</p><h3>② 能对付鬼的只有鬼</h3><p>人类只能借用、驾驭、平衡、关押。</p><h3>③ 每只鬼都有固定触发条件和杀人规律</h3><p>洞察规律、不触发，是普通人活下来的唯一途径。</p><h3>黄金</h3><p>黄金可隔绝、关押鬼，但不伤害鬼，只切断灵异感知。</p><h3>驭鬼者代价</h3><p>使用力量会加速体内鬼复苏；完全复苏即死亡，变成新的鬼。</p>'},
 {title:'年代系统',html:'<h3>复苏初期</h3><p>规则事件零星出现，多数人当作都市传说，第一批驭鬼者出现。</p><h3>复苏高峰</h3><p>事件频发，组织正式运作，黄金成为战略物资。</p><h3>规则常态</h3><p>规则成为生活一部分，普通人学会不触发的生存方式。</p>'},
@@ -172,27 +180,28 @@ const WIKI=[
 {title:'本事与禁忌',html:'<p>本事：规则洞察、平衡驾驭、关押黄金、嘴皮子、心眼、暗门本事。</p><p>禁忌：故意扩散规则、出卖同门、破坏关押、吃空配额、杀讲数的人。后果：逐出、关押、全城通缉、被对家收尸、被自家人放任复苏。</p>'}
 ];
 const LOCS=[
-{id:'street',name:'老街巷口',icon:'🏮',risk:1,tip:'日常规矩'},
-{id:'hospital',name:'第三医院',icon:'🏥',risk:2,tip:'夜班走廊'},
-{id:'black',name:'地下黑市',icon:'🪙',risk:2,tip:'黄金交易'},
-{id:'org',name:'组织外勤',icon:'📁',risk:3,tip:'官方流程'},
-{id:'vault',name:'黄金关押所',icon:'🔒',risk:4,tip:'容器裂隙'}
+{id:'street',name:'老街巷口',icon:'🏮',risk:1,tip:'日常规矩',ghosts:['knock','faceless']},
+{id:'hospital',name:'第三医院',icon:'🏥',risk:2,tip:'夜班走廊',ghosts:['steps','lamp','rouge']},
+{id:'black',name:'地下黑市',icon:'🪙',risk:2,tip:'黄金交易',ghosts:['mirror','faceless']},
+{id:'org',name:'组织外勤',icon:'📁',risk:3,tip:'官方流程',ghosts:['rouge','elev13']},
+{id:'vault',name:'黄金关押所',icon:'🔒',risk:4,tip:'容器裂隙',ghosts:['elev13','mirror','lamp']}
 ];
-const GHOSTS=[
-{name:'镜中人',clues:['镜中影子比你慢半拍','水汽凝结时镜面传出敲击声'],laws:['不可回头确认镜中影','不可在镜前闭眼超过三秒','不可让镜中人先移开视线']},
-{name:'敲门鬼',clues:['门外脚步停在第三阶','门缝下没有影子'],laws:['听见敲门不可应答','不可从猫眼向外看','敲门声停后十息内不可开门']},
-{name:'无脸住户',clues:['邻居总在同一时间倒垃圾','门牌数字缺了一角'],laws:['不可直视其脸部空白','不可替他签收包裹','电梯里不可站在他正前方']},
-{name:'夜班脚步声',clues:['走廊尽头多出一双湿脚印','值班表上多了一个名字'],laws:['不可在熄灯后数脚步','不可穿红鞋走过值班室','听到第四声脚步必须停住']},
-{name:'吊灯影',clues:['灯灭后天花板多出黑影','灯泡温度异常冰冷'],laws:['不可在灯灭时抬头','不可让影子脱离脚下','不可用打火机照明']},
-{name:'十三层电梯',clues:['楼层按钮多出十三','电梯镜面有裂痕'],laws:['不可按十三层按钮','电梯停稳后不可抢先出','不可在电梯里说到了']}
-];
+const GHOSTS={
+knock:{name:'敲门鬼',clues:['门外脚步停在第三阶','门缝下没有影子'],laws:['听见敲门不可应答','不可从猫眼向外看','敲门声停后十息内不可开门']},
+faceless:{name:'无脸住户',clues:['邻居总在同一时间倒垃圾','门牌数字缺了一角'],laws:['不可直视其脸部空白','不可替他签收包裹','电梯里不可站在他正前方']},
+steps:{name:'夜班脚步声',clues:['走廊尽头多出一双湿脚印','值班表上多了一个名字'],laws:['不可在熄灯后数脚步','不可穿红鞋走过值班室','听到第四声脚步必须停住']},
+lamp:{name:'吊灯影',clues:['灯灭后天花板多出黑影','灯泡温度异常冰冷'],laws:['不可在灯灭时抬头','不可让影子脱离脚下','不可用打火机照明']},
+mirror:{name:'镜中人',clues:['镜中影子比你慢半拍','水汽凝结时镜面传出敲击声'],laws:['不可回头确认镜中影','不可在镜前闭眼超过三秒','不可让镜中人先移开视线']},
+elev13:{name:'十三层电梯',clues:['楼层按钮多出十三','电梯镜面有裂痕'],laws:['不可按十三层按钮','电梯停稳后不可抢先出','不可在电梯里说到了']},
+rouge:{name:'失控平衡者',clues:['胸口嵌着半截金色容器','影子在身后多出一条手臂'],laws:['不可直视其身后多出的手','不可触碰其金色容器','不可在其面前使用鬼力']}
+};
 const ORIGINS={
 '普通学生':{规则理解:30,平衡:10,黄金:15,体力:85,鬼复苏:5},
 '上班族':{规则理解:22,平衡:10,黄金:25,体力:75,鬼复苏:5},
 '医生护士':{规则理解:32,平衡:10,黄金:20,体力:75,鬼复苏:8},
 '黄金家庭':{规则理解:18,平衡:12,黄金:55,体力:75,鬼复苏:10},
-'幸存者旁支':{规则理解:28,平衡:18,黄金:20,体力:80,鬼复苏:18},
-'组织相关':{规则理解:30,平衡:15,黄金:30,体力:80,鬼复苏:12},
+'幸存者旁支':{规则理解:28,平衡:18,黄金:20,体力:80,鬼复苏:15},
+'组织相关':{规则理解:30,平衡:15,黄金:30,体力:80,鬼复苏:10},
 '孤儿/善堂':{规则理解:20,平衡:12,黄金:10,体力:90,鬼复苏:5},
 '规则学徒':{规则理解:42,平衡:12,黄金:20,体力:70,鬼复苏:8},
 '快递骑手':{规则理解:20,平衡:10,黄金:18,体力:95,鬼复苏:5},
@@ -201,59 +210,106 @@ const ORIGINS={
 let G=null,scene=null,lastGhost='';
 const rnd=n=>Math.floor(Math.random()*n)+1;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function eraMod(){return G.era==='复苏初期'?-1:G.era==='规则常态'?1:0}
 function addLog(msg,type=''){if(!G)return;G.log.unshift({msg,type});if(G.log.length>60)G.log.pop()}
 function clampStats(){['规则理解','平衡','体力'].forEach(k=>G.stats[k]=clamp(Math.round(G.stats[k]),0,100));G.stats.黄金=clamp(Math.round(G.stats.黄金),0,99);G.stats.鬼复苏=clamp(Math.round(G.stats.鬼复苏),0,100)}
-function hasNote(g,l){return G.notes.includes(g+'｜'+l)}
-function addNote(g,l){const k=g+'｜'+l;if(!G.notes.includes(k))G.notes.push(k)}
-function eraMod(){return G.era==='复苏初期'?-1:G.era==='规则常态'?1:0}
+function addNote(ghostName,law){const k=ghostName+'｜'+law;if(!G.notes.includes(k))G.notes.push(k)}
 function startGame(){
   const name=(document.getElementById('nameInput').value.trim())||'无名者';
   const origin=document.getElementById('originSelect').value;
   const era=document.getElementById('eraSelect').value;
   const o=ORIGINS[origin];
-  G={name,origin,era,gen:1,turn:0,sealed:0,alive:true,achieved:false,stats:{规则理解:o.规则理解,平衡:o.平衡,黄金:o.黄金,体力:o.体力,鬼复苏:o.鬼复苏},notes:[],log:[]};
+  G={name,origin,era,gen:1,turn:0,sealed:0,alive:true,achieved:false,containers:0,stats:{规则理解:o.规则理解,平衡:o.平衡,黄金:o.黄金,体力:o.体力,鬼复苏:o.鬼复苏},notes:[],log:[]};
   scene=null;lastGhost='';
   document.getElementById('simSetup').style.display='none';
   document.getElementById('simGame').style.display='grid';
   addLog(`【第1代】${name}（${origin}）踏入${era}。`);
-  renderAll();
+  afterAction();
 }
-function resetGame(){document.getElementById('deathModal').classList.remove('on');G=null;scene=null;document.getElementById('simGame').style.display='none';document.getElementById('simSetup').style.display='flex'}
+function resetGame(){
+  if(!confirm('确定彻底重新开始？当前存档会清空。'))return;
+  localStorage.removeItem(SAVE_KEY);
+  G=null;scene=null;
+  document.getElementById('deathModal').classList.remove('on');
+  document.getElementById('simGame').style.display='none';
+  document.getElementById('simSetup').style.display='flex';
+}
 function enterLoc(id){
   if(!G||!G.alive)return;
-  if(scene&&!scene.resolved){G.stats.鬼复苏+=4;addLog(`丢下【${scene.loc.name}】撤退，鬼复苏+4。`,'warn');clampStats();if(checkDeath())return}
+  if(scene&&!scene.resolved){
+    G.stats.鬼复苏+=1;
+    G.stats.体力=Math.max(1,G.stats.体力-1);
+    addLog(`匆忙离开【${scene.loc.name}】，鬼复苏+1。`,'warn');
+    clampStats();
+    if(checkDeath())return;
+  }
   const loc=LOCS.find(l=>l.id===id);
-  const cand=GHOSTS.filter(g=>g.name!==lastGhost);
-  const ghost=cand[Math.floor(Math.random()*cand.length)];
-  lastGhost=ghost.name;
-  const law=ghost.laws[Math.floor(Math.random()*ghost.laws.length)];
+  const gid=loc.ghosts[Math.floor(Math.random()*loc.ghosts.length)];
+  const ghost=GHOSTS[gid];
+  const trueLaw=ghost.laws[Math.floor(Math.random()*ghost.laws.length)];
+  const allLaws=Object.values(GHOSTS).flatMap(g=>g.laws);
+  const distract=allLaws.filter(l=>l!==trueLaw).sort(()=>Math.random()-.5).slice(0,2);
+  const options=[{t:trueLaw,correct:true},...distract.map(l=>({t:l,correct:false}))].sort(()=>Math.random()-.5);
   const surface=ghost.clues[Math.floor(Math.random()*ghost.clues.length)];
-  const danger=clamp(loc.risk+eraMod()+Math.floor(G.turn/12),1,6);
+  const danger=clamp(loc.risk+eraMod()+Math.floor(G.turn/15),1,6);
+  const known=G.notes.includes(ghost.name+'｜'+trueLaw);
+  const eliminated=[];
+  if(!known&&G.stats.规则理解>=35){
+    const wi=options.findIndex(o=>!o.correct);
+    if(wi>=0)eliminated.push(wi);
+  }
   G.turn++;
-  scene={loc,ghost,law,surface,danger,known:hasNote(ghost.name,law),resolved:false};
+  scene={loc,ghostId:gid,ghost,trueLaw,surface,danger,options,eliminated,known,resolved:false,claimed:false};
   addLog(`进入【${loc.name}】，遭遇「${ghost.name}」（危险${danger}）。`);
-  renderAll();
+  afterAction();
 }
-function leaveResolved(){scene=null;renderAll()}
-function insightChance(){return scene?clamp(30+G.stats.规则理解*0.75-scene.danger*6,10,96):0}
-function obeyChance(){if(!scene)return 0;return scene.known?94:clamp(12+G.stats.规则理解*0.4-scene.danger*5,5,68)}
-function goldCost(){return scene?10+scene.danger*3:0}
-function goldChance(){return scene?clamp(55+G.stats.规则理解*0.15+G.stats.平衡*0.2-scene.danger*6,25,96):0}
-function balanceChance(){return scene?clamp(25+G.stats.平衡*0.85-scene.danger*6,10,93):0}
-function doInsight(){
-  if(!scene||scene.resolved||scene.known)return;
-  const c=Math.round(insightChance()),r=rnd(100),ok=r<=c;
-  addLog(`洞察「${scene.ghost.name}」：${r}/${c} → ${ok?'成功':'失败'}`,ok?'good':'warn');
-  if(ok){scene.known=true;addNote(scene.ghost.name,scene.law);G.stats.规则理解+=4;addLog(`记下规律：${scene.law}`,'good')}
-  else{G.stats.体力-=8;G.stats.鬼复苏+=8+scene.danger*2;addLog('窥探规律被鬼察觉，体力-8，鬼复苏上升。','warn')}
+function leaveResolved(){scene=null;afterAction()}
+function insightHintChance(){return scene?clamp(10+G.stats.规则理解*0.35-scene.danger*4,5,55):0}
+function goldCost(){return scene?8+scene.danger*2:0}
+function goldChance(){
+  if(!scene)return 0;
+  const hasC=(G.containers||0)>0;
+  return clamp(60+G.stats.规则理解*0.1+G.stats.平衡*0.15+(hasC?20:0)-scene.danger*5,25,96);
+}
+function balanceChance(){return scene?clamp(25+G.stats.平衡*0.8-scene.danger*5,10,92):0}
+function chooseLaw(i){
+  if(!scene||scene.resolved||scene.known||scene.eliminated.includes(i))return;
+  const opt=scene.options[i];
+  if(opt.correct){
+    scene.known=true;
+    addNote(scene.ghost.name,scene.trueLaw);
+    G.stats.规则理解+=5;
+    G.stats.鬼复苏=Math.max(0,G.stats.鬼复苏-3);
+    addLog(`推断正确：${scene.trueLaw}。已记入规则笔记。`,'good');
+  }else{
+    scene.eliminated.push(i);
+    G.stats.体力-=12;
+    G.stats.鬼复苏+=10+scene.danger*2;
+    addLog(`推断错误，触发规则反噬！体力-12，鬼复苏上升。`,'warn');
+  }
   afterAction();
 }
 function doObey(){
   if(!scene||scene.resolved)return;
-  const c=Math.round(obeyChance()),r=rnd(100),ok=r<=c;
-  addLog(`遵守规律撤离：${r}/${c} → ${ok?'成功':'失败'}`,ok?'good':'warn');
-  if(ok){scene.resolved=true;G.stats.规则理解+=scene.known?3:5;if(scene.known){G.stats.鬼复苏=Math.max(0,G.stats.鬼复苏-2);if(['black','org','vault'].includes(scene.loc.id))G.stats.黄金+=4;addLog('严格按规律行动，安全脱离。','good')}else{G.stats.鬼复苏+=4;addLog('凭直觉避开规律，惊险脱身。','good')}}
-  else{G.stats.体力-=24;G.stats.鬼复苏+=14+scene.danger*3;addLog('触发禁忌，规则反噬！体力-24，鬼复苏大涨。','warn')}
+  const rate=scene.known?95:insightHintChance();
+  const r=rnd(100),ok=r<=rate;
+  addLog(`遵守规律撤离：${r}/${Math.round(rate)} → ${ok?'成功':'失败'}`,ok?'good':'warn');
+  if(ok){
+    scene.resolved=true;
+    G.stats.规则理解+=scene.known?3:5;
+    if(scene.known){
+      G.stats.鬼复苏=Math.max(0,G.stats.鬼复苏-2);
+      if(['black','org','vault'].includes(scene.loc.id))G.stats.黄金+=3;
+      addLog('严格按规律行动，安全脱离现场。','good');
+    }else{
+      G.stats.鬼复苏+=3;
+      addLog('凭直觉避开杀人规律，惊险脱身。','good');
+    }
+  }else{
+    G.stats.体力-=20;
+    G.stats.鬼复苏+=12+scene.danger*3;
+    addLog('触发禁忌，规则反噬！体力-20，鬼复苏大涨。','warn');
+  }
   afterAction();
 }
 function doGold(){
@@ -261,33 +317,124 @@ function doGold(){
   const cost=goldCost();
   if(G.stats.黄金<cost){addLog(`黄金不足，需要${cost}克。`,'warn');renderAll();return}
   G.stats.黄金-=cost;
-  const c=Math.round(goldChance()),r=rnd(100),ok=r<=c;
-  addLog(`黄金封锁（耗${cost}克）：${r}/${c} → ${ok?'成功':'失败'}`,ok?'good':'warn');
-  if(ok){scene.resolved=true;G.sealed++;G.stats.规则理解+=3;G.stats.鬼复苏=Math.max(0,G.stats.鬼复苏-5);if(scene.loc.id==='vault')G.stats.黄金+=8;addLog(`关押「${scene.ghost.name}」。累计关押${G.sealed}。`,'good')}
-  else{G.stats.体力-=12;G.stats.鬼复苏+=12;addLog('黄金容器出现裂隙，封锁失败！','warn')}
+  let usedC=false;
+  if((G.containers||0)>0){G.containers--;usedC=true}
+  const rate=Math.round(goldChance());
+  const r=rnd(100),ok=r<=rate;
+  addLog(`黄金封锁（耗${cost}克${usedC?'+容器':''}）：${r}/${rate} → ${ok?'成功':'失败'}`,ok?'good':'warn');
+  if(ok){
+    scene.resolved=true;
+    G.sealed++;
+    G.stats.规则理解+=3;
+    G.stats.鬼复苏=Math.max(0,G.stats.鬼复苏-4);
+    if(scene.loc.id==='vault')G.stats.黄金+=6;
+    addLog(`关押「${scene.ghost.name}」。累计关押${G.sealed}。`,'good');
+  }else{
+    G.stats.体力-=10;
+    G.stats.鬼复苏+=10;
+    addLog('黄金容器出现裂隙，封锁失败！','warn');
+  }
   afterAction();
 }
 function doBalance(){
   if(!scene||scene.resolved)return;
-  const c=Math.round(balanceChance()),r=rnd(100),ok=r<=c;
-  addLog(`以鬼制鬼压制：${r}/${c} → ${ok?'成功':'失败'}`,ok?'good':'warn');
-  if(ok){scene.resolved=true;G.sealed++;G.stats.平衡+=5;G.stats.规则理解+=4;G.stats.鬼复苏+=10+scene.danger*2;addLog(`压制「${scene.ghost.name}」成功，但复苏加快。`,'warn')}
-  else{G.stats.体力-=18;G.stats.平衡=Math.max(0,G.stats.平衡-4);G.stats.鬼复苏+=22+scene.danger*4;addLog('平衡失控，体内鬼反噬！','warn')}
+  const rate=Math.round(balanceChance());
+  const r=rnd(100),ok=r<=rate;
+  addLog(`以鬼制鬼压制：${r}/${rate} → ${ok?'成功':'失败'}`,ok?'good':'warn');
+  if(ok){
+    scene.resolved=true;
+    G.sealed++;
+    G.stats.平衡+=5;
+    G.stats.规则理解+=3;
+    G.stats.鬼复苏+=10+scene.danger*2;
+    addLog(`压制「${scene.ghost.name}」成功，但体内复苏加快。`,'warn');
+  }else{
+    G.stats.体力-=16;
+    G.stats.平衡=Math.max(0,G.stats.平衡-4);
+    G.stats.鬼复苏+=20+scene.danger*3;
+    addLog('平衡失控，体内鬼反噬！','warn');
+  }
   afterAction();
 }
-function doRetreat(){if(!scene||scene.resolved)return;G.stats.体力-=3;G.stats.鬼复苏+=3;scene=null;addLog('撤离现场，退回街区。','warn');afterAction()}
-function afterAction(){clampStats();if(checkDeath())return;if(G.sealed>=5&&!G.achieved){G.achieved=true;addLog('【晋升】累计关押5只厉鬼，你已是高级平衡者。','good')}renderAll()}
-function checkDeath(){if(G.stats.体力<=0){die('体力归零，被规则吞噬');return true}if(G.stats.鬼复苏>=100){die('体内厉鬼完全复苏，成了新的鬼');return true}return false}function die(reason){
+function doRetreat(){
+  if(!scene||scene.resolved)return;
+  G.stats.体力=Math.max(1,G.stats.体力-2);
+  G.stats.鬼复苏+=1;
+  scene=null;
+  addLog('放弃现场，退回街区。','warn');
+  afterAction();
+}
+function rest(){
+  if(scene)return;
+  G.stats.体力=clamp(G.stats.体力+10,0,100);
+  G.stats.鬼复苏+=2;
+  G.turn++;
+  addLog('在街区休整：体力+10，鬼复苏+2。');
+  afterAction();
+}
+function buyIntel(){
+  if(!G||!G.alive)return;
+  if(G.stats.黄金<15){addLog('黄金不足15克，买不起情报。','warn');renderAll();return}
+  if(scene&&!scene.known){
+    G.stats.黄金-=15;
+    scene.known=true;
+    addNote(scene.ghost.name,scene.trueLaw);
+    addLog(`黑市情报：记录「${scene.ghost.name}」规律。`,'good');
+    afterAction();return;
+  }
+  const missing=[];
+  Object.values(GHOSTS).forEach(g=>g.laws.forEach(l=>{if(!G.notes.includes(g.name+'｜'+l))missing.push({g,l})}));
+  if(!missing.length){addLog('黑市也没有更多新情报。');renderAll();return}
+  G.stats.黄金-=15;
+  const p=missing[Math.floor(Math.random()*missing.length)];
+  addNote(p.g.name,p.l);
+  addLog(`黑市买到情报：「${p.g.name}」— ${p.l}`,'good');
+  afterAction();
+}
+function buyContainer(){
+  if(!G||!G.alive)return;
+  if(G.stats.黄金<20){addLog('黄金不足20克，买不起容器。','warn');renderAll();return}
+  G.stats.黄金-=20;
+  G.containers=(G.containers||0)+1;
+  addLog(`购入黄金容器，现有 ${G.containers} 个。`,'good');
+  afterAction();
+}
+function claimQuota(){
+  if(!scene||scene.loc.id!=='org'||!scene.resolved||scene.claimed)return;
+  scene.claimed=true;
+  G.stats.黄金+=8;
+  G.stats.鬼复苏+=2;
+  addLog('领取组织外勤配额：黄金+8，接触封存物鬼复苏+2。','good');
+  afterAction();
+}function afterAction(){
+  clampStats();
+  if(checkDeath())return;
+  if(G.sealed>=5&&!G.achieved){
+    G.achieved=true;
+    addLog('【晋升】累计关押5只厉鬼，你已是高级平衡者。','good');
+  }
+  renderAll();
+}
+function checkDeath(){
+  if(G.stats.体力<=0){die('体力归零，被规则吞噬');return true}
+  if(G.stats.鬼复苏>=100){die('体内厉鬼完全复苏，成了新的鬼');return true}
+  return false;
+}
+function die(reason){
   G.alive=false;
   addLog(`角色死亡：${reason}。触发继承。`,'warn');
   const keep=G.notes.length?Math.max(1,Math.round(G.notes.length*0.6)):0;
-  document.getElementById('deathReason').innerHTML=`<b style="color:var(--red)">死因：</b>${reason}`;
-  document.getElementById('deathStats').innerHTML=`存活回合：<b>${G.turn}</b> · 累计关押：<b>${G.sealed}</b> · 第<b>${G.gen}</b>代 · 记录规律<b>${G.notes.length}</b>条`;
-  document.getElementById('inheritInfo').textContent=`继承者保留约六成规则笔记（${keep}条）、55%规则理解、45%平衡、40%黄金，鬼复苏重置为12。`;
+  G.deathReason=`<b style="color:var(--red)">死因：</b>${reason}`;
+  G.deathStats=`存活回合：<b>${G.turn}</b> · 累计关押：<b>${G.sealed}</b> · 第<b>${G.gen}</b>代 · 记录规律<b>${G.notes.length}</b>条`;
+  G.inheritText=`继承者保留约六成笔记（${keep}条）、55%规则理解、45%平衡、40%黄金与30%容器，鬼复苏重置为12。`;
+  document.getElementById('deathReason').innerHTML=G.deathReason;
+  document.getElementById('deathStats').innerHTML=G.deathStats;
+  document.getElementById('inheritInfo').textContent=G.inheritText;
   document.getElementById('heirInput').placeholder=`继承者·第${G.gen+1}代`;
   document.getElementById('heirInput').value='';
   document.getElementById('deathModal').classList.add('on');
   renderAll();
+  saveGame();
 }
 function doInherit(){
   const input=document.getElementById('heirInput');
@@ -295,42 +442,140 @@ function doInherit(){
   const prev=G.stats;
   const keep=G.notes.length?Math.max(1,Math.round(G.notes.length*0.6)):0;
   const kept=G.notes.slice(-keep);
+  const prevC=G.containers||0;
   G.gen++;G.name=name;G.alive=true;
   G.stats={规则理解:Math.max(18,Math.round(prev.规则理解*0.55)),平衡:Math.max(8,Math.round(prev.平衡*0.45)),黄金:Math.round(prev.黄金*0.4),体力:80,鬼复苏:12};
+  G.containers=Math.floor(prevC*0.3);
   G.notes=kept;scene=null;
+  delete G.deathReason;delete G.deathStats;delete G.inheritText;
   document.getElementById('deathModal').classList.remove('on');
-  addLog(`【第${G.gen}代】${name}继承遗产与${kept.length}条规则笔记。`);
-  renderAll();
+  addLog(`【第${G.gen}代】${name}继承遗产、${G.containers}个容器与${kept.length}条规则笔记。`);
+  afterAction();
 }
-function renderAll(){if(!G)return;renderChar();renderLocBar();renderScene();renderNotes();renderLog()}
+function saveGame(){
+  if(!G)return;
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify({G,scene,lastGhost}))}catch(e){}
+}
+function loadGame(){
+  try{
+    const raw=localStorage.getItem(SAVE_KEY);
+    if(!raw)return false;
+    const d=JSON.parse(raw);
+    if(!d||!d.G)return false;
+    G=d.G;scene=d.scene||null;lastGhost=d.lastGhost||'';
+    if(G.containers==null)G.containers=0;
+    document.getElementById('simSetup').style.display='none';
+    document.getElementById('simGame').style.display='grid';
+    renderAll();
+    if(!G.alive){
+      document.getElementById('deathReason').innerHTML=G.deathReason||'';
+      document.getElementById('deathStats').innerHTML=G.deathStats||'';
+      document.getElementById('inheritInfo').textContent=G.inheritText||'';
+      document.getElementById('heirInput').placeholder=`继承者·第${G.gen+1}代`;
+      document.getElementById('deathModal').classList.add('on');
+    }
+    return true;
+  }catch(e){return false}
+}
+function renderAll(){
+  if(!G)return;
+  renderChar();renderLocBar();renderServiceBar();renderScene();renderNotes();renderLog();saveGame();
+}
 function renderChar(){
   document.getElementById('charTitle').textContent=`${G.name} · 第${G.gen}代`;
   document.getElementById('charSub').textContent=`${G.origin} · ${G.era}`;
-  const bars=[['体力',G.stats.体力,'#3f9d68'],['规则理解',G.stats.规则理解,'#4a86c9'],['平衡',G.stats.平衡,'#b8942e'],['黄金',G.stats.黄金,'#c9a227'],['鬼复苏',G.stats.鬼复苏,'#d64545']];
+  const bars=[
+    ['体力',G.stats.体力,'#3f9d68'],
+    ['规则理解',G.stats.规则理解,'#4a86c9'],
+    ['平衡',G.stats.平衡,'#b8942e'],
+    ['黄金',G.stats.黄金,'#c9a227'],
+    ['鬼复苏',G.stats.鬼复苏,'#d64545']
+  ];
   document.getElementById('bars').innerHTML=bars.map(([n,v,col])=>`<div class="bar-row"><span>${n}</span><div class="bar"><i style="width:${v}%;background:${col}"></i></div><b>${v}</b></div>`).join('');
-  document.getElementById('charMeta').innerHTML=`存活回合：<b>${G.turn}</b><br>累计关押：<b>${G.sealed}</b>只<br>规则笔记：<b>${G.notes.length}</b>条<br>状态：${G.achieved?'<b>高级平衡者</b>':(G.alive?'存活':'已死亡')}`;
+  document.getElementById('charMeta').innerHTML=`存活回合：<b>${G.turn}</b><br>累计关押：<b>${G.sealed}</b>只<br>规则笔记：<b>${G.notes.length}</b>条<br>黄金容器：<b>${G.containers||0}</b>个<br>状态：${G.achieved?'<b>高级平衡者</b>':(G.alive?'存活':'已死亡')}`;
 }
 function renderLocBar(){
   document.getElementById('locBar').innerHTML=LOCS.map(l=>`<button class="loc-btn ${scene&&scene.loc.id===l.id?'active':''}" onclick="enterLoc('${l.id}')"><b>${l.icon}${l.name}</b><small>危${l.risk}·${l.tip}</small></button>`).join('');
 }
+function renderServiceBar(){
+  const bar=document.getElementById('serviceBar');
+  let html='';
+  if(!scene){
+    html+=`<button class="srv-btn blue" onclick="rest()">休整：体力+10 鬼复苏+2</button>`;
+  }else{
+    if(scene.loc.id==='black'){
+      html+=`<button class="srv-btn" onclick="buyIntel()">黑市买情报 15克</button>`;
+      html+=`<button class="srv-btn" onclick="buyContainer()">买黄金容器 20克（现有${G.containers||0}）</button>`;
+    }
+    if(scene.loc.id==='org'&&scene.resolved&&!scene.claimed){
+      html+=`<button class="srv-btn blue" onclick="claimQuota()">领取外勤配额 +8黄金（复苏+2）</button>`;
+    }
+  }
+  bar.innerHTML=html;
+}
 function renderScene(){
   const box=document.getElementById('sceneBox'),acts=document.getElementById('actions');
   if(!scene){
-    box.innerHTML=`<div class="map-intro"><b>街区地图</b><div>点击上方街区进入现场。每处生成一只鬼、一条表面线索、一条隐藏杀人规律。</div><div>先【洞察规律】再【遵守规律】最稳；黄金多可用【黄金封锁】；鬼复苏低可赌【以鬼制鬼】。</div></div>`;
+    box.innerHTML=`<div class="map-intro"><b>街区地图</b><div>点击上方街区进入现场。地点绑定专属鬼，不再串戏。</div><div>看线索，从候选规律中选出正确的一条；选错会触发反噬。</div><div>地下黑市可买情报/容器，组织外勤可领配额，地图可休整。</div></div>`;
     acts.innerHTML='';return;
   }
   const g=scene.ghost;
-  const lawHtml=scene.known?`<div class="law-box known"><b>已洞察：</b>${scene.law}</div>`:'<div class="law-box"><b>杀人规律：</b>？？？尚未洞察</div>';
-  box.innerHTML=`<div class="ghost-box"><svg viewBox="0 0 100 130" style="width:100%;max-height:120px"><defs><radialGradient id="gg" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#e8eef5" stop-opacity=".85"/><stop offset="60%" stop-color="#7f8fa6" stop-opacity=".35"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient></defs><path d="M50 8 C22 8 16 42 18 78 C19 96 12 112 24 120 C32 125 37 113 43 120 C49 127 55 127 61 120 C67 113 72 125 80 120 C92 112 85 96 86 78 C88 42 78 8 50 8Z" fill="url(#gg)"/><ellipse cx="38" cy="55" rx="4.5" ry="7.5" fill="#ff3b3b"/><ellipse cx="62" cy="55" rx="4.5" ry="7.5" fill="#ff3b3b"/></svg><div class="ghost-tag">${g.name}·危${scene.danger}</div></div><div class="scene-text"><div class="scene-title">${scene.loc.icon}${scene.loc.name} · 遭遇「${g.name}」</div><div class="clue-line"><b>线索：</b>${scene.surface}</div>${lawHtml}<div style="margin-top:4px;color:var(--dim);font-size:9.5px">${scene.resolved?'现场已处理，可选择下一处。':'切换街区会额外增加鬼复苏。'}</div></div>`;
-  if(scene.resolved){acts.innerHTML='<button class="act-btn" style="grid-column:1/-1" onclick="leaveResolved()"><b>返回街区</b><small>选择下一处地点</small></button>'}
-  else{acts.innerHTML=`<button class="act-btn" ${scene.known?'disabled':''} onclick="doInsight()"><b>洞察规律</b><small>${scene.known?'已掌握':'成功率'+Math.round(insightChance())+'%'}</small></button><button class="act-btn" onclick="doObey()"><b>遵守规律·撤离</b><small>成功率${Math.round(obeyChance())}%${scene.known?'（已洞察）':''}</small></button><button class="act-btn gold" onclick="doGold()"><b>黄金封锁</b><small>耗${goldCost()}克·成功率${Math.round(goldChance())}%</small></button><button class="act-btn red" onclick="doBalance()"><b>以鬼制鬼</b><small>成功率${Math.round(balanceChance())}%·复苏大涨</small></button><button class="act-btn" style="grid-column:1/-1" onclick="doRetreat()"><b>撤退回街区</b><small>体力-3 鬼复苏+3</small></button>`}
+  let lawHtml='';
+  if(scene.known){
+    lawHtml=`<div class="law-box known"><b>已确认规律：</b>${scene.trueLaw}</div>`;
+  }else{
+    const optsHtml=scene.options.map((o,i)=>{
+      const bad=scene.eliminated.includes(i);
+      return `<button class="law-btn ${bad?'bad':''}" ${bad?'disabled':''} onclick="chooseLaw(${i})">${bad?'✗ ':''}${o.t}</button>`;
+    }).join('');
+    lawHtml=`<div class="law-box"><b>杀人规律未知</b>：根据线索选择一条（选错反噬）</div><div class="law-options">${optsHtml}</div>`;
+  }
+  box.innerHTML=`
+    <div class="ghost-box">
+      <svg viewBox="0 0 100 130" style="width:100%;max-height:118px"><defs><radialGradient id="gg" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#e8eef5" stop-opacity=".85"/><stop offset="60%" stop-color="#7f8fa6" stop-opacity=".35"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient></defs><path d="M50 8 C22 8 16 42 18 78 C19 96 12 112 24 120 C32 125 37 113 43 120 C49 127 55 127 61 120 C67 113 72 125 80 120 C92 112 85 96 86 78 C88 42 78 8 50 8Z" fill="url(#gg)"/><ellipse cx="38" cy="55" rx="4.5" ry="7.5" fill="#ff3b3b"/><ellipse cx="62" cy="55" rx="4.5" ry="7.5" fill="#ff3b3b"/></svg>
+      <div class="ghost-tag">${g.name}·危${scene.danger}</div>
+    </div>
+    <div class="scene-text">
+      <div class="scene-title">${scene.loc.icon}${scene.loc.name} · 遭遇「${g.name}」</div>
+      <div class="clue-line"><b>线索：</b>${scene.surface}</div>
+      ${lawHtml}
+    </div>`;
+  if(scene.resolved){
+    acts.innerHTML=`<button class="act-btn" style="grid-column:1/-1" onclick="leaveResolved()"><b>返回街区</b><small>选择下一处地点或休整</small></button>`;
+  }else{
+    const obeyRate=scene.known?95:Math.round(insightHintChance());
+    acts.innerHTML=`
+      <button class="act-btn" onclick="doObey()"><b>遵守规律·撤离</b><small>成功率${obeyRate}%${scene.known?'（已洞察）':'（未洞察危险）'}</small></button>
+      <button class="act-btn gold" onclick="doGold()"><b>黄金封锁</b><small>耗${goldCost()}克${(G.containers||0)>0?'·容器+20%':''}·成功率${Math.round(goldChance())}%</small></button>
+      <button class="act-btn red" onclick="doBalance()"><b>以鬼制鬼</b><small>成功率${Math.round(balanceChance())}%·复苏大涨</small></button>
+      <button class="act-btn" onclick="doRetreat()"><b>撤退回街区</b><small>体力-2 鬼复苏+1</small></button>`;
+  }
 }
-function renderNotes(){const box=document.getElementById('noteList');if(!G.notes.length){box.innerHTML='<div style="color:var(--dim)">尚未记录规律。</div>';return}box.innerHTML=G.notes.map(n=>`<div class="note-item">${n.replace('｜','：')}</div>`).join('')}
-function renderLog(){document.getElementById('logList').innerHTML=G.log.map(x=>`<div class="log-item ${x.type}">${x.msg}</div>`).join('')}
-function renderWiki(){document.getElementById('wikiNav').innerHTML=WIKI.map((w,i)=>`<a id="wn${i}" class="${i===0?'on':''}" onclick="pick(${i})">${w.title}</a>`).join('');pick(0)}
-function pick(i){document.querySelectorAll('#wikiNav a').forEach(a=>a.classList.remove('on'));document.getElementById('wn'+i).classList.add('on');document.getElementById('wikiBody').innerHTML=`<h2>${WIKI[i].title}</h2>${WIKI[i].html}`}
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));document.getElementById('tab-'+id).classList.add('on')}
+function renderNotes(){
+  const box=document.getElementById('noteList');
+  if(!G.notes.length){box.innerHTML='<div style="color:var(--dim)">尚未记录规律。看线索推断，或去黑市买情报。</div>';return}
+  box.innerHTML=G.notes.map(n=>`<div class="note-item">${n.replace('｜','：')}</div>`).join('');
+}
+function renderLog(){
+  document.getElementById('logList').innerHTML=G.log.map(x=>`<div class="log-item ${x.type}">${x.msg}</div>`).join('');
+}
+function renderWiki(){
+  document.getElementById('wikiNav').innerHTML=WIKI.map((w,i)=>`<a id="wn${i}" class="${i===0?'on':''}" onclick="pick(${i})">${w.title}</a>`).join('');
+  pick(0);
+}
+function pick(i){
+  document.querySelectorAll('#wikiNav a').forEach(a=>a.classList.remove('on'));
+  document.getElementById('wn'+i).classList.add('on');
+  document.getElementById('wikiBody').innerHTML=`<h2>${WIKI[i].title}</h2>${WIKI[i].html}`;
+}
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+}
 renderWiki();
+if(loadGame()){show('sim')}
 </script>
 </body>
 </html>
