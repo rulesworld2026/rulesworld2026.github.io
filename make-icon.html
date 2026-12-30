@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生成图标 icon.png</title>
+<style>
+  body{background:#080b10;color:#cbd5e1;font-family:system-ui,"PingFang SC",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center}
+  canvas{width:256px;height:256px;border-radius:24px;box-shadow:0 0 30px rgba(184,148,46,.25);border:1px solid #243040;margin-bottom:20px}
+  h1{color:#b8942e;font-size:18px;margin:0 0 10px}
+  p{color:#778394;font-size:13px;margin:0 0 20px;line-height:1.6}
+  button{background:#b8942e;color:#080b10;border:none;padding:12px 28px;border-radius:6px;font-weight:700;font-size:16px;cursor:pointer}
+  button:active{opacity:.8}
+</style>
+</head>
+<body>
+  <h1>规则沙盘 · 应用图标</h1>
+  <canvas id="c" width="512" height="512"></canvas>
+  <p>点下面按钮会下载 512×512 的 icon.png<br>下载后回 GitHub 上传到仓库根目录</p>
+  <button onclick="downloadIcon()">下载 icon.png</button>
+
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+
+function drawIcon(){
+  const W = 512, H = 512, cx = 256, cy = 256;
+
+  // 背景径向渐变
+  const bg = ctx.createRadialGradient(cx, cy-40, 20, cx, cy, 340);
+  bg.addColorStop(0, '#182330');
+  bg.addColorStop(0.55, '#0d131b');
+  bg.addColorStop(1, '#05070a');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 沙盘细网格
+  ctx.strokeStyle = 'rgba(184,148,46,0.10)';
+  ctx.lineWidth = 1;
+  for(let i=32;i<W;i+=48){
+    ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(W,i); ctx.stroke();
+  }
+
+  // 外金环
+  ctx.save();
+  ctx.strokeStyle = '#b8942e';
+  ctx.lineWidth = 12;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 196, 0, Math.PI*2);
+  ctx.stroke();
+
+  // 内虚线环
+  ctx.strokeStyle = 'rgba(184,148,46,0.55)';
+  ctx.lineWidth = 4;
+  ctx.setLineDash([12, 12]);
+  ctx.beginPath();
+  ctx.arc(cx, cy, 174, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.restore();
+
+  // 鬼影光晕
+  ctx.save();
+  const gGlow = ctx.createRadialGradient(cx, cy-10, 10, cx, cy, 170);
+  gGlow.addColorStop(0, 'rgba(120,140,170,0.45)');
+  gGlow.addColorStop(0.6, 'rgba(60,75,95,0.18)');
+  gGlow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = gGlow;
+  ctx.beginPath();
+  ctx.arc(cx, cy-10, 170, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+
+  // 鬼影头部轮廓
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(cx, 88);
+  ctx.bezierCurveTo(cx-78, 88, cx-104, 160, cx-92, 246);
+  ctx.bezierCurveTo(cx-84, 310, cx-112, 358, cx-58, 386);
+  ctx.bezierCurveTo(cx-30, 400, cx-12, 378, cx, 392);
+  ctx.bezierCurveTo(cx+12, 378, cx+30, 400, cx+58, 386);
+  ctx.bezierCurveTo(cx+112, 358, cx+84, 310, cx+92, 246);
+  ctx.bezierCurveTo(cx+104, 160, cx+78, 88, cx, 88);
+  ctx.closePath();
+
+  const bodyGrad = ctx.createLinearGradient(cx, 88, cx, 392);
+  bodyGrad.addColorStop(0, '#2b3748');
+  bodyGrad.addColorStop(0.55, '#141c26');
+  bodyGrad.addColorStop(1, '#090d13');
+  ctx.fillStyle = bodyGrad;
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(184,148,46,0.5)';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.restore();
+
+  // 鬼眼
+  function eye(x, y){
+    ctx.save();
+    ctx.shadowColor = '#ff2b2b';
+    ctx.shadowBlur = 26;
+    ctx.fillStyle = '#e03b3b';
+    ctx.beginPath();
+    ctx.ellipse(x, y, 15, 27, 0, 0, Math.PI*2);
+    ctx.fill();
+
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = '#ff7a7a';
+    ctx.beginPath();
+    ctx.ellipse(x, y, 6, 13, 0, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+  eye(cx-40, 220);
+  eye(cx+40, 220);
+
+  // 下方金色规则符号（沙盘菱形）
+  ctx.save();
+  ctx.translate(cx, 330);
+  ctx.rotate(Math.PI/4);
+  ctx.strokeStyle = '#b8942e';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(-22, -22, 44, 44);
+  ctx.fillStyle = 'rgba(184,148,46,0.35)';
+  ctx.fillRect(-10, -10, 20, 20);
+  ctx.restore();
+}
+
+drawIcon();
+
+function downloadIcon(){
+  c.toBlob(function(blob){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'icon.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  }, 'image/png');
+}
+</script>
+</body>
+</html>
