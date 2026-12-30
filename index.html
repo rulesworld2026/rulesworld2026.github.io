@@ -15,7 +15,7 @@ button{font-family:inherit}
 #app{width:100vw;height:100dvh;display:flex;flex-direction:column}
 header{flex:0 0 36px;display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid var(--line);background:#0a0f15;overflow:hidden}
 @media (orientation:landscape) and (max-height:520px){
-  header{padding-left:94px;padding-right:116px}
+  header{padding-left:8px;padding-right:8px;flex-basis:30px}
 }
 .brand{color:var(--gold);font-weight:700;letter-spacing:1px;font-size:12px;white-space:nowrap}
 nav{display:flex;gap:4px}
@@ -111,8 +111,8 @@ input,select{width:100%;background:#18212c;border:1px solid var(--line);color:va
       <button id="tab-wiki" class="on" onclick="show('wiki')">设定集</button>
       <button id="tab-sim" onclick="show('sim')">沙盘模拟</button>
     </nav>
-    <div class="head-actions">
-      <button class="mini" onclick="goFullscreen()">全屏横屏</button>
+    <div class="head-actions" style="display:none">
+  <button class="mini" onclick="goFullscreen()">全屏横屏</button>
     </div>
   </header>
   <main>
