@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#06090e">
-  <link rel="manifest" href="./manifest.json?v=6">
+  <link rel="manifest" href="./manifest.json?v=7">
   <link rel="icon" href="./icon.png" type="image/png">
   <title>人间炼狱 · 规则沙盘</title>
 
@@ -252,8 +252,8 @@
       height: 100%;
       display: none;
       grid-template-columns: 1fr;
-      grid-template-rows: auto minmax(0, 1fr) 176px;
-      gap: 6px;
+      grid-template-rows: auto minmax(0, 1fr) 148px;
+      gap: 5px;
     }
 
     .panel {
@@ -268,9 +268,9 @@
 
     .char-panel {
       display: grid;
-      grid-template-columns: 1.08fr 1fr;
-      gap: 8px;
-      padding: 6px 8px;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 6px;
+      padding: 5px 7px;
       overflow: hidden;
     }
 
@@ -284,25 +284,25 @@
     .char-sub {
       color: var(--dim);
       font-size: 9.5px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .char-card-mini {
-      font-size: 9.5px;
+      font-size: 9px;
       color: #9fb0c4;
       border-left: 2px solid var(--gold);
-      padding: 3px 5px;
+      padding: 2px 4px;
       background: #121a24;
-      margin-bottom: 4px;
-      line-height: 1.45;
+      margin-bottom: 3px;
+      line-height: 1.4;
     }
 
     .bar-row {
       display: grid;
       grid-template-columns: 42px 1fr 22px;
       align-items: center;
-      gap: 5px;
-      margin-bottom: 3px;
+      gap: 4px;
+      margin-bottom: 2px;
       font-size: 9.5px;
     }
 
@@ -329,9 +329,9 @@
     }
 
     .char-meta {
-      font-size: 9.5px;
+      font-size: 9px;
       color: var(--dim);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .char-meta b {
@@ -339,27 +339,27 @@
     }
 
     .stage-panel {
-      padding: 6px;
-      gap: 5px;
+      padding: 5px;
+      gap: 4px;
     }
 
     /* 地点选择按钮 */
     #locControl {
       flex: 0 0 auto;
       display: flex;
-      gap: 6px;
+      gap: 5px;
     }
 
     .loc-main-btn {
       flex: 1;
-      height: 36px;
+      height: 34px;
       background: #131c26;
       border: 1px solid var(--line);
       color: var(--gold);
       border-radius: 5px;
-      font-size: 11px;
+      font-size: 10.5px;
       cursor: pointer;
-      padding: 0 10px;
+      padding: 0 9px;
       text-align: left;
       white-space: nowrap;
       overflow: hidden;
@@ -370,6 +370,297 @@
       flex: 0 0 auto;
       border-color: #463b1c;
       background: #16130b;
+    }
+
+    #serviceBar {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    #sceneBox {
+      flex: 1;
+      min-height: 0;
+      background: #0b1118;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    .scene-head {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .ghost-mini {
+      width: 54px;
+      height: 66px;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed #2a3948;
+      border-radius: 5px;
+      background: #0e1620;
+    }
+
+    .ghost-mini span {
+      font-size: 7.5px;
+      color: var(--dim);
+      margin-top: 2px;
+      text-align: center;
+    }
+
+    .scene-title {
+      color: var(--red);
+      font-weight: 700;
+      font-size: 11.5px;
+      margin-bottom: 2px;
+    }
+
+    .clue-line {
+      font-size: 10px;
+      line-height: 1.5;
+      margin-bottom: 2px;
+    }
+
+    .clue-line b {
+      color: var(--gold);
+    }
+
+    .law-box {
+      margin-top: 4px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      background: #131d27;
+      border-left: 2px solid var(--gold);
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .law-box.known {
+      border-color: var(--green);
+      color: #d8f3e3;
+    }
+
+    .choice-group {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .choice-title {
+      font-size: 9.5px;
+      color: var(--dim);
+      margin-bottom: 2px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      background: #121c27;
+      border: 1px solid #29394a;
+      color: var(--txt);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.35;
+    }
+
+    .choice-btn b {
+      color: var(--gold);
+    }
+
+    .choice-btn small {
+      display: block;
+      color: var(--dim);
+      font-size: 9px;
+      margin-top: 1px;
+    }
+
+    .choice-btn.danger {
+      border-color: #5c2828;
+      background: #1a1111;
+    }
+
+    .choice-btn.danger b {
+      color: #f0a0a0;
+    }
+
+    .choice-btn.good {
+      border-color: #2d5840;
+      background: #101a14;
+    }
+
+    .choice-btn.good b {
+      color: #9bd6b3;
+    }
+
+    .choice-btn:disabled {
+      opacity: 0.45;
+    }
+
+    .law-btn {
+      background: #131c26;
+      border: 1px solid #29394a;
+      color: var(--txt);
+      border-radius: 4px;
+      padding: 5px 7px;
+      font-size: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .law-btn.bad {
+      border-color: #3a2323;
+      color: #6d4c4c;
+      text-decoration: line-through;
+    }
+
+    .law-btn:disabled {
+      opacity: 0.5;
+    }
+
+    #actions {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+    }
+
+    .act-btn {
+      background: #141f2b;
+      border: 1px solid #28394c;
+      color: var(--txt);
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-size: 9.8px;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.3;
+    }
+
+    .act-btn b {
+      color: var(--gold);
+      font-size: 10.5px;
+    }
+
+    .act-btn small {
+      display: block;
+      color: var(--dim);
+      font-size: 8.5px;
+    }
+
+    /* 底部笔记+日志 */
+    .side-panel {
+      padding: 4px;
+      gap: 4px;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      min-height: 0;
+    }
+
+    .side-box {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: #0b1118;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 4px;
+      overflow: hidden;
+    }
+
+    .side-title {
+      font-size: 9px;
+      color: var(--gold);
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .note-list,
+    .log-list {
+      overflow-y: auto;
+      font-size: 9px;
+      line-height: 1.45;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .note-item,
+    .log-item {
+      padding: 2px 0;
+      border-bottom: 1px dashed #1a2632;
+    }
+
+    .log-item {
+      color: var(--dim);
+      font-family: ui-monospace, monospace;
+    }
+
+    .log-item.warn {
+      color: #e3a5a5;
+    }
+
+    .log-item.good {
+      color: #9bd6b3;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(3, 5, 8, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal.on {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(500px, 95%);
+      background: #101720;
+      border: 1px solid #4a2c2c;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .modal-card h2 {
+      color: var(--red);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .modal-card p {
+      font-size: 11px;
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .modal-card .row {
+      display: flex;
+      gap: 5px;
+      margin: 8px 0;
+    }
+
+    .modal-card .row input {
+      flex: 1;
     }
 
     /* 地点弹窗 */
@@ -487,258 +778,6 @@
       padding: 24px 0;
       font-size: 11px;
     }
-
-    #serviceBar {
-      flex: 0 0 auto;
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    #sceneBox {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 6px;
-      background: #0b1118;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 6px;
-      overflow: hidden;
-    }
-
-    .ghost-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      border-right: 1px dashed #1e2c3a;
-    }
-
-    .ghost-tag {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 8px;
-      color: var(--dim);
-    }
-
-    .scene-text {
-      overflow-y: auto;
-      font-size: 10.5px;
-      line-height: 1.55;
-      padding-right: 3px;
-    }
-
-    .scene-title {
-      color: var(--red);
-      font-weight: 700;
-      font-size: 11.5px;
-      margin-bottom: 3px;
-    }
-
-    .clue-line b {
-      color: var(--gold);
-    }
-
-    .law-box {
-      margin-top: 5px;
-      padding: 5px 7px;
-      border-radius: 5px;
-      background: #131d27;
-      border-left: 2px solid var(--gold);
-      font-size: 10px;
-      line-height: 1.45;
-    }
-
-    .law-box.known {
-      border-color: var(--green);
-      color: #d8f3e3;
-    }
-
-    .law-options {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-top: 5px;
-    }
-
-    .law-btn {
-      background: #131c26;
-      border: 1px solid #29394a;
-      color: var(--txt);
-      border-radius: 5px;
-      padding: 6px 8px;
-      font-size: 10.5px;
-      line-height: 1.35;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .law-btn.bad {
-      border-color: #3a2323;
-      color: #6d4c4c;
-      text-decoration: line-through;
-    }
-
-    .law-btn:disabled {
-      opacity: 0.55;
-    }
-
-    .map-intro {
-      grid-column: 1 / -1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: var(--dim);
-      font-size: 10.5px;
-      line-height: 1.65;
-      padding: 6px;
-    }
-
-    .map-intro b {
-      color: var(--gold);
-      font-size: 12px;
-    }
-
-    #actions {
-      flex: 0 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 5px;
-    }
-
-    .act-btn {
-      background: #141f2b;
-      border: 1px solid #28394c;
-      color: var(--txt);
-      border-radius: 5px;
-      padding: 6px 8px;
-      font-size: 10px;
-      cursor: pointer;
-      text-align: left;
-      line-height: 1.35;
-    }
-
-    .act-btn b {
-      color: var(--gold);
-      font-size: 11px;
-    }
-
-    .act-btn small {
-      display: block;
-      color: var(--dim);
-      font-size: 9px;
-      margin-top: 1px;
-    }
-
-    /* 底部笔记 + 日志 */
-    .side-panel {
-      padding: 5px;
-      gap: 5px;
-      display: grid;
-      grid-template-rows: 1fr 1fr;
-      min-height: 0;
-    }
-
-    .side-box {
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      background: #0b1118;
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 5px;
-      overflow: hidden;
-    }
-
-    .side-title {
-      font-size: 9.5px;
-      color: var(--gold);
-      margin-bottom: 3px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex: 0 0 auto;
-    }
-
-    .note-list,
-    .log-list {
-      overflow-y: auto;
-      font-size: 9.5px;
-      line-height: 1.5;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .note-item,
-    .log-item {
-      padding: 3px 0;
-      border-bottom: 1px dashed #1a2632;
-    }
-
-    .log-item {
-      color: var(--dim);
-      font-family: ui-monospace, monospace;
-    }
-
-    .log-item.warn {
-      color: #e3a5a5;
-    }
-
-    .log-item.good {
-      color: #9bd6b3;
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(3, 5, 8, 0.92);
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-
-    .modal.on {
-      display: flex;
-    }
-
-    .modal-card {
-      width: min(500px, 95%);
-      background: #101720;
-      border: 1px solid #4a2c2c;
-      border-radius: 8px;
-      padding: 14px;
-    }
-
-    .modal-card h2 {
-      color: var(--red);
-      font-size: 15px;
-      margin-bottom: 6px;
-    }
-
-    .modal-card p {
-      font-size: 11px;
-      line-height: 1.55;
-      margin-bottom: 6px;
-    }
-
-    .modal-card .row {
-      display: flex;
-      gap: 5px;
-      margin: 8px 0;
-    }
-
-    .modal-card .row input {
-      flex: 1;
-    }
   </style>
 </head>
 
@@ -766,7 +805,7 @@
           <div class="setup-card">
             <h2>创建专属角色 · 踏入人间炼狱</h2>
             <p class="sub">
-              100 个场景 + 100 只鬼。遵循《神秘复苏》规则：鬼无法被杀死、能对付鬼的只有鬼、触发条件与杀人规律、黄金隔绝、驾驭复苏、死亡继承。
+              100 个场景 + 100 只鬼。新增探索阶段多选、遭遇策略分支、不同道具和不同结果。
             </p>
 
             <div class="form-grid">
@@ -915,7 +954,7 @@
   </div>
 
   <div id="locModal" class="modal">
-    <div class="modal-card loc-picker">
+  <div class="modal-card loc-picker">
       <div class="loc-picker-head">
         <h2>选择场景 · 100</h2>
         <button class="btn ghost small" onclick="closeLocPicker()">关闭</button>
@@ -956,9 +995,9 @@
       return Math.floor(Math.random() * n) + 1;
     }
 
-    var SAVE_KEY = 'guiyu_sandbox_v10';
+    var SAVE_KEY = 'guiyu_sandbox_v11';
 
-    /* ========== 背景音乐：Web Audio 合成，不依赖外链 ========== */
+    /* 合成音乐 */
     var audioCtx = null;
     var bgmNodes = [];
     var bgmOn = false;
@@ -1014,62 +1053,61 @@
       }
     }
 
-    /* ========== 设定集 ========== */
+    /* 设定集 */
     var WIKI = [
       {
         title: '核心铁律',
         html:
           '<h2>核心铁律</h2>' +
-          '<p>《神秘复苏》世界根基只有三条，违反任何一条，普通人的命就不再是自己的。</p>' +
-          '<p><b>① 鬼无法被杀死</b>：物理、火焰、爆炸、符咒、法事均无效。粉碎、烧灰、碾成肉泥，它也会重新出现。</p>' +
-          '<p><b>② 能对付鬼的只有鬼</b>：人类只能借用、驾驭、平衡、关押，不能根除。</p>' +
-          '<p><b>③ 每一只鬼都有固定触发条件和杀人规律</b>：洞察规律、不触发，是普通人活下来的唯一途径。</p>' +
-          '<p><b>黄金</b>：黄金可隔绝、关押鬼，但不伤害鬼，只切断灵异感知通路。</p>' +
-          '<p><b>驭鬼者代价</b>：使用力量会加速体内鬼复苏；完全复苏即死亡，变成新的鬼。</p>'
+          '<p>① 鬼无法被杀死：物理、火焰、爆炸、符咒均无效。</p>' +
+          '<p>② 能对付鬼的只有鬼：只能借用、驾驭、平衡、关押，不能根除。</p>' +
+          '<p>③ 每只鬼都有固定触发条件和杀人规律：洞察规律、不触发，是普通人活下来的唯一途径。</p>' +
+          '<p><b>黄金</b>：隔绝关押，不伤害鬼，只切断灵异感知。</p>' +
+          '<p><b>代价</b>：使用鬼力加速复苏；完全复苏即死亡，变成新的鬼。</p>'
       },
       {
         title: '年代系统',
         html:
           '<h2>年代系统</h2>' +
-          '<p><b>复苏初期（2010—2018）</b>：规则事件零星出现，多数人当作都市传说。</p>' +
-          '<p><b>复苏高峰（2018—2025）</b>：规则事件频发，组织正式运作，黄金成为战略物资。</p>' +
-          '<p><b>规则常态（2025至今）</b>：规则成为生活一部分，普通人学会“不触发”的生存方式。</p>'
+          '<p><b>复苏初期</b>：规则事件零星出现，多数人当作都市传说。</p>' +
+          '<p><b>复苏高峰</b>：事件频发，组织正式运作，黄金成为战略物资。</p>' +
+          '<p><b>规则常态</b>：规则成为生活一部分，普通人学会不触发。</p>'
       },
       {
         title: '世界五层',
         html:
           '<h2>世界五层</h2>' +
-          '<p><b>第一层·街面</b>：市集、小区、学校、写字楼、地铁、夜市。</p>' +
-          '<p><b>第二层·规则边缘</b>：异常小区、旧楼、医院、邮路、公交。</p>' +
-          '<p><b>第三层·驭鬼者与组织</b>：驾驭、平衡、关押、外勤、研究。</p>' +
-          '<p><b>第四层·关押与暗域</b>：黄金容器、封存点、鬼域内部、废弃规则场景。</p>' +
-          '<p><b>第五层·源头与旧账</b>：源头灵异、拼图碎片、民国遗留、封印节点。</p>'
+          '<p>① 街面：市集、小区、学校、地铁。</p>' +
+          '<p>② 规则边缘：旧楼、医院、邮路、公交。</p>' +
+          '<p>③ 驭鬼者与组织：驾驭、平衡、关押、外勤。</p>' +
+          '<p>④ 关押与暗域：黄金容器、封存点、鬼域内部。</p>' +
+          '<p>⑤ 源头与旧账：源头灵异、拼图碎片、民国遗留。</p>'
       },
       {
         title: '九大支柱',
         html:
           '<h2>九大支柱</h2>' +
-          '<p>规则体系 / 官方组织 / 民间驭鬼者与平衡者 / 街坊与普通人 / 黄金与资源体系 / 灰色生态 / 对家与失控 / 规则网络 / 消息与观察。</p>'
+          '<p>规则体系 / 官方组织 / 民间驭鬼者 / 街坊普通人 / 黄金资源 / 灰色生态 / 对家失控 / 规则网络 / 消息观察。</p>'
       },
       {
         title: '驭鬼者制度',
         html:
           '<h2>驭鬼者制度</h2>' +
-          '<p>路径：接触 → 观察规律 → 被迫或主动驾驭 → 学习平衡 → 稳定关押或持续平衡 → 高级平衡者。</p>' +
-          '<p>段位：普通人 → 接触者 → 初级平衡者 → 中级平衡者 → 高级平衡者 → 顶级平衡者。</p>'
+          '<p>接触 → 观察规律 → 驾驭 → 平衡 → 关押 → 高级平衡者。</p>' +
+          '<p>段位：普通人 → 接触者 → 初级 → 中级 → 高级 → 顶级平衡者。</p>'
       },
       {
         title: '黄金与关押',
         html:
           '<h2>黄金与关押</h2>' +
-          '<p>黄金是规则经济基础，也是关押、隔绝、延缓复苏的核心资源。容器一旦出现裂隙、变形，隔绝失效。</p>'
+          '<p>黄金是规则经济基础与关押核心资源。容器裂隙会导致隔绝失效。</p>'
       },
       {
         title: '本事与禁忌',
         html:
           '<h2>本事与禁忌</h2>' +
           '<p>本事：规则洞察、平衡驾驭、关押黄金、嘴皮子、心眼、暗门本事。</p>' +
-          '<p>禁忌：故意扩散规则、出卖同门、破坏关押、吃空配额、杀讲数的人。</p>'
+          '<p>禁忌：扩散规则、出卖同门、破坏关押、吃空配额。</p>'
       }
     ];
 
@@ -1089,7 +1127,7 @@
       $('wikiBody').innerHTML = WIKI[idx].html;
     }
 
-    /* ========== 100 场景 + 100 鬼 ========== */
+    /* 100场景 + 100鬼 */
     var locBase = [
       '老街巷口', '第三医院', '旧教学楼', '地下黑市', '组织外勤',
       '末班地铁', '黄金关押所', '幸福里小区', '废弃疗养院', '钟楼旧楼',
@@ -1206,7 +1244,7 @@
       '正行商家': [22, 10, 40, 80, 8]
     };
 
-    /* ========== 联机框架 ========== */
+    /* 联机框架 */
     var SUPABASE_URL = '';
     var SUPABASE_ANON = '';
     var onlineChannel = null;
@@ -1281,7 +1319,7 @@
         type: type || ''
       });
 
-      if (G.log.length > 60) {
+      if (G.log.length > 80) {
         G.log.pop();
       }
     }
@@ -1293,6 +1331,12 @@
 
       G.stats.黄金 = clamp(Math.round(G.stats.黄金), 0, 99);
       G.stats.鬼复苏 = clamp(Math.round(G.stats.鬼复苏), 0, 100);
+
+      if (G.containers == null) G.containers = 0;
+      if (G.items == null) G.items = {};
+      ['纸人', '红绳', '铜钱', '拼图'].forEach(function(k) {
+        if (G.items[k] == null) G.items[k] = 0;
+      });
     }
 
     function addNote(ghostName, law) {
@@ -1346,6 +1390,12 @@
         blackBuys: 0,
         seen: [],
         ach: [],
+        items: {
+          纸人: origin === '孤儿/善堂' ? 1 : 0,
+          红绳: origin === '规则学徒' ? 1 : 0,
+          铜钱: origin === '黄金家庭' ? 2 : 0,
+          拼图: 0
+        },
         stats: {
           规则理解: o[0],
           平衡: o[1],
@@ -1406,6 +1456,7 @@
       $('simSetup').style.display = 'flex';
     }
 
+    /* 进入地点：先进入调查阶段，再触发遭遇 */
     function enterLoc(id) {
       if (!G || !G.alive) return;
 
@@ -1476,36 +1527,124 @@
       G.turn++;
 
       scene = {
+        stage: 'investigate',
         loc: loc,
         ghost: ghost,
         trueLaw: trueLaw,
         surface: ghost.clues[Math.floor(Math.random() * ghost.clues.length)],
+        deepClue: ghost.clues[1] || ghost.clues[0],
         danger: danger,
         options: options,
         eliminated: eliminated,
         known: known,
         resolved: false,
-        claimed: false
+        claimed: false,
+        prepared: false,
+        saved: false
       };
 
       addLog(
         '进入【' +
         loc.name +
-        '】，遭遇「' +
-        ghost.name +
-        '」（危险' +
-        danger +
-        '）。'
-      );
-
-      broadcastAction(
-        '进入【' +
-        loc.name +
-        '】，遭遇「' +
+        '】外围，尚未直接触发「' +
         ghost.name +
         '」。'
       );
 
+      afterAction();
+    }
+
+    /* 调查阶段选择 */
+    function investigate(mode) {
+      if (!scene || scene.stage !== 'investigate') return;
+
+      if (mode === 'observe') {
+        var rate = clamp(35 + G.stats.规则理解 * 0.5 - scene.danger * 4, 15, 90);
+        var r = rnd(100);
+        var ok = r <= rate;
+
+        addLog('谨慎观察现场：' + r + '/' + Math.round(rate) + ' → ' + (ok ? '成功' : '失败'), ok ? 'good' : 'warn');
+
+        if (ok) {
+          G.stats.规则理解 += 3;
+
+          if (!scene.known && scene.eliminated.length < 2) {
+            for (var i = 0; i < scene.options.length; i++) {
+              if (!scene.options[i].correct && scene.eliminated.indexOf(i) === -1) {
+                scene.eliminated.push(i);
+                break;
+              }
+            }
+          }
+
+          addLog('观察有效，已排除一条错误规律。', 'good');
+        } else {
+          G.stats.体力 -= 6;
+          scene.danger = clamp(scene.danger + 1, 1, 6);
+          addLog('观察时被鬼察觉，危险+1，体力-6。', 'warn');
+        }
+      }
+
+      if (mode === 'probe') {
+        var cost = 1;
+
+        if ((G.items.铜钱 || 0) < 1 && G.stats.黄金 < 3) {
+          addLog('缺少铜钱或黄金，无法探测。', 'warn');
+          renderAll();
+          return;
+        }
+
+        if ((G.items.铜钱 || 0) >= 1) {
+          G.items.铜钱--;
+          addLog('消耗1枚铜钱进行灵异探测。');
+        } else {
+          G.stats.黄金 -= 3;
+          addLog('消耗3克黄金进行探测。');
+        }
+
+        var pRate = clamp(55 + G.stats.规则理解 * 0.3 - scene.danger * 5, 20, 92);
+        var pr = rnd(100);
+
+        if (pr <= pRate) {
+          scene.known = true;
+          addNote(scene.ghost.name, scene.trueLaw);
+          G.stats.规则理解 += 5;
+          addLog('探测成功，确认规律：' + scene.trueLaw, 'good');
+        } else {
+          G.stats.鬼复苏 += 8;
+          addLog('探测遭到反噬，鬼复苏+8。', 'warn');
+        }
+      }
+
+      if (mode === 'trap') {
+        if ((G.items.红绳 || 0) < 1) {
+          addLog('缺少红绳，无法布置陷阱。', 'warn');
+          renderAll();
+          return;
+        }
+
+        G.items.红绳--;
+        scene.prepared = true;
+        scene.danger = clamp(scene.danger - 1, 1, 6);
+        addLog('布置红绳陷阱，危险-1，遭遇时可额外选择诱饵路线。', 'good');
+      }
+
+      if (mode === 'rush') {
+        scene.danger = clamp(scene.danger + 1, 1, 6);
+        addLog('直接深入现场，危险+1，但可能发现更多物资。', 'warn');
+        scene.stage = 'encounter';
+        afterAction();
+        return;
+      }
+
+      if (mode === 'leave') {
+        scene = null;
+        addLog('暗中撤退，未惊动鬼。');
+        afterAction();
+        return;
+      }
+
+      scene.stage = 'encounter';
       afterAction();
     }
 
@@ -1544,30 +1683,46 @@
       );
     }
 
+    function trickChance() {
+      if (!scene) return 0;
+      return clamp(20 + G.stats.规则理解 * 0.45 - scene.danger * 4, 10, 88);
+    }
+
+    function rescueChance() {
+      if (!scene) return 0;
+      return clamp(25 + G.stats.体力 * 0.35 - scene.danger * 5, 10, 85);
+    }
+
     function bumpQuest(type) {
       if (!G.quest || G.quest.type !== type) return;
 
       G.quest.cur++;
 
       if (G.quest.cur >= G.quest.target) {
-        G.stats.黄金 += G.quest.type === 'seal' ? 15 : 10;
-
         if (G.quest.type === 'seal') {
+          G.stats.黄金 += 15;
           G.containers++;
+        } else if (G.quest.type === 'investigate') {
+          G.stats.黄金 += 10;
+          G.items.铜钱++;
+        } else if (G.quest.type === 'rescue') {
+          G.stats.黄金 += 12;
+          G.items.纸人++;
         }
 
         G.stats.规则理解 += 5;
         G.stats.鬼复苏 = Math.max(0, G.stats.鬼复苏 - 5);
         G.questDone++;
 
-        addLog('【外勤完成】获得奖励。', 'good');
+        addLog('【外勤完成】获得对应奖励。', 'good');
 
         G.quest = null;
       }
     }
 
+    /* 推理杀人规律 */
     function chooseLaw(i) {
-      if (!scene || scene.resolved || scene.known) return;
+      if (!scene || scene.stage !== 'encounter' || scene.resolved || scene.known) return;
       if (scene.eliminated.indexOf(i) !== -1) return;
 
       if (scene.options[i].correct) {
@@ -1584,7 +1739,7 @@
           'good'
         );
 
-        bumpQuest('insight');
+        bumpQuest('investigate');
       } else {
         scene.eliminated.push(i);
 
@@ -1600,6 +1755,7 @@
       afterAction();
     }
 
+    /* 遵守规律撤离 */
     function doObey() {
       if (!scene || scene.resolved) return;
 
@@ -1626,7 +1782,8 @@
 
         if (scene.known) {
           G.stats.鬼复苏 = Math.max(0, G.stats.鬼复苏 - 2);
-          addLog('严格按规律行动，安全脱离现场。', 'good');
+          G.stats.黄金 += 2;
+          addLog('严格按规律行动，安全脱离，并在现场回收2克黄金。', 'good');
         } else {
           G.stats.鬼复苏 += 3;
           addLog('凭直觉避开杀人规律，惊险脱身。', 'good');
@@ -1644,6 +1801,7 @@
       afterAction();
     }
 
+    /* 黄金封锁 */
     function doGold() {
       if (!scene || scene.resolved) return;
 
@@ -1708,6 +1866,7 @@
       afterAction();
     }
 
+    /* 以鬼制鬼 */
     function doBalance() {
       if (!scene || scene.resolved) return;
 
@@ -1751,6 +1910,148 @@
       afterAction();
     }
 
+    /* 祸水东引 / 设局骗鬼 */
+    function doTrick() {
+      if (!scene || scene.resolved) return;
+
+      var rate = Math.round(trickChance());
+      var r = rnd(100);
+      var ok = r <= rate;
+
+      addLog(
+        '设局祸水东引：' +
+        r +
+        '/' +
+        rate +
+        ' → ' +
+        (ok ? '成功' : '失败'),
+        ok ? 'good' : 'warn'
+      );
+
+      if (ok) {
+        scene.resolved = true;
+        G.stats.规则理解 += 6;
+        G.stats.黄金 += 6;
+        G.stats.鬼复苏 = Math.max(0, G.stats.鬼复苏 - 4);
+
+        addLog('成功将鬼引入对家布局，获得6克黄金并脱身。', 'good');
+      } else {
+        G.stats.体力 -= 15;
+        G.stats.鬼复苏 += 15;
+        scene.danger = clamp(scene.danger + 1, 1, 6);
+
+        addLog('布局失败，鬼被激怒，危险+1。', 'warn');
+      }
+
+      afterAction();
+    }
+
+    /* 抢救现场幸存者 */
+    function doRescue() {
+      if (!scene || scene.resolved || scene.saved) return;
+
+      var rate = Math.round(rescueChance());
+      var r = rnd(100);
+      var ok = r <= rate;
+
+      addLog(
+        '抢救现场幸存者：' +
+        r +
+        '/' +
+        rate +
+        ' → ' +
+        (ok ? '成功' : '失败'),
+        ok ? 'good' : 'warn'
+      );
+
+      scene.saved = true;
+
+      if (ok) {
+        G.stats.黄金 += 8;
+        G.items.纸人++;
+        G.stats.规则理解 += 4;
+        G.stats.鬼复苏 += 6;
+
+        addLog('成功救下幸存者，获得8克黄金与1个替死纸人。', 'good');
+
+        bumpQuest('rescue');
+      } else {
+        G.stats.体力 -= 18;
+        G.stats.鬼复苏 += 12;
+
+        addLog('救援失败，鬼魂暴走，体力-18，鬼复苏上升。', 'warn');
+      }
+
+      afterAction();
+    }
+
+    /* 用替死纸人或陷阱诱饵撤退 */
+    function doBait() {
+      if (!scene || scene.resolved) return;
+
+      var hasPaper = (G.items.纸人 || 0) > 0;
+      var hasTrap = scene.prepared;
+
+      if (!hasPaper && !hasTrap) {
+        addLog('没有替死纸人，也没有布置陷阱。', 'warn');
+        renderAll();
+        return;
+      }
+
+      if (hasPaper) {
+        G.items.纸人--;
+        G.stats.黄金 += 3;
+        scene.resolved = true;
+
+        addLog('留下替死纸人作诱饵，安全撤离并顺手带走3克黄金。', 'good');
+      } else {
+        scene.prepared = false;
+        G.stats.规则理解 += 4;
+        G.stats.黄金 += 5;
+        scene.resolved = true;
+
+        addLog('红绳陷阱成功引开鬼，回收现场5克黄金。', 'good');
+      }
+
+      afterAction();
+    }
+
+    /* 强闯赌命找源头拼图 */
+    function doDesperado() {
+      if (!scene || scene.resolved) return;
+
+      var rate = clamp(12 + G.stats.体力 * 0.25 - scene.danger * 7, 5, 55);
+      var r = rnd(100);
+      var ok = r <= rate;
+
+      addLog(
+        '强闯赌命：' +
+        r +
+        '/' +
+        Math.round(rate) +
+        ' → ' +
+        (ok ? '成功' : '失败'),
+        ok ? 'good' : 'warn'
+      );
+
+      if (ok) {
+        scene.resolved = true;
+        G.sealed++;
+        G.items.拼图++;
+        G.stats.规则理解 += 8;
+        G.stats.鬼复苏 += 12;
+
+        addLog('强行切入鬼域核心，获得1块残缺拼图并脱身。', 'good');
+      } else {
+        G.stats.体力 -= 28;
+        G.stats.鬼复苏 += 24 + scene.danger * 3;
+
+        addLog('强闯失败，被杀人规律正面冲击！体力-28，鬼复苏暴增。', 'warn');
+      }
+
+      afterAction();
+    }
+
     function doRetreat() {
       if (!scene || scene.resolved) return;
 
@@ -1774,6 +2075,7 @@
       afterAction();
     }
 
+    /* 黑市 */
     function buyIntel() {
       if (!G || !G.alive) return;
 
@@ -1789,12 +2091,7 @@
         addNote(scene.ghost.name, scene.trueLaw);
         G.blackBuys++;
 
-        addLog(
-          '黑市情报：记录「' +
-          scene.ghost.name +
-          '」规律。',
-          'good'
-        );
+        addLog('黑市情报：记录「' + scene.ghost.name + '」规律。', 'good');
 
         afterAction();
         return;
@@ -1828,13 +2125,7 @@
 
       addNote(pick.g.name, pick.l);
 
-      addLog(
-        '黑市买到情报：「' +
-        pick.g.name +
-        '」— ' +
-        pick.l,
-        'good'
-      );
+      addLog('黑市买到情报：「' + pick.g.name + '」— ' + pick.l, 'good');
 
       afterAction();
     }
@@ -1848,16 +2139,11 @@
         return;
       }
 
-      G.stats.黄金 -= 20;
+    G.stats.黄金 -= 20;
       G.containers = (G.containers || 0) + 1;
       G.blackBuys++;
 
-      addLog(
-        '购入黄金容器，现有' +
-        G.containers +
-        '个。',
-        'good'
-      );
+      addLog('购入黄金容器，现有' + G.containers + '个。', 'good');
 
       afterAction();
     }
@@ -1885,6 +2171,42 @@
       afterAction();
     }
 
+    function buyPaper() {
+      if (!G || !G.alive) return;
+
+      if (G.stats.黄金 < 18) {
+        addLog('黄金不足18克。', 'warn');
+        renderAll();
+        return;
+      }
+
+      G.stats.黄金 -= 18;
+      G.items.纸人 = (G.items.纸人 || 0) + 1;
+      G.blackBuys++;
+
+      addLog('购入替死纸人，现有' + G.items.纸人 + '个。', 'good');
+
+      afterAction();
+    }
+
+    function buyRope() {
+      if (!G || !G.alive) return;
+
+      if (G.stats.黄金 < 12) {
+        addLog('黄金不足12克。', 'warn');
+        renderAll();
+        return;
+      }
+
+      G.stats.黄金 -= 12;
+      G.items.红绳 = (G.items.红绳 || 0) + 1;
+      G.blackBuys++;
+
+      addLog('购入红绳，现有' + G.items.红绳 + '根。', 'good');
+
+      afterAction();
+    }
+
     function claimQuota() {
       if (!scene) return;
       if (scene.loc.id !== 'l4') return;
@@ -1895,10 +2217,7 @@
       G.stats.黄金 += 8;
       G.stats.鬼复苏 += 2;
 
-      addLog(
-        '领取组织外勤配额：黄金+8，鬼复苏+2。',
-        'good'
-      );
+      addLog('领取组织外勤配额：黄金+8，鬼复苏+2。', 'good');
 
       afterAction();
     }
@@ -1910,22 +2229,33 @@
         return;
       }
 
-      var t = rnd(2) === 1 ? 'seal' : 'insight';
+      var types = ['seal', 'investigate', 'rescue'];
+      var t = types[Math.floor(Math.random() * types.length)];
 
-      G.quest = {
-        type: t,
-        target: 2,
-        cur: 0,
-        txt: t === 'seal'
-          ? '关押2只厉鬼'
-          : '洞察记录2条规律'
-      };
+      if (t === 'seal') {
+        G.quest = {
+          type: 'seal',
+          target: 2,
+          cur: 0,
+          txt: '关押2只厉鬼'
+        };
+      } else if (t === 'investigate') {
+        G.quest = {
+          type: 'investigate',
+          target: 2,
+          cur: 0,
+          txt: '洞察记录2条规律'
+        };
+      } else {
+        G.quest = {
+          type: 'rescue',
+          target: 1,
+          cur: 0,
+          txt: '抢救1名现场幸存者'
+        };
+      }
 
-      addLog(
-        '接取组织外勤任务：' +
-        G.quest.txt +
-        '。'
-      );
+      addLog('接取组织外勤任务：' + G.quest.txt + '。');
 
       afterAction();
     }
@@ -1943,6 +2273,11 @@
       if (G.notes.length >= 1 && G.ach.indexOf('初窥规律') === -1) {
         G.ach.push('初窥规律');
         addLog('【成就】初窥规律', 'good');
+      }
+
+      if ((G.items.拼图 || 0) >= 1 && G.ach.indexOf('拼图持有者') === -1) {
+        G.ach.push('拼图持有者');
+        addLog('【成就】拼图持有者', 'good');
       }
 
       renderAll();
@@ -1965,12 +2300,7 @@
     function die(reason) {
       G.alive = false;
 
-      addLog(
-        '角色死亡：' +
-        reason +
-        '。触发继承。',
-        'warn'
-      );
+      addLog('角色死亡：' + reason + '。触发继承。', 'warn');
 
       G.deathReason =
         '<b style="color: var(--red);">死因：</b>' +
@@ -1988,7 +2318,7 @@
         '</b>条';
 
       G.inheritText =
-        '继承者保留六成笔记、55%规则理解、45%平衡、40%黄金与30%容器，鬼复苏重置为12。';
+        '继承者保留六成笔记、55%规则理解、45%平衡、40%黄金与30%容器、部分道具，鬼复苏重置为12。';
 
       $('deathReason').innerHTML = G.deathReason;
       $('deathStats').innerHTML = G.deathStats;
@@ -2013,6 +2343,8 @@
         ? Math.max(1, Math.round(G.notes.length * 0.6))
         : 0;
 
+      var prevItems = G.items || {};
+
       G.gen++;
       G.name = name;
       G.alive = true;
@@ -2026,9 +2358,15 @@
       };
 
       G.containers = Math.floor((G.containers || 0) * 0.3);
+      G.items = {
+        纸人: Math.floor((prevItems.纸人 || 0) * 0.4),
+        红绳: Math.floor((prevItems.红绳 || 0) * 0.4),
+        铜钱: Math.floor((prevItems.铜钱 || 0) * 0.5),
+        拼图: prevItems.拼图 || 0
+      };
+
       G.notes = G.notes.slice(-keep);
       G.quest = null;
-
       scene = null;
 
       $('deathModal').classList.remove('on');
@@ -2038,7 +2376,7 @@
         G.gen +
         '代】' +
         name +
-        '继承遗产与' +
+        '继承遗产、道具与' +
         G.notes.length +
         '条规则笔记。'
       );
@@ -2079,13 +2417,11 @@
           }
         });
 
-        if (G.containers == null) {
-          G.containers = 0;
-        }
+        if (G.containers == null) G.containers = 0;
+        if (!G.profile) G.profile = {};
+        if (!G.items) G.items = { 纸人: 0, 红绳: 0, 铜钱: 0, 拼图: 0 };
 
-        if (!G.profile) {
-          G.profile = {};
-        }
+        clampStats();
 
         $('simSetup').style.display = 'none';
         $('simGame').style.display = 'grid';
@@ -2108,6 +2444,8 @@
 
     function renderAll() {
       if (!G) return;
+
+      clampStats();
 
       $('charTitle').textContent =
         G.name +
@@ -2155,18 +2493,10 @@
       }).join('');
 
       $('charMeta').innerHTML =
-        '存活回合：<b>' +
-        G.turn +
-        '</b><br>' +
-        '累计关押：<b>' +
-        G.sealed +
-        '</b> 只<br>' +
-        '规则笔记：<b>' +
-        G.notes.length +
-        '</b> 条<br>' +
-        '黄金容器：<b>' +
-        (G.containers || 0) +
-        '</b> 个';
+        '回合:<b>' + G.turn + '</b> 关押:<b>' + G.sealed + '</b><br>' +
+        '容器:<b>' + (G.containers || 0) + '</b> 纸人:<b>' + (G.items.纸人 || 0) + '</b> ' +
+        '红绳:<b>' + (G.items.红绳 || 0) + '</b> 铜钱:<b>' + (G.items.铜钱 || 0) + '</b>' +
+        ((G.items.拼图 || 0) > 0 ? ' 拼图:<b>' + G.items.拼图 + '</b>' : '');
 
       var locBtn = $('locPickBtn');
 
@@ -2181,9 +2511,11 @@
       if (!scene) {
         srv += '<button class="srv-btn blue" onclick="rest()">休整：体力+10 鬼复苏+2</button>';
       } else if (scene.loc.id === 'l3') {
-        srv += '<button class="srv-btn" onclick="buyIntel()">买情报 15克</button>';
-        srv += '<button class="srv-btn" onclick="buyContainer()">买容器 20克</button>';
+        srv += '<button class="srv-btn" onclick="buyIntel()">情报 15克</button>';
+        srv += '<button class="srv-btn" onclick="buyContainer()">容器 20克</button>';
         srv += '<button class="srv-btn" onclick="buySuppress()">压制剂 25克</button>';
+        srv += '<button class="srv-btn" onclick="buyPaper()">纸人 18克</button>';
+        srv += '<button class="srv-btn" onclick="buyRope()">红绳 12克</button>';
       } else if (scene.loc.id === 'l4') {
         if (scene.resolved && !scene.claimed) {
           srv += '<button class="srv-btn blue" onclick="claimQuota()">领配额 +8金</button>';
@@ -2207,22 +2539,46 @@
 
       if (!scene) {
         box.innerHTML =
-          '<div class="map-intro">' +
-          '<b>100个场景 · 100只鬼</b>' +
-          '<div>点击「选择地点」打开大列表，可上下滑、搜索、筛选；也可随机探索。</div>' +
-          '<div>进入现场后看线索推理杀人规律，选错反噬。</div>' +
-          '<div>黑市可买情报/容器/压制剂；组织外勤可接任务；空地图可休整。</div>' +
-          '</div>';
+          '<div class="scene-title">街区入口</div>' +
+          '<p class="clue-line">点击「选择地点」打开完整列表，或随机探索。进入场景后先做调查选择，再触发鬼魂遭遇。</p>' +
+          '<p class="clue-line"><b>提示：</b>黑市在“地下黑市”，组织外勤在“组织外勤”，黄金关押所在“黄金关押所”。</p>';
 
         acts.innerHTML = '';
-      } else {
+      } else if (scene.stage === 'investigate') {
+        box.innerHTML =
+          '<div class="scene-title">' +
+          scene.loc.icon +
+          ' ' +
+          scene.loc.name +
+          ' · 外围调查</div>' +
+          '<div class="clue-line"><b>地点危险：</b>' +
+          scene.danger +
+          ' · 传闻鬼魂：「' +
+          scene.ghost.name +
+          '」</div>' +
+          '<div class="clue-line"><b>表面痕迹：</b>' +
+          scene.surface +
+          '</div>' +
+          '<div class="law-box">你尚未正面遭遇，先决定怎么调查现场。</div>' +
+          '<div class="choice-group">' +
+          '<div class="choice-title">选择调查方式（不同选择结果不同）</div>' +
+          '<button class="choice-btn good" onclick="investigate(\'observe\')"><b>谨慎观察现场</b><small>成功率 ' +
+          Math.round(clamp(35 + G.stats.规则理解 * 0.5 - scene.danger * 4, 15, 90)) +
+          '% · 成功排除一条错误规律；失败危险+1 体力-6</small></button>' +
+          '<button class="choice-btn" onclick="investigate(\'probe\')"><b>灵异探测</b><small>消耗1铜钱或3克黄金 · 成功直接确认规律；失败鬼复苏+8</small></button>' +
+          '<button class="choice-btn" onclick="investigate(\'trap\')"><b>布置红绳陷阱</b><small>消耗1红绳 · 危险-1，遭遇后可用陷阱诱饵</small></button>' +
+          '<button class="choice-btn danger" onclick="investigate(\'rush\')"><b>直接深入现场</b><small>危险+1 · 跳过调查立即遭遇，可能多拿物资</small></button>' +
+          '<button class="choice-btn" onclick="investigate(\'leave\')"><b>暗中撤退</b><small>不惊动鬼，直接离开现场</small></button>' +
+          '</div>';
+
+        acts.innerHTML = '<button class="act-btn" style="grid-column:1/-1" onclick="doRetreat()"><b>直接撤退回街区</b><small>体力-2 鬼复苏+1</small></button>';
+      } else if (scene.stage === 'encounter') {
         var g = scene.ghost;
         var lawHtml = '';
 
         if (scene.known) {
           lawHtml =
-            '<div class="law-box known">' +
-            '<b>已确认规律：</b>' +
+            '<div class="law-box known"><b>已确认规律：</b>' +
             scene.trueLaw +
             '</div>';
         } else {
@@ -2244,38 +2600,63 @@
           }).join('');
 
           lawHtml =
-            '<div class="law-box">' +
-            '<b>杀人规律未知：</b>根据线索选一条（选错反噬）' +
-            '</div>' +
-            '<div class="law-options">' +
+            '<div class="law-box"><b>杀人规律未知：</b>根据线索选一条（选错反噬）</div>' +
+            '<div class="choice-group">' +
             optsHtml +
             '</div>';
         }
 
         box.innerHTML =
-          '<div class="ghost-box">' +
-          '<svg viewBox="0 0 100 130" style="width: 100%; max-height: 100px;">' +
+          '<div class="scene-head">' +
+          '<div class="ghost-mini">' +
+          '<svg viewBox="0 0 100 130" style="width: 42px; height: 52px;">' +
           '<path d="M50 8 C22 8 16 42 18 78 C19 96 12 112 24 120 C32 125 37 113 43 120 C49 127 55 127 61 120 C67 113 72 125 80 120 C92 112 85 96 86 78 C88 42 78 8 50 8Z" fill="#1c2633" stroke="#b8942e" stroke-width="1.5"/>' +
           '<ellipse cx="38" cy="55" rx="4" ry="7" fill="#ff3b3b"/>' +
           '<ellipse cx="62" cy="55" rx="4" ry="7" fill="#ff3b3b"/>' +
           '</svg>' +
-          '<div class="ghost-tag">' +
-          g.name +
-          ' · 危' +
-          scene.danger +
+          '<span>' + g.name + '</span>' +
           '</div>' +
-          '</div>' +
-          '<div class="scene-text">' +
+          '<div>' +
           '<div class="scene-title">' +
           scene.loc.icon +
           scene.loc.name +
           ' · 遭遇「' +
           g.name +
           '」</div>' +
-          '<div class="clue-line"><b>线索：</b>' +
+          '<div class="clue-line"><b>危险：</b>' +
+          scene.danger +
+          ' · <b>线索：</b>' +
           scene.surface +
           '</div>' +
+          '<div class="clue-line"><b>深层线索：</b>' +
+          scene.deepClue +
+          '</div>' +
+          '</div>' +
+          '</div>' +
           lawHtml +
+          '<div class="choice-group">' +
+          '<div class="choice-title">选择应对策略（不同选择结果不同）</div>' +
+          '<button class="choice-btn good" onclick="doObey()"><b>遵守规律·撤离</b><small>成功率 ' +
+          (scene.known ? 95 : Math.round(clamp(10 + G.stats.规则理解 * 0.35 - scene.danger * 4, 5, 55))) +
+          '% · 稳定活命，回收少量黄金</small></button>' +
+          '<button class="choice-btn" onclick="doGold()"><b>黄金容器封锁</b><small>耗 ' +
+          goldCost() +
+          ' 克' +
+          ((G.containers || 0) > 0 ? '+容器' : '') +
+          ' · 成功率 ' +
+          Math.round(goldChance()) +
+          '% · 成功关押并累计封印</small></button>' +
+          '<button class="choice-btn danger" onclick="doBalance()"><b>以鬼制鬼·驾驭</b><small>成功率 ' +
+          Math.round(balanceChance()) +
+          '% · 成功关押但鬼复苏大涨；失败严重反噬</small></button>' +
+          '<button class="choice-btn" onclick="doTrick()"><b>祸水东引·设局</b><small>成功率 ' +
+          Math.round(trickChance()) +
+          '% · 成功拿黄金脱身；失败危险+1</small></button>' +
+          (!scene.saved ? '<button class="choice-btn" onclick="doRescue()"><b>抢救现场幸存者</b><small>成功率 ' +
+          Math.round(rescueChance()) +
+          '% · 成功得黄金+纸人；失败双倍反噬</small></button>' : '') +
+          '<button class="choice-btn" onclick="doBait()"><b>诱饵撤退</b><small>消耗替死纸人或已布置红绳陷阱 · 安全撤离并拿黄金</small></button>' +
+          '<button class="choice-btn danger" onclick="doDesperado()"><b>强闯赌命·找拼图</b><small>低成功率 · 成功关押并得1块残缺拼图；失败重伤+高复苏</small></button>' +
           '</div>';
 
         if (scene.resolved) {
@@ -2284,38 +2665,12 @@
             '<b>返回街区</b><small>选择下一处地点或休整</small>' +
             '</button>';
         } else {
-          var obeyRate = scene.known
-            ? 95
-            : Math.round(
-                clamp(
-                  10 + G.stats.规则理解 * 0.35 - scene.danger * 4,
-                  5,
-                  55
-                )
-              );
-
-          var cost = goldCost();
-
           acts.innerHTML =
-            '<button class="act-btn" onclick="doObey()">' +
-            '<b>遵守规律·撤离</b><small>成功率 ' +
-            obeyRate +
-            '%</small>' +
-            '</button>' +
-            '<button class="act-btn" onclick="doGold()">' +
-            '<b>黄金封锁</b><small>耗 ' +
-            cost +
-            ' 克 · 成功率 ' +
-            Math.round(goldChance()) +
-            '%</small>' +
-            '</button>' +
-            '<button class="act-btn" onclick="doBalance()">' +
-            '<b>以鬼制鬼</b><small>成功率 ' +
-            Math.round(balanceChance()) +
-            '% · 复苏大涨</small>' +
-            '</button>' +
             '<button class="act-btn" onclick="doRetreat()">' +
             '<b>撤退回街区</b><small>体力-2 鬼复苏+1</small>' +
+            '</button>' +
+            '<button class="act-btn" onclick="leaveResolved()">' +
+            '<b>查看结果</b><small>现场处理后返回</small>' +
             '</button>';
         }
       }
@@ -2340,7 +2695,7 @@
 
         if (!G.notes.length) {
           noteList.innerHTML =
-            '<div style="color: var(--dim);">尚未记录规律。看线索推断，或去黑市买情报。</div>';
+            '<div style="color: var(--dim);">尚未记录规律。看线索推断、探测，或去黑市买情报。</div>';
         } else {
           noteList.innerHTML = G.notes.map(function(n) {
             return (
@@ -2378,7 +2733,7 @@
       $(id).classList.add('on');
     }
 
-    /* ========== 地点选择弹窗：可顺畅上下滑 ========== */
+    /* 地点列表弹窗 */
     var locFilter = 'all';
 
     function openLocPicker() {
