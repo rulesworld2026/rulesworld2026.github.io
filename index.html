@@ -2,2253 +2,2261 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>人间炼狱 · 规则沙盘</title>
 <style>
-:root {
-  --bg-main: #090c11;
-  --bg-panel: #111722;
-  --bg-card: #151d2b;
-  --bg-hover: #1e293b;
-  --gold: #d4a84f;
-  --gold-bright: #f3c869;
-  --blue: #4f8fd4;
-  --green: #4fc47a;
-  --red: #d9534f;
-  --blood: #9b2c2c;
-  --text-main: #e6edf7;
-  --text-dim: #8b9bb4;
-  --border: #263247;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background: var(--bg-main);
-  color: var(--text-main);
-  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
-  line-height: 1.55;
-  min-height: 100vh;
-  padding-bottom: 40px;
-}
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  background: #0d121a;
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.brand {
-  color: var(--gold-bright);
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: 1px;
-}
-.top-actions {
-  display: flex;
-  gap: 8px;
-}
-.btn {
-  background: #172132;
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  padding: 6px 12px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: 0.15s;
-}
-.btn:hover { background: var(--bg-hover); border-color: var(--gold); }
-.btn-gold { background: var(--gold); color: #141006; font-weight: 700; border-color: var(--gold-bright); }
-.btn-gold:hover { background: var(--gold-bright); }
-.btn-danger { background: #3a1717; border-color: #7c2d2d; color: #f6b2b2; }
-.btn-blue { border-color: var(--blue); color: #9fc9f7; }
-.btn-sm { padding: 4px 9px; font-size: 12px; }
-.hidden { display: none !important; }
-
-.create-wrap {
-  max-width: 960px;
-  margin: 50px auto;
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 24px;
-  box-shadow: 0 10px 35px rgba(0,0,0,0.6);
-}
-.create-title {
-  color: var(--gold-bright);
-  font-size: 20px;
-  margin-bottom: 10px;
-}
-.create-desc {
-  color: var(--text-dim);
-  font-size: 13px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 12px;
-}
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px 20px;
-}
-.form-item label {
-  display: block;
-  font-size: 12px;
-  color: var(--text-dim);
-  margin-bottom: 5px;
-}
-.form-item input, .form-item select {
-  width: 100%;
-  background: #0c1119;
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 8px 10px;
-  font-size: 13px;
-  outline: none;
-}
-.form-item input:focus, .form-item select:focus { border-color: var(--gold); }
-.combo-preview {
-  margin-top: 16px;
-  background: #0d141f;
-  border: 1px solid #2b3b54;
-  border-radius: 6px;
-  padding: 12px;
-  font-size: 12.5px;
-  color: #b7c8e0;
-}
-.combo-preview strong { color: var(--gold-bright); }
-.create-actions {
-  margin-top: 18px;
-  display: flex;
-  gap: 12px;
-}
-
-.layout-main {
-  display: grid;
-  grid-template-columns: 210px 1fr;
-  min-height: calc(100vh - 55px);
-}
-.sidebar {
-  background: #0c1119;
-  border-right: 1px solid var(--border);
-  padding: 12px 0;
-}
-.side-item {
-  padding: 11px 18px;
-  color: var(--text-dim);
-  font-size: 13.5px;
-  cursor: pointer;
-  border-left: 3px solid transparent;
-}
-.side-item:hover { background: #131b28; color: var(--text-main); }
-.side-item.active {
-  background: #182334;
-  color: var(--gold-bright);
-  border-left-color: var(--gold);
-  font-weight: 600;
-}
-.content-area {
-  padding: 14px 18px;
-  max-width: 1180px;
-}
-.codex-box {
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 18px;
-}
-.codex-box h3 {
-  color: var(--gold-bright);
-  margin-bottom: 12px;
-  font-size: 17px;
-}
-.codex-box p, .codex-box li {
-  font-size: 13.5px;
-  color: #d3deee;
-  margin-bottom: 8px;
-}
-.codex-box ul { padding-left: 20px; }
-
-.card-panel {
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 14px;
-  margin-bottom: 12px;
-}
-.char-header {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 16px;
-}
-.char-name {
-  color: var(--gold-bright);
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-.char-sub {
-  color: var(--text-dim);
-  font-size: 12px;
-  margin-bottom: 8px;
-}
-.char-bio-box {
-  border-left: 3px solid var(--gold);
-  padding-left: 10px;
-  background: #121a27;
-  padding: 8px 10px;
-  border-radius: 0 5px 5px 0;
-  font-size: 12.5px;
-  margin-bottom: 8px;
-}
-.char-bio-box .skill-desc {
-  color: #8ec5fc;
-  margin-top: 4px;
-}
-.stat-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
-  font-size: 12.5px;
-}
-.stat-label { width: 62px; color: var(--text-dim); }
-.stat-bar-bg {
-  flex: 1;
-  height: 8px;
-  background: #1a2434;
-  border-radius: 4px;
-  overflow: hidden;
-}
-.stat-bar-fill { height: 100%; border-radius: 4px; }
-.bar-green { background: linear-gradient(90deg, #2d8a4e, #4fc47a); }
-.bar-blue { background: linear-gradient(90deg, #285f9e, #4f8fd4); }
-.bar-gold { background: linear-gradient(90deg, #9e7928, #f3c869); }
-.bar-red { background: linear-gradient(90deg, #7c1f1f, #e04f4f); }
-.stat-val { width: 34px; text-align: right; color: var(--text-main); font-weight: 600; }
-
-.char-resources {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px 10px;
-  font-size: 12px;
-  color: var(--text-dim);
-  margin-top: 8px;
-}
-.char-resources span b { color: var(--gold); }
-
-.action-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 10px;
-}
-.action-bar select, .action-bar input {
-  background: #0d141f;
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 7px 10px;
-  font-size: 13px;
-}
-
-.scene-title {
-  color: #e05a5a;
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.scene-text {
-  font-size: 13.5px;
-  color: #d8e3f2;
-  margin-bottom: 8px;
-}
-.scene-hint {
-  font-size: 12.5px;
-  color: #c9a959;
-  margin-bottom: 8px;
-}
-.encounter-box {
-  background: #171419;
-  border: 1px solid #5e2f2f;
-  border-radius: 6px;
-  padding: 12px;
-  margin-top: 10px;
-}
-.encounter-title {
-  color: #ff7b7b;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.rule-option {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: #141c29;
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 9px 12px;
-  margin-top: 7px;
-  cursor: pointer;
-  font-size: 13px;
-}
-.rule-option:hover { border-color: var(--gold); background: #1c2739; }
-.rule-option.selected { border-color: var(--gold-bright); background: #283347; }
-
-.exposure-banner {
-  background: #3b1212;
-  border: 1px solid #b83b3b;
-  color: #ffbaba;
-  padding: 9px 12px;
-  border-radius: 6px;
-  margin-top: 10px;
-  font-size: 13px;
-  animation: pulseRed 1.1s infinite alternate;
-}
-@keyframes pulseRed {
-  from { box-shadow: 0 0 4px #7c1f1f; }
-  to { box-shadow: 0 0 14px #d9534f; }
-}
-
-.footer-panels {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 10px;
-}
-.small-panel {
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-size: 12.5px;
-}
-.small-panel h4 {
-  color: var(--gold);
-  font-size: 13px;
-  margin-bottom: 6px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.log-list {
-  max-height: 145px;
-  overflow-y: auto;
-  font-size: 12px;
-  color: #9db0ca;
-}
-.log-item { padding: 3px 0; border-bottom: 1px dashed #1d2738; }
-
-.modal-mask {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.72);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 200;
-  padding: 16px;
-}
-.modal-box {
-  background: #121925;
-  border: 1px solid #364663;
-  border-radius: 9px;
-  max-width: 760px;
-  width: 100%;
-  max-height: 86vh;
-  overflow-y: auto;
-  padding: 18px;
-}
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 10px;
-  margin-bottom: 12px;
-}
-.modal-header h3 { color: var(--gold-bright); font-size: 17px; }
-.npc-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.npc-card {
-  background: #0e1520;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px;
-}
-.npc-card h5 { color: var(--gold); margin-bottom: 4px; font-size: 14px; }
-.npc-card p { font-size: 12px; color: var(--text-dim); margin-bottom: 6px; }
-.trade-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  padding: 4px 0;
-  border-bottom: 1px solid #1b2638;
-}
-
-.death-box {
-  background: #1a0e12;
-  border: 1px solid #822c38;
-  border-radius: 8px;
-  padding: 16px;
-  margin-top: 12px;
-}
-.death-title {
-  color: #ff6b6b;
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-.future-box {
-  background: #0e1624;
-  border: 1px solid #395885;
-  border-radius: 8px;
-  padding: 14px;
-  margin-top: 12px;
-}
-.future-title {
-  color: #7cc0ff;
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-.tag {
-  display: inline-block;
-  background: #1d2a3f;
-  color: #9fc4ef;
-  border-radius: 3px;
-  padding: 1px 6px;
-  font-size: 11px;
-  margin-right: 4px;
-}
-@media (max-width: 820px) {
-  .layout-main { grid-template-columns: 1fr; }
-  .sidebar { display: flex; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
-  .side-item { white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; }
-  .side-item.active { border-bottom-color: var(--gold); }
-  .char-header, .form-grid, .npc-grid, .footer-panels { grid-template-columns: 1fr; }
-}
+  :root{
+    --bg:#080c14;
+    --panel:#111827;
+    --panel2:#0d1420;
+    --line:#1e293b;
+    --gold:#eab308;
+    --gold2:#ca8a04;
+    --txt:#e2e8f0;
+    --muted:#94a3b8;
+    --red:#ef4444;
+    --cyan:#38bdf8;
+    --green:#22c55e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:13px;
+    line-height:1.45;
+    padding-bottom:40px;
+    user-select:none;
+  }
+  .topbar{
+    position:sticky;top:0;z-index:900;
+    background:rgba(8,12,20,0.96);
+    border-bottom:1px solid var(--line);
+    padding:8px 10px;
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    backdrop-filter:blur(6px);
+  }
+  .brand{
+    color:var(--gold);
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:0.5px;
+    white-space:nowrap;
+  }
+  .nav-btns{display:flex;gap:5px;flex-wrap:nowrap;}
+  .nav-btn{
+    background:#131c2e;
+    border:1px solid #26354d;
+    color:var(--txt);
+    padding:5px 7px;
+    border-radius:6px;
+    font-size:12px;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:0.15s;
+  }
+  .nav-btn.active{
+    border-color:var(--cyan);
+    color:#fff;
+    background:#17253d;
+    box-shadow:0 0 6px rgba(56,189,248,0.35);
+  }
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:8px;
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px;
+    margin-bottom:8px;
+  }
+  .card-title{
+    color:var(--gold);
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:5px;
+  }
+  .sub-desc{
+    color:var(--muted);
+    font-size:11.5px;
+    margin-bottom:8px;
+    line-height:1.4;
+  }
+  .grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+  }
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    margin-bottom:6px;
+  }
+  .field label{
+    font-size:11px;
+    color:var(--muted);
+  }
+  .field input,.field select{
+    width:100%;
+    background:var(--panel2);
+    border:1px solid #26354d;
+    color:var(--txt);
+    padding:6px 8px;
+    border-radius:6px;
+    font-size:12.5px;
+    outline:none;
+  }
+  .field input:focus,.field select:focus{
+    border-color:var(--cyan);
+  }
+  .btn-row{
+    display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;
+  }
+  .btn{
+    background:#182338;
+    border:1px solid #2d405e;
+    color:var(--txt);
+    padding:7px 10px;
+    border-radius:6px;
+    font-size:12px;
+    cursor:pointer;
+    transition:0.15s;
+    text-align:center;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-gold{
+    background:linear-gradient(180deg,#ca8a04,#a16207);
+    border-color:#eab308;
+    color:#fff;
+    font-weight:700;
+  }
+  .btn-danger{
+    background:#7f1d1d;
+    border-color:#ef4444;
+    color:#fecaca;
+  }
+  .btn-cyan{
+    background:#0c4a6e;
+    border-color:#38bdf8;
+    color:#e0f2fe;
+  }
+  /* 角色属性紧凑区 */
+  .status-head{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:8px;
+  }
+  .char-name{
+    color:var(--gold);
+    font-weight:700;
+    font-size:15px;
+  }
+  .char-tag{
+    color:var(--muted);
+    font-size:11px;
+  }
+  .ability-box{
+    border-left:2px solid var(--cyan);
+    padding-left:6px;
+    margin:5px 0;
+    font-size:11.5px;
+    color:#cbd5e1;
+  }
+  .ability-box b{color:var(--cyan);}
+  .bars{
+    display:flex;flex-direction:column;gap:3px;
+    min-width:170px;
+  }
+  .bar-row{
+    display:flex;align-items:center;gap:5px;
+    font-size:11px;
+  }
+  .bar-label{width:48px;color:var(--muted);}
+  .bar-track{
+    flex:1;height:7px;background:#1e293b;border-radius:99px;overflow:hidden;
+  }
+  .bar-fill{height:100%;border-radius:99px;}
+  .bar-val{width:26px;text-align:right;color:var(--txt);}
+  .res-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:4px;margin-top:6px;
+    font-size:11.5px;
+    background:var(--panel2);
+    padding:5px 6px;
+    border-radius:6px;
+    border:1px solid #1b2638;
+  }
+  .res-item span{color:var(--muted);}
+  /* 场景与主控 */
+  .action-bar{
+    display:flex;gap:5px;flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .scene-card{
+    background:var(--panel2);
+    border:1px solid #223047;
+    border-radius:8px;
+    padding:9px;
+    min-height:150px;
+  }
+  .scene-title{
+    color:#f87171;
+    font-weight:700;
+    font-size:14px;
+    margin-bottom:4px;
+  }
+  .scene-meta{
+    font-size:11.5px;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  .scene-text{
+    font-size:12.5px;
+    color:#e2e8f0;
+    margin-bottom:6px;
+  }
+  .countdown-bar{
+    height:6px;background:#1e293b;border-radius:99px;overflow:hidden;margin:6px 0;
+  }
+  .countdown-fill{
+    height:100%;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);
+    transition:width 0.3s linear;
+  }
+  .choice-list{
+    display:flex;flex-direction:column;gap:5px;
+    margin-top:6px;
+  }
+  .choice-btn{
+    background:#162235;
+    border:1px solid #2c4060;
+    color:#e2e8f0;
+    padding:7px 9px;
+    border-radius:6px;
+    text-align:left;
+    font-size:12px;
+    cursor:pointer;
+  }
+  .choice-btn:active{background:#1e3350;}
+  .log-box{
+    background:var(--panel2);
+    border:1px solid #1b2638;
+    border-radius:8px;
+    padding:6px 8px;
+    font-size:11.5px;
+    color:#94a3b8;
+    max-height:115px;
+    overflow-y:auto;
+  }
+  .log-line{
+    border-bottom:1px dashed #1e293b;
+    padding:2px 0;
+  }
+  .log-line:last-child{border-bottom:none;}
+  /* 设定页 */
+  .settings-layout{
+    display:grid;
+    grid-template-columns:105px 1fr;
+    gap:8px;
+  }
+  .settings-menu{
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .set-tab{
+    background:#131c2e;
+    border:1px solid #223047;
+    color:#cbd5e1;
+    padding:7px 6px;
+    border-radius:6px;
+    font-size:11.5px;
+    text-align:left;
+    cursor:pointer;
+  }
+  .set-tab.active{
+    background:#1e293b;
+    border-left:3px solid var(--gold);
+    color:var(--gold);
+    font-weight:700;
+  }
+  .settings-content{
+    background:var(--panel2);
+    border:1px solid #223047;
+    border-radius:8px;
+    padding:8px;
+    font-size:12px;
+    min-height:220px;
+  }
+  .settings-content h3{
+    color:var(--gold);
+    font-size:14px;
+    margin-bottom:6px;
+  }
+  .settings-content p{
+    margin-bottom:6px;
+    color:#cbd5e1;
+  }
+  .settings-content ul{
+    padding-left:16px;
+    margin-bottom:6px;
+    color:#cbd5e1;
+  }
+  /* 交易与弹窗 */
+  .modal-mask{
+    position:fixed;inset:0;z-index:2000;
+    background:rgba(0,0,0,0.78);
+    display:none;align-items:center;justify-content:center;
+    padding:10px;
+  }
+  .modal-mask.show{display:flex;}
+  .modal-box{
+    background:var(--panel);
+    border:1px solid var(--gold2);
+    border-radius:10px;
+    padding:12px;
+    max-width:460px;
+    width:100%;
+    max-height:86vh;
+    overflow-y:auto;
+  }
+  .modal-title{
+    color:var(--red);
+    font-weight:700;
+    font-size:15px;
+    margin-bottom:6px;
+  }
+  .tag{
+    display:inline-block;
+    padding:1px 5px;
+    border-radius:4px;
+    font-size:10.5px;
+    background:#1e293b;
+    color:var(--cyan);
+    margin-right:3px;
+  }
+  .hidden{display:none !important;}
+  @media (max-width:420px){
+    body{font-size:12px;}
+    .brand{font-size:12.5px;}
+    .nav-btn{padding:4px 5px;font-size:11px;}
+    .bars{min-width:135px;}
+  }
 </style>
 </head>
-<body><div class="topbar">
+<body>
+
+<div class="topbar">
   <div class="brand">人间炼狱 · 规则沙盘</div>
-  <div class="top-actions">
-    <button class="btn" id="btnMusic" onclick="toggleMusic()">🎵 音乐</button>
-    <button class="btn" id="btnTradeTop" onclick="openTradeModal()">💰 交易</button>
-    <button class="btn btn-blue" id="btnSandboxTop" onclick="showView('sandbox')">沙盘</button>
-    <button class="btn" id="btnSettingTop" onclick="showView('codex')">设定</button>
+  <div class="nav-btns">
+    <button class="nav-btn" data-action="nav" data-view="music">🎵音乐</button>
+    <button class="nav-btn" data-action="nav" data-view="trade">💰交易</button>
+    <button class="nav-btn active" data-action="nav" data-view="sandbox">沙盘</button>
+    <button class="nav-btn" data-action="nav" data-view="settings">设定</button>
   </div>
 </div>
 
-<!-- 角色创建界面 -->
-<div id="createScreen" class="create-wrap">
-  <div class="create-title">创建专属角色 · 踏入人间炼狱</div>
-  <div class="create-desc">
-    100 个场景 + 100 只鬼。严格遵循铁律：鬼无法被杀死、只有鬼能对付鬼、固定触发条件与杀人规律、黄金隔绝、驾驭加速复苏。遭遇时有限定思考时间，选错会被鬼发现并进入额外暴露时间。死后可知死因，洞察达标可窥见“没有你的未来”。
-  </div>
-  <div class="form-grid">
-    <div class="form-item">
-      <label>姓名</label>
-      <input id="inpName" value="杨间" placeholder="输入姓名">
-    </div>
-    <div class="form-item">
-      <label>称号/代号</label>
-      <input id="inpTitle" placeholder="例：鬼眼" value="鬼眼">
-    </div>
-    <div class="form-item">
-      <label>性别</label>
-      <select id="inpGender">
-        <option value="男">男</option>
-        <option value="女">女</option>
-        <option value="未知">未知</option>
-      </select>
-    </div>
-    <div class="form-item">
-      <label>年龄</label>
-      <input id="inpAge" type="number" value="18" min="12" max="80">
-    </div>
-    <div class="form-item">
-      <label>年代（决定灵异强度与杨间成神环境）</label>
-      <select id="inpEra" onchange="updateComboPreview()">
-        <option value="复苏初期">复苏初期（规则初显，黄金便宜，杨间起步）</option>
-        <option value="复苏高峰">复苏高峰（万鬼咆哮，厉鬼复苏潮，成神争夺激烈）</option>
-        <option value="规则常态">规则常态（灵异常态化，旧账浮现，神位已定或空缺）</option>
-      </select>
-    </div>
-    <div class="form-item">
-      <label>出身（影响初始属性、资金、物品、隐藏因果）</label>
-      <select id="inpOrigin" onchange="updateComboPreview()">
-        <option value="普通学生">普通学生</option>
-        <option value="上班族">上班族</option>
-        <option value="医生护士">医生护士</option>
-        <option value="黄金家庭">黄金家庭</option>
-        <option value="幸存者旁支">幸存者旁支</option>
-        <option value="组织相关">组织相关</option>
-        <option value="孤儿/善堂">孤儿/善堂</option>
-        <option value="规则学徒">规则学徒</option>
-        <option value="快递骑手">快递骑手</option>
-        <option value="正行商家">正行商家</option>
-      </select>
-    </div>
-    <div class="form-item">
-      <label>本命鬼 / 驾驭能力（神秘复苏体系扩展）</label>
-      <select id="inpGhost" onchange="updateComboPreview()"></select>
-    </div>
-    <div class="form-item">
-      <label>外貌特征</label>
-      <input id="inpLook" placeholder="例：左手缠黑布" value="左手缠黑布">
-    </div>
-    <div class="form-item">
-      <label>初始习惯（影响洞察与首遇判定）</label>
-      <input id="inpHabit" placeholder="例：进门先看门缝" value="进门先看门缝">
-    </div>
-    <div class="form-item">
-      <label>联机房间号（可空）</label>
-      <input id="inpRoom" placeholder="同房间共享事件">
-    </div>
-    <div class="form-item">
-      <label>联机昵称</label>
-      <input id="inpNick" placeholder="默认用姓名">
-    </div>
-  </div>
-  <div class="combo-preview" id="comboPreview"></div>
-  <div class="create-actions">
-    <button class="btn btn-gold" onclick="enterSandbox()">进入沙盘</button>
-    <button class="btn" onclick="showView('codex')">先看设定</button>
-  </div>
-</div>
+<div class="wrap">
 
-<!-- 主界面 -->
-<div id="mainLayout" class="layout-main hidden">
-  <div class="sidebar">
-    <div class="side-item" data-view="law" onclick="showView('law')">核心铁律</div>
-    <div class="side-item" data-view="expose" onclick="showView('expose')">思考与暴露</div>
-    <div class="side-item" data-view="myghost" onclick="showView('myghost')">我的鬼能力</div>
-    <div class="side-item" data-view="enemyghost" onclick="showView('enemyghost')">对面鬼能力</div>
-    <div class="side-item" data-view="trade" onclick="showView('trade')">NPC 交易</div>
-    <div class="side-item" data-view="era" onclick="showView('era')">年代与五层</div>
-    <div class="side-item active" data-view="sandbox" onclick="showView('sandbox')">沙盘主控</div>
+  <!-- ================= 1. 角色创建视图 ================= -->
+  <div id="view-create" class="card">
+    <div class="card-title">创建专属角色 · 踏入人间炼狱</div>
+    <div class="sub-desc">
+      100 个场景 + 100 只鬼。严格遵循铁律：鬼无法被杀死、只有鬼能对付鬼、固定触发条件与杀人规律、黄金隔绝、驾驭加速复苏。遭遇时有限定思考时间，选错会被鬼发现并进入额外暴露时间。死后可知死因，洞察达标可窥见“没有你的未来”。
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>姓名</label>
+        <input id="inp-name" value="杨间" placeholder="例：杨间">
+      </div>
+      <div class="field">
+        <label>称号/代号</label>
+        <input id="inp-title" value="鬼眼" placeholder="例：鬼眼">
+      </div>
+      <div class="field">
+        <label>性别</label>
+        <select id="inp-gender">
+          <option value="男" selected>男</option>
+          <option value="女">女</option>
+          <option value="未知">未知</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>年龄</label>
+        <input id="inp-age" type="number" value="18" min="12" max="90">
+      </div>
+      <div class="field">
+        <label>年代（决定灵异强度与成神环境）</label>
+        <select id="inp-era">
+          <option value="initial" selected>复苏初期（规则初显，黄金便宜，杨间起步）</option>
+          <option value="peak">复苏高峰（百鬼夜行，组织割据，高死亡率）</option>
+          <option value="normal">规则常态（灵异固化，源头旧账，地狱常态）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>出身（影响初始属性、资金、物品、隐藏因果）</label>
+        <select id="inp-origin">
+          <option value="student" selected>普通学生</option>
+          <option value="worker">上班族</option>
+          <option value="doctor">医生护士</option>
+          <option value="gold_family">黄金家庭</option>
+          <option value="survivor">幸存者旁支</option>
+          <option value="org">组织相关</option>
+          <option value="orphan">孤儿/善堂</option>
+          <option value="rule_apprentice">规则学徒</option>
+          <option value="rider">快递骑手</option>
+          <option value="merchant">正行商家</option>
+          <option value="old_house">驭鬼者旧户</option>
+          <option value="postman">鬼邮局信使</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>本命鬼 / 驾驭能力</label>
+        <select id="inp-ability">
+          <option value="none">尚未驾驭（普通人）</option>
+          <option value="ghost_eye" selected>鬼眼 · 看破规律</option>
+          <option value="headless_shadow">无头鬼影 · 压制厉鬼</option>
+          <option value="ghost_hand">鬼手 · 灵异抓取</option>
+          <option value="ghost_hair">鬼发 · 缠绕拖延</option>
+          <option value="ghost_cry">鬼哭 · 干扰内斗</option>
+          <option value="ghost_rope">鬼绳 · 吊死规律</option>
+          <option value="fire_axe">柴刀 · 肢解诅咒</option>
+          <option value="coffin_nail">棺材钉 · 绝对钉死</option>
+          <option value="ghost_fire">鬼火 · 灼烧灵异</option>
+          <option value="ghost_child">鬼童 · 替死复苏</option>
+          <option value="ghost_mirror">鬼镜 · 倒影替死</option>
+          <option value="ghost_paper">鬼报纸 · 篡改记忆</option>
+          <option value="ghost_dream">鬼梦 · 入梦抹杀</option>
+          <option value="ghost_cabinet">鬼橱 · 交易许愿</option>
+          <option value="substitute_ghost">替死鬼 · 转移死机</option>
+          <option value="ghost_arrest">鬼差 · 压制关押</option>
+          <option value="music_box">八音盒 · 催命诅咒</option>
+          <option value="ghost_face">鬼脸 · 哭笑重叠</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>外貌特征</label>
+        <input id="inp-look" value="左眼微红，左手缠黑布" placeholder="例：左手缠黑布">
+      </div>
+      <div class="field">
+        <label>初始习惯</label>
+        <input id="inp-habit" value="进门先看门缝与影子" placeholder="例：进门先看门缝">
+      </div>
+      <div class="field">
+        <label>联机房间号（可空）</label>
+        <input id="inp-room" placeholder="同房间共享事件">
+      </div>
+      <div class="field">
+        <label>联机昵称</label>
+        <input id="inp-nick" placeholder="默认用姓名">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-gold" data-action="start-game">进入沙盘</button>
+      <button class="btn" data-action="open-settings-create">先看设定</button>
+    </div>
+    <div id="create-preview" class="sub-desc" style="margin-top:6px;border-top:1px dashed #1e293b;padding-top:6px;"></div>
   </div>
 
-  <div class="content-area">
-    <!-- 设定/法典视图 -->
-    <div id="viewCodex" class="codex-box hidden"></div>
+  <!-- ================= 2. 沙盘主视图 ================= -->
+  <div id="view-sandbox" class="hidden">
 
-    <!-- 沙盘主界面 -->
-    <div id="viewSandbox">
-      <!-- 角色属性面板 -->
-      <div class="card-panel">
-        <div class="char-header">
-          <div>
-            <div class="char-name" id="charHeaderName">杨间 · 第1代</div>
-            <div class="char-sub" id="charHeaderSub">普通学生 · 复苏初期 · 普通人 · 本命：鬼眼</div>
-            <div class="char-bio-box">
-              <div id="charBioLine">男 · 18岁 · 外貌：左手缠黑布 · 习惯：进门先看门缝</div>
-              <div class="skill-desc" id="charSkillDesc">我的鬼能力：鬼域窥视 — 看破灵异，洞察/探测加成；主动强看弱点或规律，但鬼复苏上升。</div>
-            </div>
-            <div class="char-resources" id="charResources"></div>
+    <!-- 角色状态卡 -->
+    <div class="card">
+      <div class="status-head">
+        <div>
+          <div class="char-name" id="sb-char-name">杨间 · 第1代</div>
+          <div class="char-tag" id="sb-char-tag">普通学生 · 复苏初期 · 普通人 · 本命：鬼眼</div>
+          <div class="ability-box" id="sb-ability-desc"></div>
+          <div class="char-tag" id="sb-extra-info"></div>
+        </div>
+        <div class="bars">
+          <div class="bar-row">
+            <span class="bar-label">体力</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-stamina" style="background:#22c55e;width:85%"></div></div>
+            <span class="bar-val" id="val-stamina">85</span>
           </div>
-          <div>
-            <div class="stat-row"><span class="stat-label">体力</span><div class="stat-bar-bg"><div class="stat-bar-fill bar-green" id="barStamina"></div></div><span class="stat-val" id="valStamina">85</span></div>
-            <div class="stat-row"><span class="stat-label">规则理解</span><div class="stat-bar-bg"><div class="stat-bar-fill bar-blue" id="barRule"></div></div><span class="stat-val" id="valRule">40</span></div>
-            <div class="stat-row"><span class="stat-label">平衡</span><div class="stat-bar-bg"><div class="stat-bar-fill bar-gold" id="barBalance"></div></div><span class="stat-val" id="valBalance">10</span></div>
-            <div class="stat-row"><span class="stat-label">黄金</span><div class="stat-bar-bg"><div class="stat-bar-fill bar-gold" id="barGold"></div></div><span class="stat-val" id="valGold">15</span></div>
-            <div class="stat-row"><span class="stat-label">鬼复苏</span><div class="stat-bar-bg"><div class="stat-bar-fill bar-red" id="barRevive"></div></div><span class="stat-val" id="valRevive">5</span></div>
-            <div style="margin-top:8px;">
-              <button class="btn btn-danger btn-sm" style="width:100%;" onclick="resetGame()">重新开始</button>
-            </div>
+          <div class="bar-row">
+            <span class="bar-label">规则理解</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-insight" style="background:#38bdf8;width:40%"></div></div>
+            <span class="bar-val" id="val-insight">40</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">平衡</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-balance" style="background:#eab308;width:10%"></div></div>
+            <span class="bar-val" id="val-balance">10</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">黄金隔绝</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-gold" style="background:#f59e0b;width:15%"></div></div>
+            <span class="bar-val" id="val-gold">15</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">鬼复苏</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-revive" style="background:#ef4444;width:5%"></div></div>
+            <span class="bar-val" id="val-revive">5</span>
           </div>
         </div>
       </div>
 
-      <!-- 行动与地点选择 -->
-      <div class="card-panel">
-        <div class="action-bar">
-          <select id="selLocation" style="flex:1;min-width:220px;"></select>
-          <button class="btn btn-gold" onclick="exploreSelected()">📍 选择地点 (100)</button>
-          <button class="btn" onclick="randomExplore()">🎲 随机探索</button>
-          <button class="btn btn-blue" onclick="restAction()">休整：体力+10 鬼复苏+2</button>
-          <button class="btn" onclick="openTradeModal()">💰 全部 NPC 交易</button>
-          <button class="btn" onclick="advanceYangJianPlot()">🌌 杨间/旧账推演</button>
-        </div>
-        <div id="sceneStage"></div>
+      <div class="res-grid">
+        <div class="res-item"><span>回合:</span> <b id="res-turn">0</b></div>
+        <div class="res-item"><span>关押:</span> <b id="res-jail">0</b></div>
+        <div class="res-item"><span>成神进度:</span> <b id="res-god">0%</b></div>
+        <div class="res-item"><span>现金:</span> <b id="res-cash">800元</b></div>
+        <div class="res-item"><span>金库:</span> <b id="res-vault">0.0克</b></div>
+        <div class="res-item"><span>信誉:</span> <b id="res-rep">10</b></div>
+        <div class="res-item"><span>纸人:</span> <b id="res-paper">0</b></div>
+        <div class="res-item"><span>红绳:</span> <b id="res-rope">0</b></div>
+        <div class="res-item"><span>铜钱:</span> <b id="res-coin">0</b></div>
       </div>
 
-      <!-- 底部规则笔记与行动日志 -->
-      <div class="footer-panels">
-        <div class="small-panel">
-          <h4>
-            <span>规则笔记 / 图鉴</span>
-            <span>
-              <button class="btn btn-sm" onclick="openNotesModal()">笔记</button>
-              <button class="btn btn-sm" onclick="openBestiaryModal()">图鉴</button>
-            </span>
-          </h4>
-          <div id="ruleNotesPreview" style="color:#9db0ca;font-size:12px;">尚未记录规律。看线索推断、探测，或去林馆长/老陈处买情报。</div>
-        </div>
-        <div class="small-panel">
-          <h4><span>行动日志</span><span style="color:#687994;font-weight:400;">单机/联机共享</span></h4>
-          <div class="log-list" id="actionLogList"></div>
-        </div>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:5px;">
+        <button class="btn btn-danger" data-action="restart">重新开始</button>
+      </div>
+    </div>
+
+    <!-- 探索与地点 -->
+    <div class="card">
+      <div class="action-bar">
+        <button class="btn btn-cyan" style="flex:1;" data-action="open-locations">📍 选择地点 (100)</button>
+        <button class="btn btn-gold" data-action="random-explore">🎲 随机探索</button>
+      </div>
+      <div class="action-bar">
+        <button class="btn" data-action="rest">休整：体力+10 鬼复苏+2</button>
+        <button class="btn" data-action="open-npc-all">💰 全部 NPC 交易</button>
+        <button class="btn" data-action="evolve-god" id="btn-god-trial">⚡ 尝试成神/清算</button>
       </div>
 
-      <!-- 死后与无我未来容器 -->
-      <div id="deathContainer"></div>
+      <div class="scene-card" id="scene-card">
+        <div class="scene-title" id="scene-title">街区入口</div>
+        <div class="scene-text" id="scene-text">
+          点击「选择地点」打开完整列表，或随机探索。进入后先调查，再遭遇鬼魂。
+        </div>
+        <div class="scene-meta" id="scene-meta">
+          我的鬼：鬼眼 · 鬼域窥视
+          提示：地下黑市可找老陈/刀疤/林馆长/赵半仙交易；组织外勤找周干事；顶部「交易」可打开钱庄。
+        </div>
+        <div id="encounter-area"></div>
+      </div>
+    </div>
+
+    <!-- 规则笔记与日志 -->
+    <div class="card">
+      <div class="status-head" style="align-items:center;margin-bottom:4px;">
+        <div style="color:var(--gold);font-weight:700;">规则笔记 / 图鉴与成就</div>
+        <div style="display:flex;gap:5px;">
+          <button class="btn" style="padding:3px 7px;font-size:11px;" data-action="open-notes">笔记</button>
+          <button class="btn" style="padding:3px 7px;font-size:11px;" data-action="open-codex">图鉴</button>
+        </div>
+      </div>
+      <div class="sub-desc" id="notes-summary">尚未记录规律。看线索推断、探测，或去林馆长/老陈处买情报。</div>
+      <div class="log-box" id="action-log">
+        <div class="log-line">【事件】黑市查出假货，整体信誉略降。</div>
+        <div class="log-line">【黑市行情】倍率 1.00，黄金汇率 400 元/克，趋势：平稳。</div>
+      </div>
     </div>
   </div>
+
+  <!-- ================= 3. 交易视图 ================= -->
+  <div id="view-trade" class="hidden">
+    <div class="card">
+      <div class="card-title">人间炼狱 · 黑市与钱庄交易</div>
+      <div class="sub-desc" id="trade-market-info">当前黑市行情：倍率 1.00，黄金汇率 400 元/克。</div>
+      <div class="grid-2" id="trade-items-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">NPC 专属渠道</div>
+      <div class="sub-desc">老陈（情报/纸人）、刀疤（红绳/凶器）、林馆长（规律档案）、赵半仙（替死/铜钱）、周干事（组织支援/信誉）、钱庄（黄金兑换）。</div>
+      <div class="grid-2" id="npc-list"></div>
+    </div>
+  </div>
+
+  <!-- ================= 4. 设定视图（修复点击问题） ================= -->
+  <div id="view-settings" class="hidden">
+    <div class="card">
+      <div class="card-title">人间炼狱 · 核心设定与原著铁律</div>
+      <div class="sub-desc">点击左侧任意条目切换查看，严格遵循《神秘复苏》设定与成神/无你未来推演。</div>
+      <div class="settings-layout">
+        <div class="settings-menu" id="settings-menu">
+          <button class="set-tab active" data-action="set-tab" data-tab="laws">核心铁律</button>
+          <button class="set-tab" data-action="set-tab" data-tab="expose">思考与暴露</button>
+          <button class="set-tab" data-action="set-tab" data-tab="myghost">我的鬼能力</button>
+          <button class="set-tab" data-action="set-tab" data-tab="enemyghost">对面鬼能力</button>
+          <button class="set-tab" data-action="set-tab" data-tab="npc">NPC 交易</button>
+          <button class="set-tab" data-action="set-tab" data-tab="era">年代与五层</button>
+          <button class="set-tab" data-action="set-tab" data-tab="god">成神与无你未来</button>
+          <button class="set-tab" data-action="set-tab" data-tab="app">打包设定</button>
+        </div>
+        <div class="settings-content" id="settings-content">
+          <h3>核心铁律</h3>
+          <p>一、鬼无法被杀死，只能被关押、肢解、钉死或压制。</p>
+          <p>二、只有鬼能对付鬼。普通人面对鬼必须靠固定杀人规律规避，或依靠黄金隔绝。</p>
+          <p>三、每只鬼都有固定的触发条件与杀人规律，摸清规律即可保命，违背则必死。</p>
+          <p>四、黄金完全隔绝灵异，复苏初期黄金便宜，后期极度昂贵。</p>
+          <p>五、驾驭厉鬼会加速鬼复苏；驾驭多鬼需维持平衡，否则复苏度满100即厉鬼复苏而亡。</p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-gold" data-action="back-to-sandbox">返回沙盘</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 5. 音乐视图 ================= -->
+  <div id="view-music" class="hidden">
+    <div class="card">
+      <div class="card-title">人间炼狱 · 灵异环境音</div>
+      <div class="sub-desc">使用浏览器内置 Web Audio 合成低频阴冷环境音，无外链失效风险。</div>
+      <div class="btn-row">
+        <button class="btn btn-cyan" data-action="toggle-music" id="btn-music-toggle">开启环境音</button>
+        <button class="btn btn-gold" data-action="back-to-sandbox">返回沙盘</button>
+      </div>
+    </div>
+  </div>
+
 </div>
 
-<!-- 交易模态框 -->
-<div id="tradeModal" class="modal-mask hidden">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>地下黑市与组织交易 · NPC 系统</h3>
-      <button class="btn btn-sm" onclick="closeTradeModal()">关闭</button>
-    </div>
-    <div id="tradeContent" class="npc-grid"></div>
-    <div style="margin-top:14px;border-top:1px solid #263247;padding-top:12px;">
-      <h4 style="color:var(--gold);margin-bottom:8px;">钱庄（金库存取 / 贷款 / 还款）</h4>
-      <div id="bankContent" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
-    </div>
-  </div>
-</div>
-
-<!-- 笔记/图鉴/设定模态框 -->
-<div id="infoModal" class="modal-mask hidden">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3 id="infoModalTitle">记录</h3>
-      <button class="btn btn-sm" onclick="closeInfoModal()">关闭</button>
-    </div>
-    <div id="infoModalBody"></div>
-  </div>
+<!-- 通用弹窗 -->
+<div class="modal-mask" id="modal-mask">
+  <div class="modal-box" id="modal-box"></div>
 </div><script>
-// =========================================================
-// 段3：核心规则数据、年代、出身、本命鬼能力、对面鬼能力
-// =========================================================
-const CORE_LAWS = [
-  "① 鬼无法被杀死：物理、火焰、爆炸、符咒、法事均无效。粉碎、烧灰、碾成肉泥，它也会重新出现。",
-  "② 能对付鬼的只有鬼：人类只能借用、驾驭、平衡、关押，不能根除。",
-  "③ 每一只鬼都有固定触发条件和杀人规律：洞察规律、不触发，是普通人活下来的唯一途径。",
-  "黄金：黄金可隔绝、关押鬼，但不伤害鬼，只切断灵异感知通路。",
-  "代价：使用鬼力会加速体内鬼复苏；完全复苏即死亡，变成新的鬼。"
+/* =========================================================
+   第一部分：年代、出身、驾驭鬼能力数据（严格遵循神秘复苏）
+   ========================================================= */
+const ERAS = {
+  initial: {
+    name: "复苏初期",
+    desc: "规则初显，黄金便宜，杨间起步阶段。灵异事件零散出现，鬼邮局/凯撒大酒店尚未全面爆发，最适合收集黄金与拼图成神。",
+    ghostPower: 0.85,
+    goldRate: 400,
+    reviveSpeed: 1,
+    godReq: 80
+  },
+  peak: {
+    name: "复苏高峰",
+    desc: "百鬼夜行，灵异井喷，驭鬼者组织林立。鬼复苏极快，S级厉鬼频出，稍有不慎即被卷入大事件，死亡率极高。",
+    ghostPower: 1.25,
+    goldRate: 680,
+    reviveSpeed: 1.4,
+    godReq: 100
+  },
+  normal: {
+    name: "规则常态",
+    desc: "灵异成为日常铁律，旧时代源头旧账清算。普通人如履薄冰，唯有驾驭多鬼平衡并解决源头，方可成神或终结神秘。",
+    ghostPower: 1.55,
+    goldRate: 950,
+    reviveSpeed: 1.25,
+    godReq: 120
+  }
+};
+
+const ORIGINS = {
+  student: {
+    name: "普通学生",
+    desc: "大昌市普通高中生/大学生，初始800元，体力85，平衡10，信誉10。没有背景，一切靠自己拼。",
+    stamina: 85, insight: 40, balance: 10, gold: 15, revive: 5,
+    cash: 800, vault: 0, paper: 0, rope: 0, coin: 0, rep: 10, karma: "无背景，自由度高"
+  },
+  worker: {
+    name: "上班族",
+    desc: "熟悉城市监控与作息，初始1200元，规则理解+5，习惯记录异常。",
+    stamina: 80, insight: 45, balance: 10, gold: 10, revive: 5,
+    cash: 1200, vault: 0, paper: 1, rope: 0, coin: 0, rep: 10, karma: "公司异常加班旧账"
+  },
+  doctor: {
+    name: "医生护士",
+    desc: "见惯尸体与死因，体力+5，对死亡规律洞察+12，初始1000元。",
+    stamina: 90, insight: 52, balance: 10, gold: 10, revive: 4,
+    cash: 1000, vault: 0, paper: 1, rope: 0, coin: 1, rep: 12, karma: "医院太平间因果"
+  },
+  gold_family: {
+    name: "黄金家庭",
+    desc: "家里经营黄金，金库初始50克，现金5000，黄金隔绝+25；但怀璧其罪，易被驭鬼者盯上。",
+    stamina: 78, insight: 35, balance: 10, gold: 35, revive: 3,
+    cash: 5000, vault: 50, paper: 0, rope: 1, coin: 0, rep: 8, karma: "黄金招鬼，旧账高危"
+  },
+  survivor: {
+    name: "幸存者旁支",
+    desc: "曾经历灵异事件幸存，洞察+10，红绳/纸人各1，鬼复苏+5，深陷隐藏因果。",
+    stamina: 82, insight: 50, balance: 15, gold: 12, revive: 8,
+    cash: 900, vault: 5, paper: 1, rope: 1, coin: 0, rep: 9, karma: "幸存者诅咒缠身"
+  },
+  org: {
+    name: "组织相关",
+    desc: "总部/驭鬼者组织外勤线人，现金2000，铜钱1，信誉+15，可找周干事接济。",
+    stamina: 85, insight: 45, balance: 12, gold: 20, revive: 5,
+    cash: 2000, vault: 10, paper: 1, rope: 1, coin: 2, rep: 18, karma: "组织内部派系盯防"
+  },
+  orphan: {
+    name: "孤儿/善堂",
+    desc: "善堂长大，体力+10，意志坚韧洞察+8，现金300，纸人2。",
+    stamina: 95, insight: 48, balance: 12, gold: 8, revive: 4,
+    cash: 300, vault: 0, paper: 2, rope: 1, coin: 0, rep: 10, karma: "善堂旧人旧事"
+  },
+  rule_apprentice: {
+    name: "规则学徒",
+    desc: "精通民间避鬼规矩，规则理解+20，初始笔记完整，思考时间增加。",
+    stamina: 75, insight: 65, balance: 10, gold: 15, revive: 3,
+    cash: 700, vault: 5, paper: 2, rope: 2, coin: 1, rep: 12, karma: "旧时代规矩传承"
+  },
+  rider: {
+    name: "快递骑手",
+    desc: "跑遍全城街面，体力+15，熟悉逃生路线，现金600。",
+    stamina: 100, insight: 42, balance: 10, gold: 10, revive: 4,
+    cash: 600, vault: 0, paper: 1, rope: 0, coin: 0, rep: 9, karma: "送过死人快递"
+  },
+  merchant: {
+    name: "正行商家",
+    desc: "有正行铺面，现金3000，金库10克，交易折扣，信誉+8。",
+    stamina: 80, insight: 40, balance: 12, gold: 18, revive: 4,
+    cash: 3000, vault: 10, paper: 1, rope: 1, coin: 2, rep: 16, karma: "商行账目牵连"
+  },
+  old_house: {
+    name: "驭鬼者旧户",
+    desc: "祖上曾出过驭鬼者，金库20克，平衡+12，但背负旧时代源头债务。",
+    stamina: 82, insight: 55, balance: 22, gold: 25, revive: 10,
+    cash: 1500, vault: 20, paper: 1, rope: 2, coin: 2, rep: 11, karma: "民国旧账继承人"
+  },
+  postman: {
+    name: "鬼邮局信使",
+    desc: "接触过鬼邮局信件，洞察+15，纸人2红绳2，但极易被邮局鬼追命。",
+    stamina: 78, insight: 58, balance: 15, gold: 15, revive: 9,
+    cash: 1100, vault: 5, paper: 2, rope: 2, coin: 1, rep: 7, karma: "死信未送达"
+  }
+};
+
+const ABILITIES = {
+  none: {
+    name: "尚未驾驭（普通人）",
+    short: "无本命鬼，仅靠规则、黄金与道具保命",
+    desc: "尚未驾驭厉鬼。无法直接对抗灵异，但鬼复苏恒为0；依靠黄金、纸人、红绳与固定规律存活。",
+    insightMod: 5, balanceMod: 0, goldMod: 0, reviveAdd: 0,
+    godWeight: 0.5, combat: 0, type: "普通人"
+  },
+  ghost_eye: {
+    name: "鬼眼 · 看破规律",
+    short: "鬼域窥视 — 看破灵异，洞察/探测加成；主动强看弱点或规律，但鬼复苏上升。",
+    desc: "杨间核心本命鬼眼。一层鬼眼可窥视鬼域，看破杀人规律与弱点；层层叠加可成鬼眼之主，但每用一次鬼眼都会加速复苏。",
+    insightMod: 15, balanceMod: 5, goldMod: 0, reviveAdd: 2,
+    godWeight: 1.6, combat: 65, type: "洞察/鬼域"
+  },
+  headless_shadow: {
+    name: "无头鬼影 · 压制厉鬼",
+    short: "无头黑影压制与拼接鬼躯，近战压制强，易影响自身意识。",
+    desc: "无头鬼影可剥离并压制其他厉鬼，是平衡多鬼的关键拼图，但没有头的鬼影极具攻击性与失控风险。",
+    insightMod: 5, balanceMod: 20, goldMod: 5, reviveAdd: 5,
+    godWeight: 1.5, combat: 78, type: "压制/平衡"
+  },
+  ghost_hand: {
+    name: "鬼手 · 灵异抓取",
+    short: "苍白鬼手隔空抓取灵异媒介与鬼魂，消耗体力。",
+    desc: "青黑色鬼手，可抓取鬼魂、抢夺灵异物品、按住即将触发规律的厉鬼。",
+    insightMod: 8, balanceMod: 8, goldMod: 0, reviveAdd: 4,
+    godWeight: 1.2, combat: 70, type: "控制/抓取"
+  },
+  ghost_hair: {
+    name: "鬼发 · 缠绕拖延",
+    short: "黑色长发缠绕目标，拖延杀人规律触发。",
+    desc: "浓密鬼发可覆盖自身或缠住鬼魂，虽然杀不死鬼，但能争取宝贵的思考与关押时间。",
+    insightMod: 6, balanceMod: 10, goldMod: 0, reviveAdd: 3,
+    godWeight: 1.1, combat: 60, type: "拖延/束缚"
+  },
+  ghost_cry: {
+    name: "鬼哭 · 干扰内斗",
+    short: "凄厉哭声干扰鬼与鬼、人与人判断，引发内斗。",
+    desc: "哭声响起时，范围内鬼魂规律会短暂紊乱甚至互相攻击，但对使用者精神负荷极大。",
+    insightMod: 10, balanceMod: 8, goldMod: 0, reviveAdd: 4,
+    godWeight: 1.1, combat: 62, type: "干扰/精神"
+  },
+  ghost_rope: {
+    name: "鬼绳 · 吊死规律",
+    short: "红黑鬼绳具备吊死规律，可固定条件困敌。",
+    desc: "鬼绳一旦套中脖颈或肢体，便会按吊死规律收紧；只要不触发它的条件，也能用来捆鬼。",
+    insightMod: 8, balanceMod: 10, goldMod: 0, reviveAdd: 4,
+    godWeight: 1.15, combat: 66, type: "规律武器"
+  },
+  fire_axe: {
+    name: "柴刀 · 肢解诅咒",
+    short: "锈迹柴刀砍中留诅咒，按条件肢解厉鬼。",
+    desc: "老旧柴刀，砍中鬼魂后可留下无法愈合的灵异伤口，配合规律可肢解S级厉鬼，但反噬重。",
+    insightMod: 8, balanceMod: 6, goldMod: 0, reviveAdd: 6,
+    godWeight: 1.45, combat: 85, type: "攻击/肢解"
+  },
+  coffin_nail: {
+    name: "棺材钉 · 绝对钉死",
+    short: "三根棺材钉之一，绝对钉死S级厉鬼，消耗巨大。",
+    desc: "神秘复苏天花板级灵异物品/能力，棺材钉钉入可彻底封死顶级厉鬼复苏，但每次动用都会折损气运与体力。",
+    insightMod: 12, balanceMod: 15, goldMod: 10, reviveAdd: 7,
+    godWeight: 1.8, combat: 96, type: "顶级封禁"
+  },
+  ghost_fire: {
+    name: "鬼火 · 灼烧灵异",
+    short: "青色鬼火焚烧灵异媒介与鬼域，无法烧死鬼但可驱散鬼域。",
+    desc: "阴冷鬼火能烧掉鬼报纸、纸人、鬼发等灵异媒介，使厉鬼暴露弱点。",
+    insightMod: 10, balanceMod: 6, goldMod: 0, reviveAdd: 4,
+    godWeight: 1.2, combat: 72, type: "焚烧/驱散"
+  },
+  ghost_child: {
+    name: "鬼童 · 替死复苏",
+    short: "鬼童吞噬与替死保命，极强生存，但贪食难控。",
+    desc: "青黑色鬼童可代替宿主承受一次必死规律并复活，但每替死一次，鬼童就会更渴望吞噬宿主。",
+    insightMod: 6, balanceMod: 12, goldMod: 5, reviveAdd: 5,
+    godWeight: 1.4, combat: 75, type: "替死/生存"
+  },
+  ghost_mirror: {
+    name: "鬼镜 · 倒影替死",
+    short: "通过镜子倒影转移死机，需防镜中自己。",
+    desc: "鬼镜能映照出另一个你，在必死时把死亡转移给倒影，但镜中鬼也会顺着倒影爬出来。",
+    insightMod: 12, balanceMod: 12, goldMod: 5, reviveAdd: 5,
+    godWeight: 1.35, combat: 74, type: "镜像/替死"
+  },
+  ghost_paper: {
+    name: "鬼报纸 · 篡改记忆",
+    short: "修改过去与认知记忆，改变触发条件。",
+    desc: "鬼报纸可篡改人或鬼的部分记忆，甚至改写“谁触发了规律”，但使用过多会忘记自己是谁。",
+    insightMod: 16, balanceMod: 10, goldMod: 0, reviveAdd: 6,
+    godWeight: 1.4, combat: 76, type: "记忆/改因果"
+  },
+  ghost_dream: {
+    name: "鬼梦 · 入梦抹杀",
+    short: "拉入梦境按梦中规律抹杀，需睡眠媒介。",
+    desc: "鬼梦在睡眠中杀人，若主动驾驭则可将厉鬼拖入梦中对抗，但在梦里死亡现实也会脑死亡。",
+    insightMod: 14, balanceMod: 8, goldMod: 0, reviveAdd: 6,
+    godWeight: 1.35, combat: 82, type: "梦境/精神"
+  },
+  ghost_cabinet: {
+    name: "鬼橱 · 交易许愿",
+    short: "等价交易实现愿望，旧账极重。",
+    desc: "鬼橱可以实现任何灵异愿望，但必须付出等值代价（寿命、记忆、亲人或厉鬼拼图），旧账终会清算。",
+    insightMod: 15, balanceMod: 14, goldMod: 10, reviveAdd: 6,
+    godWeight: 1.5, combat: 80, type: "许愿/交易"
+  },
+  substitute_ghost: {
+    name: "替死鬼 · 转移死机",
+    short: "周期性替死转移死机，多一条命。",
+    desc: "替死鬼可将致命攻击转移给周围替死媒介（纸人/红绳/替身），但媒介耗尽时会反噬本体。",
+    insightMod: 10, balanceMod: 15, goldMod: 5, reviveAdd: 5,
+    godWeight: 1.4, combat: 75, type: "替死/转移"
+  },
+  ghost_arrest: {
+    name: "鬼差 · 压制关押",
+    short: "鬼差规则压制范围内鬼魂，配合关押极强。",
+    desc: "鬼差拥有天然关押与压制规律，在关押区、暗域中如鱼得水，可批量压制低中级厉鬼。",
+    insightMod: 12, balanceMod: 18, goldMod: 8, reviveAdd: 6,
+    godWeight: 1.5, combat: 88, type: "关押/压制"
+  },
+  music_box: {
+    name: "八音盒 · 催命诅咒",
+    short: "开启后短时间无敌但倒计时催命抹杀，需解咒。",
+    desc: "八音盒响起期间无视大部分鬼攻击，但音乐停止前必须找到替死或解除诅咒，否则必死。",
+    insightMod: 14, balanceMod: 10, goldMod: 5, reviveAdd: 7,
+    godWeight: 1.3, combat: 86, type: "诅咒/无敌"
+  },
+  ghost_face: {
+    name: "鬼脸 · 哭笑重叠",
+    short: "哭笑鬼脸切换状态，干扰或爆发压制。",
+    desc: "鬼脸哭笑交替，笑时迷惑鬼魂，哭时爆发灵异冲击，需保持精神稳定。",
+    insightMod: 10, balanceMod: 10, goldMod: 0, reviveAdd: 4,
+    godWeight: 1.2, combat: 74, type: "状态/冲击"
+  }
+};
+
+/* =========================================================
+   第二部分：100个场景 + 100只鬼（五层世界各20个）
+   ========================================================= */
+const SCENES = [
+  // 第一层：街面 (1-20)
+  {id:1, layer:"街面", name:"街区入口", ghost:"敲门鬼", desc:"老旧居民区入口，门缝渗黑水，楼道灯忽明忽暗。"},
+  {id:2, layer:"街面", name:"老居民楼404", ghost:"门缝鬼", desc:"404木门发霉，门后有人贴耳数敲门次数。"},
+  {id:3, layer:"街面", name:"大昌市七中旧教学楼", ghost:"鬼婴", desc:"空荡教室传来婴儿爬行声，地上有湿脚印。"},
+  {id:4, layer:"街面", name:"废弃医院门诊", ghost:"停尸间鬼", desc:"挂号单自动打印，科室牌写着“已死亡”。"},
+  {id:5, layer:"街面", name:"午夜13路公交", ghost:"公交鬼", desc:"公交不进站却开门，车上乘客全低着头。"},
+  {id:6, layer:"街面", name:"殡仪馆外街", ghost:"纸人抬棺鬼", desc:"纸扎花圈无风自动，路灯下站着无脸纸人。"},
+  {id:7, layer:"街面", name:"商业街钟楼", ghost:"钟楼敲钟鬼", desc:"午夜敲13下，听见钟声者影子被定住。"},
+  {id:8, layer:"街面", name:"老旧电影院3号厅", ghost:"影院回头鬼", desc:"银幕播放黑白讣告，回头的人会被锁喉。"},
+  {id:9, layer:"街面", name:"地下停车场B3", ghost:"车底爬行鬼", desc:"后视镜里后排多一人，车底有指甲刮擦声。"},
+  {id:10, layer:"街面", name:"烂尾楼顶层", ghost:"烂尾楼吊死鬼", desc:"水泥柱垂着红绳，靠近者颈部出现勒痕。"},
+  {id:11, layer:"街面", name:"城中村握手巷", ghost:"巷口拍肩鬼", desc:"夜行不能回头，拍肩三次魂火灭。"},
+  {id:12, layer:"街面", name:"电信营业厅", ghost:"信号催命鬼", desc:"无信号手机收到自己死亡通知短信。"},
+  {id:13, layer:"街面", name:"老街照相馆", ghost:"底片摄魂鬼", desc:"黑白相机闪光后，人像定格成遗照。"},
+  {id:14, layer:"街面", name:"图书馆旧馆", ghost:"书页夹头鬼", desc:"翻到借阅卡写着你的名字与今夜日期。"},
+  {id:15, layer:"街面", name:"渡口老码头", ghost:"水猴子替死鬼", desc:"水面漂着红衣服，岸边有湿手抓脚踝。"},
+  {id:16, layer:"街面", name:"夜市摊区", ghost:"贪吃饿死鬼", desc:"摊位只收冥币，吃下热食内脏被掏空。"},
+  {id:17, layer:"街面", name:"快捷酒店走廊", ghost:"查房鬼", desc:"半夜门卡自动刷开，走廊地毯渗出黑发。"},
+  {id:18, layer:"街面", name:"火车站候车室", ghost:"候车检票鬼", desc:"检票广播念出活人名字，答到即被带走。"},
+  {id:19, layer:"街面", name:"超市生鲜区", ghost:"生鲜冰冻鬼", desc:"冰柜里摆着带标签的人手，灯光变红。"},
+  {id:20, layer:"街面", name:"加油站便利店", ghost:"借火鬼", desc:"穿寿衣的老头借火，火苗变绿则被附身。"},
+
+  // 第二层：规则边缘 (21-40)
+  {id:21, layer:"规则边缘", name:"门缝走廊", ghost:"数门缝鬼", desc:"绝对不能从猫眼往外看，门缝黑影在数呼吸。"},
+  {id:22, layer:"规则边缘", name:"镜子长廊", ghost:"镜中延迟鬼", desc:"镜中动作比现实慢三秒，慢完即索命。"},
+  {id:23, layer:"规则边缘", name:"红色高跟鞋走廊", ghost:"高跟鞋鬼", desc:"听见哒哒声必须闭眼，睁眼者脚踝被扭断。"},
+  {id:24, layer:"规则边缘", name:"无灯楼梯间", ghost:"无灯摸黑鬼", desc:"不能开手机灯，光照到台阶上的脸即死。"},
+  {id:25, layer:"规则边缘", name:"倒吊走廊", ghost:"倒吊头鬼", desc:"天花板垂下无数头发，头发缠脖前需低头。"},
+  {id:26, layer:"规则边缘", name:"禁闭电梯", ghost:"满员电梯鬼", desc:"超载警报响时绝不能进，里面多出的“人”在笑。"},
+  {id:27, layer:"规则边缘", name:"哭声女厕", ghost:"第三个隔间鬼", desc:"三个隔间只准用中间，用左右会被拖入下水道。"},
+  {id:28, layer:"规则边缘", name:"纸人扎纸铺后巷", ghost:"纸人点睛鬼", desc:"纸人画眼即活，未点睛前不可与其对视。"},
+  {id:29, layer:"规则边缘", name:"红绳裁缝店", ghost:"红绳量体鬼", desc:"红绳量到脖子时不能吸气，吸气即被勒死。"},
+  {id:30, layer:"规则边缘", name:"七点关门屋", ghost:"七点关门鬼", desc:"晚七点整必须关门，门缝夹住影子即死。"},
+  {id:31, layer:"规则边缘", name:"只能倒退的房间", ghost:"倒退行走鬼", desc:"房间内只能倒退走，转身面对鬼即触发必死。"},
+  {id:32, layer:"规则边缘", name:"镜中双人床", ghost:"床下牵手鬼", desc:"半夜床下有手伸出，握住则被拖入镜中。"},
+  {id:33, layer:"规则边缘", name:"午夜电话亭", ghost:"催命电话鬼", desc:"电话响三声内必须挂断，接听超十秒七窍流血。"},
+  {id:34, layer:"规则边缘", name:"贴符走廊", ghost:"撕符鬼", desc:"黄符掉落必须背对走，低头捡符者替鬼镇守。"},
+  {id:35, layer:"规则边缘", name:"无影广场", ghost:"踩影子鬼", desc:"广场灯光下影子消失，踩到别人影子者替死。"},
+  {id:36, layer:"规则边缘", name:"闭眼桥", ghost:"睁眼桥鬼", desc:"过桥必须闭眼听水声，睁眼看到桥下尸体即死。"},
+  {id:37, layer:"规则边缘", name:"不能回头的山路", ghost:"山路喊名鬼", desc:"身后有人喊名字不能回头，回头魂被勾走。"},
+  {id:38, layer:"规则边缘", name:"贴报纸的教室", ghost:"报纸预言鬼", desc:"黑板报纸每天刊登你的死法，需反着念破除。"},
+  {id:39, layer:"规则边缘", name:"阴阳交界公交站", ghost:"阴间站牌鬼", desc:"站牌上只有三个字，上错车直接开往鬼域。"},
+  {id:40, layer:"规则边缘", name:"红月天台", ghost:"红月俯冲鬼", desc:"红月下不能抬头看天，抬头影子被红月吸走。"},
+
+  // 第三层：驭鬼者与组织 (41-60)
+  {id:41, layer:"驭鬼者与组织", name:"大昌市总部外勤点", ghost:"总部内鬼", desc:"档案室有未销毁的活人灵异实验卷宗。"},
+  {id:42, layer:"驭鬼者与组织", name:"驭鬼者训练基地", ghost:"失控新鬼", desc:"模拟关押室泄漏，一名新人驭鬼者半复苏。"},
+  {id:43, layer:"驭鬼者与组织", name:"朋友圈私人会所", ghost:"会所笑面鬼", desc:"权贵与驭鬼者交易拼图，酒桌下有鬼眼窥视。"},
+  {id:44, layer:"驭鬼者与组织", name:"鬼邮局分拣室", ghost:"分拣死信鬼", desc:"未送达的信件堆成山，拆开写着你的地址。"},
+  {id:45, layer:"驭鬼者与组织", name:"凯撒大酒店大堂", ghost:"大堂迎宾鬼", desc:"无脸服务生递房卡，入住即进入循环鬼域。"},
+  {id:46, layer:"驭鬼者与组织", name:"鬼橱当铺", ghost:"当铺收账鬼", desc:"当铺只收记忆与替死媒介，欠账者被追命。"},
+  {id:47, layer:"驭鬼者与组织", name:"黑市老陈摊位", ghost:"黑市假货鬼", desc:"买到的灵异物品可能是鬼饵，需鬼眼辨识。"},
+  {id:48, layer:"驭鬼者与组织", name:"刀疤军火库", ghost:"火药镇鬼", desc:"特殊穿甲弹与红绳堆放，暗处有饿鬼闻血。"},
+  {id:49, layer:"驭鬼者与组织", name:"林馆长档案馆", ghost:"档案篡改鬼", desc:"百鬼规律档案被撕页，缺失页粘在鬼身上。"},
+  {id:50, layer:"驭鬼者与组织", name:"赵半仙算命摊", ghost:"算死卦鬼", desc:"算到死卦者三天内必遇鬼，需逆天改命道具。"},
+  {id:51, layer:"驭鬼者与组织", name:"周干事外勤车", ghost:"外勤替身鬼", desc:"后车厢关押着一只待转移厉鬼，车辆抛锚。"},
+  {id:52, layer:"驭鬼者与组织", name:"幸存者庇护所", ghost:"庇护所夺舍鬼", desc:"幸存者中混入了披着人皮的鬼。"},
+  {id:53, layer:"驭鬼者与组织", name:"关押区外围", ghost:"巡逻守尸鬼", desc:"黄金网松动，一只B级鬼正在啃食电网。"},
+  {id:54, layer:"驭鬼者与组织", name:"灵异调查局档案室", ghost:"密档封皮鬼", desc:"绝密S级卷宗渗出黑血，接触者被拉入案发地。"},
+  {id:55, layer:"驭鬼者与组织", name:"黄金提炼工坊", ghost:"熔金吞鬼", desc:"高温熔炉里藏着吞噬黄金的厉鬼。"},
+  {id:56, layer:"驭鬼者与组织", name:"替死鬼交易所", ghost:"交易替身鬼", desc:"买卖纸人替身，但卖出的纸人会反噬主人。"},
+  {id:57, layer:"驭鬼者与组织", name:"咒术纸人坊", ghost:"纸人扎心鬼", desc:"纸人胸口写着生辰八字，半夜自己拿针扎。"},
+  {id:58, layer:"驭鬼者与组织", name:"红绳编织社", ghost:"千结红绳鬼", desc:"红绳结成死结，解开前不能离开房间。"},
+  {id:59, layer:"驭鬼者与组织", name:"鬼镜修复室", ghost:"碎镜割喉鬼", desc:"每一块碎镜片里都有一只残缺鬼眼。"},
+  {id:60, layer:"驭鬼者与组织", name:"八音盒拍卖厅", ghost:"拍卖槌鬼", desc:"一锤定音后，买家必须用寿命或鬼拼图付款。"},
+
+  // 第四层：关押与暗域 (61-80)
+  {id:61, layer:"关押与暗域", name:"S级关押室", ghost:"S级复苏鬼", desc:"黄金墙壁布满抓痕，里面的鬼正在喊你的名字。"},
+  {id:62, layer:"关押与暗域", name:"黄金棺材库", ghost:"棺材渗液鬼", desc:"黄金棺缝流出黑水，黑水落地化作无头鬼影。"},
+  {id:63, layer:"关押与暗域", name:"棺材钉封存井", ghost:"守钉尸鬼", desc:"井底钉着半截棺材钉，拔出会释放旧时代大鬼。"},
+  {id:64, layer:"关押与暗域", name:"鬼影拼图地下室", ghost:"缺头拼图鬼", desc:"墙上贴满鬼影残肢，少一块头骨在宿主身上。"},
+  {id:65, layer:"关押与暗域", name:"无头鬼域", ghost:"无头骑士鬼", desc:"鬼域内所有活人影子都被削去头颅。"},
+  {id:66, layer:"关押与暗域", name:"鬼发编织巢", ghost:"千发缠魂鬼", desc:"黑色发巢倒吊天花板，呼吸带入发丝即窒息。"},
+  {id:67, layer:"关押与暗域", name:"鬼哭剧院后台", ghost:"后台哭丧鬼", desc:"戏服自己动起来，哭声让驭鬼者鬼复苏暴增。"},
+  {id:68, layer:"关押与暗域", name:"鬼火焚化炉", ghost:"炉渣骨灰鬼", desc:"青色鬼火不灭，被烧成灰的人还在炉里敲门。"},
+  {id:69, layer:"关押与暗域", name:"鬼童育婴室", ghost:"群童啃食鬼", desc:"十几只鬼童爬在墙上，盯着你的手脚流口水。"},
+  {id:70, layer:"关押与暗域", name:"鬼绳绞刑架", ghost:"绞刑架吊鬼", desc:"空绳套自动晃荡，套中脖子即按吊死规律抹杀。"},
+  {id:71, layer:"关押与暗域", name:"鬼差值班室", ghost:"值班鬼差", desc:"生死簿上名字闪烁，鬼差正在勾魂巡逻。"},
+  {id:72, layer:"关押与暗域", name:"鬼梦病房", ghost:"病房梦魇鬼", desc:"病人全部沉睡不醒，梦里正被鬼追杀。"},
+  {id:73, layer:"关押与暗域", name:"鬼脸画廊", ghost:"哭笑画皮鬼", desc:"每幅画的脸都会变，盯着看超过十秒脸被换走。"},
+  {id:74, layer:"关押与暗域", name:"鬼报纸印刷厂", ghost:"印刷篡改鬼", desc:"机器自动印出明天的新闻，上面有你被肢解的照片。"},
+  {id:75, layer:"关押与暗域", name:"鬼镜迷宫", ghost:"万镜分身鬼", desc:"一千面镜子一千个你，必须找出本体否则被替换。"},
+  {id:76, layer:"关押与暗域", name:"鬼橱地下账本室", ghost:"旧账讨债鬼", desc:"每笔灵异交易都记在账上，欠账者当场被清算。"},
+  {id:77, layer:"关押与暗域", name:"鬼邮局死信区", ghost:"死信红戳鬼", desc:"盖了红戳的死信不能拆，拆信者被拉入邮局轮回。"},
+  {id:78, layer:"关押与暗域", name:"暗域列车", ghost:"列车长鬼", desc:"列车驶向无光暗域，逃票者被丢出车厢喂鬼。"},
+  {id:79, layer:"关押与暗域", name:"旧时代鬼域裂缝", ghost:"裂缝溢鬼", desc:"民国与现世裂缝重叠，大量古老厉鬼涌入。"},
+  {id:80, layer:"关押与暗域", name:"深层梦魇渊", ghost:"梦魇主分身", desc:"深渊中无数睡着的鬼，醒一只即灭一城。"},
+
+  // 第五层：源头与旧账 (81-100)
+  {id:81, layer:"源头与旧账", name:"民国古宅", ghost:"民国老爷鬼", desc:"堂屋挂着黑白遗像，地板下埋着旧时代驭鬼者尸骨。"},
+  {id:82, layer:"源头与旧账", name:"红月祭坛", ghost:"红月祭司鬼", desc:"祭坛以活人影子献祭，红月降临之处鬼域无边。"},
+  {id:83, layer:"源头与旧账", name:"源头旧棺", ghost:"旧棺源头鬼", desc:"棺材里躺着最初的鬼，呼吸间整片空间都在复苏。"},
+  {id:84, layer:"源头与旧账", name:"鬼眼祖地", ghost:"鬼眼祖鬼", desc:"无数鬼眼悬浮半空，杨间鬼眼在此会产生共鸣。"},
+  {id:85, layer:"源头与旧账", name:"神秘复苏原点", ghost:"原点零号鬼", desc:"一切灵异爆发的源头，规则尚未固化的混沌鬼域。"},
+  {id:86, layer:"源头与旧账", name:"旧时代驭鬼者墓群", ghost:"墓群守灵鬼", desc:"墓碑上刻着历代失败者死因，全是厉鬼复苏。"},
+  {id:87, layer:"源头与旧账", name:"灵异源头裂缝", ghost:"裂缝噬界鬼", desc:"裂缝吞噬现实建筑，不关押则整座城市沦陷。"},
+  {id:88, layer:"源头与旧账", name:"黄泉旧渡", ghost:"摆渡无面鬼", desc:"渡船需用纸人铜钱买路，少一枚便沉入黄泉。"},
+  {id:89, layer:"源头与旧账", name:"无光之渊", ghost:"无光盲鬼", desc:"剥夺五感与视觉，只能靠规则理解与鬼域感知。"},
+  {id:90, layer:"源头与旧账", name:"旧日钟楼顶层", ghost:"旧日时针鬼", desc:"时针倒转回旧时代，时间一到未逃脱者被抹去。"},
+  {id:91, layer:"源头与旧账", name:"纸人祖庙", ghost:"祖庙纸神鬼", desc:"万只纸人跪拜，纸人王睁眼即索要替死鬼。"},
+  {id:92, layer:"源头与旧账", name:"红绳源头树", ghost:"树根吊魂鬼", desc:"整棵大树挂满红绳与尸骸，红线连着全城活人。"},
+  {id:93, layer:"源头与旧账", name:"鬼差判官府", ghost:"判官勾魂鬼", desc:"朱笔一点生死定，鬼差与判官联手封锁鬼域。"},
+  {id:94, layer:"源头与旧账", name:"替死轮回井", ghost:"轮回替死鬼", desc:"井中不断吐出替死纸人，井底藏着历代替死者怨念。"},
+  {id:95, layer:"源头与旧账", name:"鬼镜原初之镜", ghost:"原初镜主", desc:"照出成神与未成神两条未来，选错即被镜主吞噬。"},
+  {id:96, layer:"源头与旧账", name:"梦魇之主寝殿", ghost:"梦魇之主", desc:"现实与梦境彻底颠倒，必须在梦中钉死梦魇。"},
+  {id:97, layer:"源头与旧账", name:"万鬼归一祭台", ghost:"万鬼合体鬼", desc:"百鬼拼图在此融合，妄图造出灭世级源头鬼。"},
+  {id:98, layer:"源头与旧账", name:"杨间成神试炼台", ghost:"成神劫鬼", desc:"需以鬼眼统御百鬼、黄金隔绝、平衡不崩，方可成神。"},
+  {id:99, layer:"源头与旧账", name:"人间炼狱核心", ghost:"炼狱核心鬼", desc:"没有你的未来中，人间沦为鬼域的核心节点。"},
+  {id:100, layer:"源头与旧账", name:"终焉旧账清算地", ghost:"终焉旧账鬼", desc:"所有因果旧账总清算，决定杨间成神还是人间终结。"}
 ];
 
-const ERAS_DATA = {
-  "复苏初期": {
-    desc: "灵异刚刚复苏，大部分鬼处于潜伏与成长阶段，官方组织尚未完全成型，黄金价格较低，杨间正在大昌市起步。",
-    ruleBonus: 5,
-    goldPriceMod: 0.85,
-    ghostPower: 0.88,
-    yangJianStage: "大昌市初露锋芒（尚未成神，成神潜力极高）",
-    special: "旧账尚未全面爆发，关押成功率+8%，黄金获取更容易。"
-  },
-  "复苏高峰": {
-    desc: "全球灵异事件井喷，S级鬼域频出，驭鬼者大量死于复苏，杨间与朋友圈、鬼邮局、国王组织激烈碰撞。",
-    ruleBonus: 0,
-    goldPriceMod: 1.15,
-    ghostPower: 1.15,
-    yangJianStage: "灵异顶峰争锋（半神/成神关键期，极易改变世界线）",
-    special: "对面鬼灵异能力触发率+15%，关押奖励翻倍，但暴露时间缩短1秒。"
-  },
-  "规则常态": {
-    desc: "灵异成为世界常态，五层暗域固化，源头与旧账结算期。杨间是否成神直接决定人间是神治还是炼狱。",
-    ruleBonus: -5,
-    goldPriceMod: 1.35,
-    ghostPower: 1.28,
-    yangJianStage: "神位已定或空缺（取决于旧账结算与是否有人替代）",
-    special: "规则抹除、黄金侵蚀等高阶鬼能力出现率大增；成神结局分歧最大。"
-  }
-};
-
-const ORIGINS_DATA = {
-  "普通学生": {
-    desc: "普通高中生/大学生，意外卷入灵异事件。底子薄但可塑性强，初始资金800元。",
-    cash: 800,
-    gold: 15,
-    stamina: 85,
-    rule: 40,
-    balance: 10,
-    revive: 5,
-    credit: 10,
-    items: {},
-    trait: "初生牛犊：首次遭遇鬼时安全思考时间+2秒，规则理解成长+10%。"
-  },
-  "上班族": {
-    desc: "写字楼社畜，熟悉城市监控与消防通道，擅长摸鱼保命。",
-    cash: 1600,
-    gold: 10,
-    stamina: 90,
-    rule: 35,
-    balance: 12,
-    revive: 4,
-    credit: 12,
-    items: {"平安符": 1},
-    trait: "社畜直觉：撤离成功率+10%，休整时体力恢复额外+5。"
-  },
-  "医生护士": {
-    desc: "医院工作者，熟悉人体死亡征象与停尸间规则，对复苏体征敏感。",
-    cash: 1400,
-    gold: 12,
-    stamina: 80,
-    rule: 48,
-    balance: 15,
-    revive: 3,
-    credit: 15,
-    items: {"急救包": 2},
-    trait: "死亡辨识：能多看出1条鬼的杀人规律线索，重创后存活率提高。"
-  },
-  "黄金家庭": {
-    desc: "家族靠黄金贸易起家，深知黄金隔绝灵异的秘密。",
-    cash: 5000,
-    gold: 65,
-    stamina: 75,
-    rule: 30,
-    balance: 8,
-    revive: 6,
-    credit: 20,
-    items: {"黄金容器": 1},
-    trait: "黄金亲和：黄金封锁成功率+20%，黑市黄金兑换无手续费。"
-  },
-  "幸存者旁支": {
-    desc: "某次灵异事件幸存者后代，体内有微弱诅咒/旧账痕迹，天生易撞鬼。",
-    cash: 600,
-    gold: 20,
-    stamina: 88,
-    rule: 45,
-    balance: 18,
-    revive: 10,
-    credit: 6,
-    items: {"红绳": 1, "纸人": 1},
-    trait: "旧账残响：遭遇鬼时更容易触发隐藏线索，死后“没有你的未来”推演清晰度+30%。"
-  },
-  "组织相关": {
-    desc: "驭鬼者组织外围成员，懂一点规矩，能接触周干事与特供。",
-    cash: 1200,
-    gold: 25,
-    stamina: 82,
-    rule: 50,
-    balance: 14,
-    revive: 7,
-    credit: 25,
-    items: {"容器": 1, "压制剂": 1},
-    trait: "组织门路：周干事高信誉折扣初始生效，情报购买半价。"
-  },
-  "孤儿/善堂": {
-    desc: "从善堂或孤儿院走出，见过太多畸形与死亡，对纸人红绳不陌生。",
-    cash: 300,
-    gold: 8,
-    stamina: 95,
-    rule: 38,
-    balance: 16,
-    revive: 5,
-    credit: 8,
-    items: {"红绳": 2, "纸人": 2, "平安符": 1},
-    trait: "阴童命格：鬼哭、鬼婴、纸钱类鬼规律易看破，替死道具效果+15%。"
-  },
-  "规则学徒": {
-    desc: "跟随老辈规则研究者记笔记，虽未驾驭强鬼，但理论扎实。",
-    cash: 700,
-    gold: 18,
-    stamina: 76,
-    rule: 65,
-    balance: 12,
-    revive: 4,
-    credit: 14,
-    items: {"规则残页": 1, "平安符": 1},
-    trait: "条文癖：安全思考时间+3秒；选错规律后的暴露时间延长1.5秒缓冲。"
-  },
-  "快递骑手": {
-    desc: "熟悉城市街巷与老旧小区，跑得快，消息灵通，常帮人送古怪包裹。",
-    cash: 1100,
-    gold: 10,
-    stamina: 92,
-    rule: 36,
-    balance: 10,
-    revive: 5,
-    credit: 11,
-    items: {"红绳": 1},
-    trait: "街巷活地图：探索新地点体力消耗-2，撤离/诱饵成功率+12%。"
-  },
-  "正行商家": {
-    desc: "表面做正经生意，暗地有现金流水和仓储，擅长与钱庄和黑市周旋。",
-    cash: 3200,
-    gold: 30,
-    stamina: 80,
-    rule: 34,
-    balance: 11,
-    revive: 4,
-    credit: 18,
-    items: {"纸人": 1, "平安符": 1},
-    trait: "现金流：交易折价5%，钱庄贷款额度+3000元。"
-  }
-};
-
-const MY_GHOSTS = {
-  "鬼眼·看破规律": {
-    name: "鬼眼",
-    domain: "鬼域窥视",
-    desc: "看破规律，洞察/探测加成，主动可强看弱点或规律，但鬼复苏上升。",
-    reviveAdd: 5,
-    ruleBonus: 12,
-    balanceReq: 20,
-    special: "洞察+25%，主动强看弱点时鬼复苏+8；遭遇思考时间+3秒。"
-  },
-  "无头鬼影·压制封印": {
-    name: "无头鬼影",
-    domain: "阴影压制",
-    desc: "压制其他鬼，增强封锁与以鬼制鬼。",
-    reviveAdd: 8,
-    ruleBonus: 6,
-    balanceReq: 35,
-    special: "关押成功率+20%，以鬼制鬼时对面鬼灵异能力削弱15%。"
-  },
-  "鬼手·灵异抓取": {
-    name: "鬼手",
-    domain: "苍白抓取",
-    desc: "灵异抓取，强化关押与容器封锁。",
-    reviveAdd: 7,
-    ruleBonus: 7,
-    balanceReq: 25,
-    special: "黄金封锁/容器关押成功率+18%，可强抓暴露中的鬼。"
-  },
-  "鬼发·缠绕拖延": {
-    name: "鬼发",
-    domain: "黑丝缠绕",
-    desc: "缠绕拖延，强化撤离/救援/诱饵。",
-    reviveAdd: 6,
-    ruleBonus: 5,
-    balanceReq: 18,
-    special: "撤离与救援成功率+22%，暴露时间可拖延2秒。"
-  },
-  "鬼哭·哭声干扰": {
-    name: "鬼哭",
-    domain: "啼哭侵蚀",
-    desc: "哭声干扰，强化祸水东引，削弱对面鬼。",
-    reviveAdd: 9,
-    ruleBonus: 8,
-    balanceReq: 30,
-    special: "可祸水东引，削弱对面鬼20%杀伤力，但自身鬼复苏+8。"
-  },
-  "鬼火·阴燃灼烧": {
-    name: "鬼火",
-    domain: "青焰鬼域",
-    desc: "青绿色鬼火无法烧死鬼，却能阻断灵异感知并灼烧鬼域，强化隔离与突围。",
-    reviveAdd: 8,
-    ruleBonus: 7,
-    balanceReq: 28,
-    special: "对抗鬼域扩张/影子剥离时成功率+20%，黄金封锁附带鬼火隔离。"
-  },
-  "鬼绳·悬吊束缚": {
-    name: "鬼绳",
-    domain: "吊死结",
-    desc: "绳索自虚空中垂落，捆缚灵异躯体，延缓杀人规律触发。",
-    reviveAdd: 6,
-    ruleBonus: 6,
-    balanceReq: 22,
-    special: "关押与平衡成功率+15%，首次暴露时自动替玩家挡一次拖行。"
-  },
-  "鬼镜·镜像同步": {
-    name: "鬼镜",
-    domain: "镜界倒影",
-    desc: "借镜面复制与反射灵异，看破镜像同步与置换类规律。",
-    reviveAdd: 7,
-    ruleBonus: 10,
-    balanceReq: 32,
-    special: "免疫首次无脸置换/镜像同步，洞察镜像规律+25%。"
-  },
-  "鬼报纸·篡改信息": {
-    name: "鬼报纸",
-    domain: "铅字改写",
-    desc: "以旧报纸文字微弱改写触发条件，制造短暂认知盲区。",
-    reviveAdd: 10,
-    ruleBonus: 11,
-    balanceReq: 40,
-    special: "可强行掩盖一次错误规律暴露，暴露时间转为隐蔽推演。"
-  },
-  "棺材钉·钉死灵异": {
-    name: "棺材钉",
-    domain: "镇棺钉",
-    desc: "传闻能钉死厉鬼灵异，极大压制复苏与鬼域，但驾驭代价极重。",
-    reviveAdd: 14,
-    ruleBonus: 9,
-    balanceReq: 50,
-    special: "关押成功时额外压制20%鬼复苏，对S级鬼杀伤/封印+30%。"
-  },
-  "柴刀·肢解鬼躯": {
-    name: "柴刀",
-    domain: "锈刀劈灵",
-    desc: "锈迹柴刀劈开灵异连接，虽杀不死鬼，却能削去其灵异能力。",
-    reviveAdd: 12,
-    ruleBonus: 6,
-    balanceReq: 45,
-    special: "可斩断对面鬼一项灵异能力（如锁链拖行/声音锁定），鬼复苏消耗大。"
-  },
-  "鬼邮局·信件投递": {
-    name: "鬼邮局",
-    domain: "死信追踪",
-    desc: "沾染邮局气息，可通过旧信件追踪鬼的源头与旧账，提示杀人规律。",
-    reviveAdd: 7,
-    ruleBonus: 14,
-    balanceReq: 35,
-    special: "遭遇时自动多显1条线索，旧账/源头场景收益+25%。"
-  },
-  "鬼戏台·唱腔锁魂": {
-    name: "鬼戏台",
-    domain: "红幕戏腔",
-    desc: "戏腔起落间干扰声音锁定与无限循环，以戏中角色代受一击。",
-    reviveAdd: 9,
-    ruleBonus: 8,
-    balanceReq: 34,
-    special: "免疫声音锁定，暴露时间+2秒，可用戏偶替死一次。"
-  },
-  "鬼算盘·拨珠算账": {
-    name: "鬼算盘",
-    domain: "旧账清算",
-    desc: "噼啪珠响算清因果与纸钱买命规律，强化平衡与压复苏。",
-    reviveAdd: 5,
-    ruleBonus: 12,
-    balanceReq: 26,
-    special: "平衡+15，压制剂效果+25%，抗纸钱买命/黄金侵蚀能力+20%。"
-  },
-  "鬼木偶·替身承伤": {
-    name: "鬼木偶",
-    domain: "傀儡代死",
-    desc: "枯木人偶承接部分杀人规律，为撤离和救援争取生机。",
-    reviveAdd: 8,
-    ruleBonus: 6,
-    balanceReq: 24,
-    special: "致命重创时自动由木偶代受，转化为体力-35、鬼复苏+12。"
-  },
-  "鬼摇铃·铃声招魂": {
-    name: "鬼摇铃",
-    domain: "催命铃音",
-    desc: "铃声吸引游荡鬼灵注意，用于诱饵、祸水东引与探测盲区。",
-    reviveAdd: 7,
-    ruleBonus: 7,
-    balanceReq: 20,
-    special: "诱饵/祸水东引成功率+25%，探测鬼域边缘成功率+15%。"
-  },
-  "鬼影子·替影潜行": {
-    name: "鬼影子",
-    domain: "黑斑潜藏",
-    desc: "将自身藏入鬼影夹层，规避感知与影子剥离。",
-    reviveAdd: 6,
-    ruleBonus: 6,
-    balanceReq: 19,
-    special: "规避影子剥离/鬼域扩张成功率+20%，潜行撤离+18%。"
-  },
-  "鬼血·污血封灵": {
-    name: "鬼血",
-    domain: "腥红浸染",
-    desc: "暗红鬼血浸染黄金容器与地面，强化封锁并腐蚀鬼的移动。",
-    reviveAdd: 11,
-    ruleBonus: 5,
-    balanceReq: 38,
-    special: "容器封锁+22%，但每次使用鬼复苏上升明显。"
-  },
-  "鬼脸·无面替戴": {
-    name: "鬼脸",
-    domain: "假面替戴",
-    desc: "苍白鬼脸可短暂替换面孔，反制无脸置换与镜像识别。",
-    reviveAdd: 8,
-    ruleBonus: 9,
-    balanceReq: 30,
-    special: "反制无脸置换/镜像同步，误导对面鬼规律判定+18%。"
-  },
-  "鬼脚印·踏痕锁位": {
-    name: "鬼脚印",
-    domain: "湿泥足印",
-    desc: "每一步留下阴冷足印，锁定鬼移动轨迹并辅助看破门槛/落点规律。",
-    reviveAdd: 5,
-    ruleBonus: 10,
-    balanceReq: 20,
-    special: "探测与追踪+20%，对鬼打墙/无限循环场景破局+18%。"
-  },
-  "鬼敲门·叩门问路": {
-    name: "鬼敲门",
-    domain: "三长两短",
-    desc: "以叩门声试探灵异房间与门后杀机，避免盲目踏入门槛触发。",
-    reviveAdd: 6,
-    ruleBonus: 11,
-    balanceReq: 24,
-    special: "安全思考时间+2秒，门缝/房间类场景洞察+25%。"
-  },
-  "鬼涂鸦·血字显现": {
-    name: "鬼涂鸦",
-    domain: "墙面血字",
-    desc: "墙壁渗出暗红字迹，提示隐藏杀人条件与旧账人名。",
-    reviveAdd: 7,
-    ruleBonus: 13,
-    balanceReq: 28,
-    special: "每场遭遇额外获得1条隐藏规律提示，规则笔记收益+20%。"
-  },
-  "鬼压床·梦魇迟滞": {
-    name: "鬼压床",
-    domain: "窒息梦魇",
-    desc: "拉入半梦半醒迟滞，拖慢鬼出手速度，换取撤离与平衡时间。",
-    reviveAdd: 6,
-    ruleBonus: 7,
-    balanceReq: 23,
-    special: "暴露时间内鬼出手延迟1.5秒，重创伤害-15%。"
-  },
-  "鬼打墙·空间回廊": {
-    name: "鬼打墙",
-    domain: "鬼域回廊",
-    desc: "扭曲短距离路径，困住鬼或绕开鬼域扩张，强化撤离与诱饵。",
-    reviveAdd: 5,
-    ruleBonus: 8,
-    balanceReq: 22,
-    special: "撤离+20%，可抵消无限循环一次判定。"
-  },
-  "鬼拍肩·阳火锁肩": {
-    name: "鬼拍肩",
-    domain: "阴拍灭灯",
-    desc: "拍肩灭阳火，反向锁定鬼的灵异坐标，强化平衡与反噬。",
-    reviveAdd: 8,
-    ruleBonus: 6,
-    balanceReq: 29,
-    special: "以鬼制鬼+18%，被鬼拍肩类规律选中时免疫一次即死。"
-  },
-  "鬼橱·阴灶封物": {
-    name: "鬼橱",
-    domain: "旧木阴橱",
-    desc: "老式木橱隔板天然含金漆残片，可临时藏匿灵异物品与纸人。",
-    reviveAdd: 4,
-    ruleBonus: 7,
-    balanceReq: 18,
-    special: "物品栏上限+4，黄金容器封锁+15%，压制鬼复苏更稳。"
-  }
-};
-
-const ENEMY_GHOST_ABILITIES = [
-  "鬼域扩张", "规则抹除", "镜像同步", "无脸置换", "影子剥离",
-  "无限循环", "声音锁定", "黄金侵蚀", "纸钱买命", "锁链拖行",
-  "门槛触发", "视线剥夺", "灵异叠加", "现实覆盖", "旧账反噬"
-];// =========================================================
-// 段4：100个场景 + 100只鬼（固定触发条件与杀人规律）
-// =========================================================
-const LOCATIONS_100 = [
-  "街区入口", "大昌市老城区", "第七中学旧教学楼", "市立第三医院停尸间", "安康精神病院",
-  "老式筒子楼403", "午夜公交末班车", "废弃地铁站台", "殡仪馆火化间", "城郊乱葬岗",
-  "红木家具旧货市场", "鬼邮局分拣室", "荒废戏台后台", "老照相馆暗房", "水井巷公共厕所",
-  "黄金当铺暗室", "黑市地下管道", "和平电影院3号厅", "老旧百货大楼", "电梯公寓14层",
-  "纸扎铺后巷", "祠堂牌位阁楼", "江边渡口旧船", "废弃儿童福利院", "养老院特护病房",
-  "网吧包间走廊", "大学图书馆闭馆区", "地下停车场B3", "烂尾楼顶层", "出租屋隔断间",
-  "老旧澡堂池子", "麻将馆后门", "婚纱摄影棚", "废弃纺织厂车间", "冷链物流仓库",
-  "殡葬用品批发街", "老茶馆雅间", "城中村麻将巷", "午夜便利店", "烧烤摊后巷",
-  "理发店镜台", "老澡堂锅炉房", "裁缝铺试衣间", "旧钟表店柜台", "古董钟楼内部",
-  "防空洞深处", "水泥管堆放场", "烂尾医院X光室", "老式电影院放映室", "地下拳场铁笼",
-  "废弃小学音乐教室", "生物标本室", "校园旧锅炉房", "宿舍楼水房", "后山防空洞入口",
-  "医院电梯井", "救护车废弃车厢", "太平间走廊尽头", "血库冷藏室", "住院部楼梯拐角",
-  "鬼域边缘灰雾带", "镜面公寓走廊", "无脸美容院", "影子剧场", "循环回廊楼梯",
-  "声音封锁播音室", "黄金侵蚀矿洞", "纸钱冥银行", "锁链地下牢", "旧账祠堂密室",
-  "源头古井底", "民国老宅花轿房", "水鬼水库堤坝", "荒村义庄", "鬼婴育婴室",
-  "哭坟坡野坟林", "无头骑士旧道", "黑发缠绕美发店", "苍白抓取标本馆", "木偶戏班库房",
-  "血字涂鸦墙巷", "鬼敲门单元门", "湿泥脚印小巷", "鬼压床集体宿舍", "鬼打墙地下通道",
-  "鬼拍肩夜班车间", "鬼算盘旧当铺", "鬼摇铃殡仪馆", "鬼火沼气池", "鬼绳吊桥",
-  "棺材铺后堂", "柴刀屠案旧屋", "报纸印刷车间", "鬼戏台正厅", "鬼邮局死信室",
-  "第五层暗域裂隙", "旧账结算法坛", "杨间鬼眼投影区", "成神祭坛遗址", "无我未来观测台"
+const GHOSTS = [
+  {id:1, name:"敲门鬼", level:"C", trigger:"听到三声连续敲门并应答", law:"开门或答应即被掐断脖子", weak:"不应答、黄金封门、鬼眼窥视"},
+  {id:2, name:"门缝鬼", level:"C", trigger:"从门缝/猫眼向外窥视", law:"黑影顺着视线钻入眼眶", weak:"闭眼后退、红绳封缝"},
+  {id:3, name:"鬼婴", level:"C", trigger:"听见婴儿哭声并靠近", law:"爬附后背吸食阳气", weak:"鬼手抓取、纸人替身"},
+  {id:4, name:"停尸间鬼", level:"C", trigger:"掀开白布看脸", law:"被按在停尸床冻死", weak:"黄金隔绝、不看尸体"},
+  {id:5, name:"公交鬼", level:"C", trigger:"午夜坐上13路末班车", law:"到站不下车被载入鬼域", weak:"提前下车、鬼眼识破"},
+  {id:6, name:"纸人抬棺鬼", level:"C", trigger:"踩到纸钱并回头", law:"被纸人塞进棺材活埋", weak:"不踩纸钱、红绳绑纸人"},
+  {id:7, name:"钟楼敲钟鬼", level:"C", trigger:"听见第十三声钟响", law:"影子被定住随后被钟摆砸碎", weak:"捂耳撤离、黄金护身"},
+  {id:8, name:"影院回头鬼", level:"C", trigger:"看电影时回头看后排", law:"被后排无脸手锁喉", weak:"全程看银幕、鬼发缠绕"},
+  {id:9, name:"车底爬行鬼", level:"C", trigger:"看后视镜发现后座有人", law:"从车底拉入底盘绞杀", weak:"立刻弃车、鬼手抓出"},
+  {id:10, name:"烂尾楼吊死鬼", level:"C", trigger:"触碰水泥柱红绳", law:"凭空吊起窒息", weak:"绕开红绳、柴刀砍绳"},
+  {id:11, name:"巷口拍肩鬼", level:"C", trigger:"夜行被拍肩三次并回头", law:"肩火灭被拖入巷墙", weak:"不回头、铜钱压肩"},
+  {id:12, name:"信号催命鬼", level:"C", trigger:"阅读死亡通知短信", law:"手机爆炸/心脏骤停", weak:"直接关机、黄金手机壳"},
+  {id:13, name:"底片摄魂鬼", level:"C", trigger:"被黑白相机拍到正脸", law:"照片显影人干枯死亡", weak:"遮脸、鬼镜反射"},
+  {id:14, name:"书页夹头鬼", level:"C", trigger:"翻借阅卡念出自己名字", law:"书页变硬刃夹断头颅", weak:"不念出声、鬼火焚页"},
+  {id:15, name:"水猴子替死鬼", level:"C", trigger:"靠近岸边抓红衣服", law:"拖入水底当替死鬼", weak:"不碰红衣、红绳拉回"},
+  {id:16, name:"贪吃饿死鬼", level:"C", trigger:"吃下夜市递来的食物", law:"内脏被灵异消化掏空", weak:"不吃冥币摊、纸人替吃"},
+  {id:17, name:"查房鬼", level:"C", trigger:"半夜给陌生房卡开门", law:"被地毯黑发拖入床底", weak:"反锁链、黄金门把"},
+  {id:18, name:"候车检票鬼", level:"C", trigger:"广播念名时回答“到”", law:"被检票钳夹走魂魄", weak:"沉默不答、鬼眼破广播"},
+  {id:19, name:"生鲜冰冻鬼", level:"C", trigger:"打开标有自己名字的冰柜", law:"瞬间冻成标本", weak:"不碰冰柜、鬼火融冰"},
+  {id:20, name:"借火鬼", level:"C", trigger:"给寿衣老头点烟/借火", law:"火苗变绿被附身夺舍", weak:"拒绝借火、黄金打火机"},
+  {id:21, name:"数门缝鬼", level:"B", trigger:"连续七次从门缝偷看", law:"黑影贴脸吞噬眼球", weak:"装睡、纸人堵门缝"},
+  {id:22, name:"镜中延迟鬼", level:"B", trigger:"发现镜中动作慢三秒并挥手", law:"延迟结束被拉进镜中窒息", weak:"立刻打碎/黄金布遮镜"},
+  {id:23, name:"高跟鞋鬼", level:"B", trigger:"听见哒哒声并睁眼", law:"脚踝被无形高跟踩断", weak:"闭眼贴墙、鬼发护脚"},
+  {id:24, name:"无灯摸黑鬼", level:"B", trigger:"在楼梯间打开手电/手机灯", law:"照到台阶鬼脸即七窍流血", weak:"摸黑扶墙、红绳探路"},
+  {id:25, name:"倒吊头鬼", level:"B", trigger:"抬头看天花板垂发", law:"头发缠颈倒吊窒息", weak:"低头快走、柴刀劈发"},
+  {id:26, name:"满员电梯鬼", level:"B", trigger:"超载警报响起仍强行进入", law:"电梯坠落且里面多一人掐脖", weak:"等下一趟、黄金隔绝"},
+  {id:27, name:"第三个隔间鬼", level:"B", trigger:"使用女厕一、三隔间", law:"被拖入马桶下水道", weak:"只用中间、纸人投厕"},
+  {id:28, name:"纸人点睛鬼", level:"B", trigger:"与未点睛纸人对视并画眼", law:"纸人活过来索命", weak:"烧掉纸人、红绳捆扎"},
+  {id:29, name:"红绳量体鬼", level:"B", trigger:"被红绳量到脖颈时吸气", law:"红绳勒断气管", weak:"屏息后退、鬼手扯断红绳"},
+  {id:30, name:"七点关门鬼", level:"B", trigger:"晚七点未关门留门缝", law:"黑影挤入夹死", weak:"准点关门、黄金门槛"},
+  {id:31, name:"倒退行走鬼", level:"B", trigger:"在房间内转身正对鬼", law:"正面撞见即心脏撕裂", weak:"倒退走、鬼眼侧视"},
+  {id:32, name:"床下牵手鬼", level:"B", trigger:"半夜握住床下伸出的手", law:"被拖入镜中双人床闷死", weak:"不握、红绳绑床脚"},
+  {id:33, name:"催命电话鬼", level:"B", trigger:"接听电话超过十秒", law:"声波震碎内脏", weak:"三秒挂断、黄金屏蔽"},
+  {id:34, name:"撕符鬼", level:"B", trigger:"低头捡起掉落的黄符", law:"替鬼被镇在墙里窒息", weak:"背对离开、纸人代捡"},
+  {id:35, name:"踩影子鬼", level:"B", trigger:"踩到地上无主黑影", law:"影子反噬将人拖入地下", weak:"跳跃避开、鬼火照路"},
+  {id:36, name:"睁眼桥鬼", level:"B", trigger:"过桥时睁眼看桥下", law:"桥下尸手拉入河中", weak:"闭眼听声过桥、鬼手牵引"},
+  {id:37, name:"山路喊名鬼", level:"B", trigger:"山路上听到喊名并回头", law:"脖子被扭180度", weak:"绝不回头、铜钱塞耳"},
+  {id:38, name:"报纸预言鬼", level:"B", trigger:"正着朗读黑板死讯", law:"死讯立刻应验", weak:"倒着念破规律、鬼报纸对改"},
+  {id:39, name:"阴间站牌鬼", level:"B", trigger:"坐上无编号白车", law:"开往乱葬岗活埋", weak:"核对站牌、鬼眼辨认"},
+  {id:40, name:"红月俯冲鬼", level:"B", trigger:"红月下抬头看天", law:"影子被红月抽离坠楼", weak:"低头进屋、无头鬼影稳固"},
+  {id:41, name:"总部内鬼", level:"B", trigger:"翻阅未授权活人实验卷宗", law:"被内鬼灭口并伪装灵异事故", weak:"黄金录音、林馆长查档"},
+  {id:42, name:"失控新鬼", level:"B", trigger:"靠近半复苏驭鬼者三米内", law:"被失控厉鬼撕碎", weak:"黄金网隔离、鬼差压制"},
+  {id:43, name:"会所笑面鬼", level:"B", trigger:"喝下会所递来的红酒", law:"笑脸定型七窍流血", weak:"摔杯、鬼脸对冲"},
+  {id:44, name:"分拣死信鬼", level:"A", trigger:"拆开写有自己地址的死信", law:"被拉入鬼邮局永世送信", weak:"不拆信、鬼火焚信"},
+  {id:45, name:"大堂迎宾鬼", level:"A", trigger:"接过无脸服务生房卡", law:"陷入凯撒酒店无限循环", weak:"拒绝房卡、柴刀劈门"},
+  {id:46, name:"当铺收账鬼", level:"A", trigger:"签下鬼橱当铺欠条", law:"到期强行抽走器官抵账", weak:"不签欠条、还清旧账"},
+  {id:47, name:"黑市假货鬼", level:"B", trigger:"佩戴未鉴定的假黄金", law:"假黄金化鬼皮包裹全身", weak:"鬼眼验货、真黄金隔绝"},
+  {id:48, name:"火药镇鬼", level:"B", trigger:"闯入军火库未报口令", law:"被灵异火药与饿鬼夹击", weak:"对暗号、无头鬼影压制"},
+  {id:49, name:"档案篡改鬼", level:"A", trigger:"阅读被撕页的残缺规律", law:"错误规律引导自投罗网", weak:"找全页、鬼报纸复原"},
+  {id:50, name:"算死卦鬼", level:"A", trigger:"抽到死卦并试图赖账", law:"三天内必应死劫", weak:"破卦、替死鬼转移"},
+  {id:51, name:"外勤替身鬼", level:"B", trigger:"车辆抛锚时打开后车厢", law:"替身鬼逃逸夺舍司机", weak:"黄金锁扣、鬼童吞噬"},
+  {id:52, name:"庇护所夺舍鬼", level:"A", trigger:"收留没有影子的幸存者", law:"半夜被剥下人皮", weak:"鬼眼照影、红绳测人"},
+  {id:53, name:"巡逻守尸鬼", level:"B", trigger:"跨过松动的黄金电网", law:"被守尸鬼拖入关押室", weak:"修复黄金网、鬼差收押"},
+  {id:54, name:"密档封皮鬼", level:"A", trigger:"徒手触碰渗血S级封皮", law:"拉入S级案发地替死", weak:"戴黄金手套、鬼手隔绝"},
+  {id:55, name:"熔金吞鬼", level:"A", trigger:"向熔炉投入掺假黄金", law:"吞鬼喷发熔金化人", weak:"真金投炉、鬼火控温"},
+  {id:56, name:"交易替身鬼", level:"A", trigger:"买下诅咒未净的二手纸人", law:"纸人反噬替走活人魂", weak:"重画纸人、铜钱镇纸"},
+  {id:57, name:"纸人扎心鬼", level:"B", trigger:"纸人写上八字并放床头", law:"午夜针扎心脏骤停", weak:"烧八字、红绳反绑"},
+  {id:58, name:"千结红绳鬼", level:"B", trigger:"在死结解开前跨出门", law:"红绳化刃切碎躯体", weak:"解结或柴刀断绳"},
+  {id:59, name:"碎镜割喉鬼", level:"A", trigger:"触碰修复室碎镜片", law:"镜片飞起割喉放血", weak:"黄金盒封镜、鬼镜吞片"},
+  {id:60, name:"拍卖槌鬼", level:"A", trigger:"落槌后拒不付款", law:"当场被灵异契约抹杀", weak:"量力竞拍、鬼橱抵账"},
+  {id:61, name:"S级复苏鬼", level:"S", trigger:"黄金墙裂缝渗入生人气息", law:"鬼域展开无差别抹杀", weak:"棺材钉钉死、鬼差压制"},
+  {id:62, name:"棺材渗液鬼", level:"S", trigger:"沾到黄金棺流出黑水", law:"黑水化无头影反噬宿主", weak:"无头鬼影吸收、黄金封堵"},
+  {id:63, name:"守钉尸鬼", level:"S", trigger:"拔动封存井里的半截棺材钉", law:"尸鬼苏醒血洗周边", weak:"不拔钉、重新封印"},
+  {id:64, name:"缺头拼图鬼", level:"S", trigger:"背上缺少拼接的鬼影残肢", law:"残肢融合导致鬼复苏失控", weak:"鬼眼找齐拼图维持平衡"},
+  {id:65, name:"无头骑士鬼", level:"S", trigger:"在鬼域内奔跑暴露影子", law:"头颅被无形刀削去", weak:"无头鬼影同化、黄金护头"},
+  {id:66, name:"千发缠魂鬼", level:"A", trigger:"在发巢中深呼吸", law:"鬼发钻入肺腑缠死灵魂", weak:"闭气、鬼火烧发"},
+  {id:67, name:"后台哭丧鬼", level:"A", trigger:"听见戏腔哭声并流泪", law:"鬼复苏暴涨至失控", weak:"塞耳、鬼哭对冲"},
+  {id:68, name:"炉渣骨灰鬼", level:"A", trigger:"敲击焚化炉门", law:"骨灰化鬼钻进毛孔", weak:"黄金衣隔绝、鬼童吞噬"},
+  {id:69, name:"群童啃食鬼", level:"A", trigger:"在育婴室流露恐惧", law:"群鬼童扑上啃食血肉", weak:"鬼手抓离、纸人引诱"},
+  {id:70, name:"绞刑架吊鬼", level:"A", trigger:"站在空绳套正下方", law:"绳套自动收紧吊起", weak:"柴刀砍绳、替死转移"},
+  {id:71, name:"值班鬼差", level:"S", trigger:"生死簿名字变红仍不撤离", law:"鬼差勾魂锁命", weak:"鬼差同源压制、黄金隐身"},
+  {id:72, name:"病房梦魇鬼", level:"A", trigger:"在病房闭眼睡着", law:"梦中被鬼杀现实脑死", weak:"鬼梦反杀、强撑不睡"},
+  {id:73, name:"哭笑画皮鬼", level:"A", trigger:"盯画廊超过十秒", law:"脸皮被画中鬼替换", weak:"鬼脸对抗、鬼报纸改记忆"},
+  {id:74, name:"印刷篡改鬼", level:"S", trigger:"触碰刚印出的死亡报纸", law:"照片死法立刻在现实上演", weak:"抢先撕版面、鬼报纸篡改"},
+  {id:75, name:"万镜分身鬼", level:"S", trigger:"在迷宫中认错镜中本体", law:"被鬼替换出局", weak:"鬼眼锁定真身、黄金镜框"},
+  {id:76, name:"旧账讨债鬼", level:"S", trigger:"查看鬼橱账本欠款", law:"灵异旧账瞬间索命", weak:"鬼橱交易抵账、鬼手抓账"},
+  {id:77, name:"死信红戳鬼", level:"S", trigger:"拆开鬼邮局红戳死信", law:"被红戳印脸永困邮局", weak:"鬼火焚信、邮局规矩规避"},
+  {id:78, name:"列车长鬼", level:"S", trigger:"在暗域列车无票乘车", law:"被丢出车厢坠入无光渊", weak:"补票纸人、棺材钉破门"},
+  {id:79, name:"裂缝溢鬼", level:"S", trigger:"靠近旧时代鬼域裂缝", law:"百鬼缠身同时复苏", weak:"黄金封锁、无头鬼影拼图"},
+  {id:80, name:"梦魇主分身", level:"S", trigger:"惊醒深层梦魇渊任意一鬼", law:"全城入梦抹杀", weak:"鬼梦吞噬、八音盒护体"},
+  {id:81, name:"民国老爷鬼", level:"S", trigger:"坐上古宅主位太师椅", law:"被旧时代家法抽魂", weak:"不坐主位、林馆长查旧档"},
+  {id:82, name:"红月祭司鬼", level:"S", trigger:"影子被红月祭坛捕捉", law:"献祭影子使人魂飞魄散", weak:"鬼眼破祭坛、无头影替"},
+  {id:83, name:"旧棺源头鬼", level:"源头", trigger:"靠近旧棺并呼吸", law:"呼吸间剥夺生机与鬼能力", weak:"黄金隔绝呼吸、棺材钉封棺"},
+  {id:84, name:"鬼眼祖鬼", level:"源头", trigger:"用低级鬼眼直视祖地深处", law:"鬼眼被夺反噬宿主", weak:"鬼眼高阶统御、柴刀斩视线"},
+  {id:85, name:"原点零号鬼", level:"源头", trigger:"踏入未固化混沌原点", law:"规则随机改写必死", weak:"规则理解90+、鬼报纸定规则"},
+  {id:86, name:"墓群守灵鬼", level:"S", trigger:"踩踏旧时代驭鬼者墓碑", law:"历代复苏鬼影群攻", weak:"鬼差压制、平衡维持"},
+  {id:87, name:"裂缝噬界鬼", level:"源头", trigger:"放任裂缝扩大不关押", law:"吞噬整片街区现实", weak:"棺材钉+鬼手缝合裂缝"},
+  {id:88, name:"摆渡无面鬼", level:"S", trigger:"渡船少给纸人铜钱", law:"翻船沉入黄泉旧渡", weak:"补足铜钱纸人、鬼眼辨路"},
+  {id:89, name:"无光盲鬼", level:"源头", trigger:"在无光渊睁眼依赖视觉", law:"剥夺五感困死黑暗", weak:"关闭视觉靠洞察、鬼域感知"},
+  {id:90, name:"旧日时针鬼", level:"源头", trigger:"钟楼顶层时针倒转时未撤离", law:"被抹去存在时间线", weak:"打断时针、鬼报纸改写"},
+  {id:91, name:"祖庙纸神鬼", level:"源头", trigger:"受万纸人跪拜不献替身", law:"纸神睁眼抽干生魂", weak:"红绳焚庙、鬼火燎原"},
+  {id:92, name:"树根吊魂鬼", level:"源头", trigger:"扯断树上连着活人的红绳", law:"全城对应活人同时吊死", weak:"红绳反解、鬼手抽根"},
+  {id:93, name:"判官勾魂鬼", level:"源头", trigger:"在判官府与鬼差对视", law:"朱笔勾名必死", weak:"鬼差身份周旋、棺材钉钉判官"},
+  {id:94, name:"轮回替死鬼", level:"源头", trigger:"跳入轮回井寻找替死", law:"永世轮回井底被吞噬", weak:"替死鬼共鸣、纸人替身爆满"},
+  {id:95, name:"原初镜主", level:"源头", trigger:"在镜中承认未成神未来", law:"被镜主取代成傀儡", weak:"鬼眼直视成神未来、打碎原镜"},
+  {id:96, name:"梦魇之主", level:"源头", trigger:"在梦中承认自己会死", law:"现实与梦境崩塌抹杀", weak:"鬼梦驾驭、八音盒撑过倒计时"},
+  {id:97, name:"万鬼合体鬼", level:"源头", trigger:"让百鬼拼图完成融合", law:"灭世级鬼域覆盖人间", weak:"棺材钉+柴刀肢解拼图"},
+  {id:98, name:"成神劫鬼", level:"源头", trigger:"成神试炼中平衡低于50或复苏超80", law:"成神失败堕为源头厉鬼", weak:"多鬼平衡、鬼眼九层、黄金隔绝"},
+  {id:99, name:"炼狱核心鬼", level:"源头", trigger:"在无你未来线放弃抵抗", law:"人间彻底炼狱化", weak:"逆改未来、杨间成神终结"},
+  {id:100, name:"终焉旧账鬼", level:"源头", trigger:"终焉清算时逃避旧账", law:"因果反噬抹除一切", weak:"清算旧账、成神或异类永镇"}
 ];
 
-const GHOSTS_100 = [
-  {id:1,name:"敲门鬼",trigger:"听见三长两短敲门声后开门或应答",law:"不能应声、不能开门，需以黄金封门缝",abilities:["声音锁定","门槛触发"],weak:"门缝黄金条隔绝"},
-  {id:2,name:"无头鬼影",trigger:"低头看见没有影子的地面并踩中黑影",law:"不能踩影，需借光或鬼影压制",abilities:["影子剥离","鬼域扩张"],weak:"无头鬼影/鬼手压制"},
-  {id:3,name:"饿死鬼",trigger:"在饥饿状态闻到尸饭香",law:"不可进食、不可吞咽口水，需黄金容器封口",abilities:["灵异叠加","现实覆盖"],weak:"黄金容器+压制剂"},
-  {id:4,name:"哭坟鬼",trigger:"听见坟边女人哭声并回头",law:"不可回头、不可搭话，需红绳系腕撤离",abilities:["声音锁定","无限循环"],weak:"红绳+鬼哭干扰"},
-  {id:5,name:"鬼婴",trigger:"听到婴儿啼哭并靠近摇篮",law:"不可抱婴、不可掀布，需纸人替位",abilities:["无脸置换","纸钱买命"],weak:"纸人+黄金隔绝"},
-  {id:6,name:"镜中鬼",trigger:"午夜对镜梳头或眨眼",law:"不可直视镜面超过三秒，需黑布遮镜",abilities:["镜像同步","无脸置换"],weak:"鬼镜反制/黄金布"},
-  {id:7,name:"报纸鬼",trigger:"阅读旧报纸上自己的讣告",law:"不可翻看背面，需撕角以黄金夹封印",abilities:["规则抹除","现实覆盖"],weak:"鬼报纸/柴刀斩连接"},
-  {id:8,name:"水鬼",trigger:"在死水边看见倒影招手",law:"不可下水、不可应声，需红绳拖离",abilities:["锁链拖行","鬼域扩张"],weak:"鬼手抓离+红绳"},
-  {id:9,name:"绳鬼",trigger:"抬头看见悬挂绳套并数结",law:"不可数数、不可垫脚，需柴刀断绳",abilities:["锁链拖行","无限循环"],weak:"柴刀/鬼绳反制"},
-  {id:10,name:"绣花鞋鬼",trigger:"半夜看见床边多出一双红鞋",law:"不可穿鞋、不可背对床沿",abilities:["门槛触发","影子剥离"],weak:"黄金粉撒门槛"},
-  {id:11,name:"柴刀鬼",trigger:"听见磨刀声并递出脖颈",law:"不可弯腰、不可递物，需鬼木偶替身",abilities:["现实覆盖","灵异叠加"],weak:"木偶替死+无头鬼影"},
-  {id:12,name:"邮差鬼",trigger:"签收写着亡者名字的挂号信",law:"不可签真名，需用代号或烧纸退回",abilities:["纸钱买命","规则抹除"],weak:"鬼邮局追踪/鬼算盘"},
-  {id:13,name:"戏子鬼",trigger:"在空戏台前鼓掌或接唱",law:"不可鼓掌、不可接词，需闭耳撤离",abilities:["声音锁定","无限循环"],weak:"鬼戏台替角"},
-  {id:14,name:"纸人鬼",trigger:"纸扎人眼珠转向你并微笑",law:"不可对视、不可点火，需红绳捆纸人",abilities:["无脸置换","纸钱买命"],weak:"红绳+赵半仙纸人反制"},
-  {id:15,name:"算盘鬼",trigger:"听见算盘声并被问欠多少阴债",law:"不可报数、不可赖账，需铜钱结清",abilities:["纸钱买命","黄金侵蚀"],weak:"铜钱还账+鬼算盘"},
-  {id:16,name:"摇铃鬼",trigger:"听见铜铃由远及近并停步",law:"不可停步、不可循声，需以铃声祸水东引",abilities:["声音锁定","锁链拖行"],weak:"鬼摇铃反向引诱"},
-  {id:17,name:"火场鬼",trigger:"看见青绿鬼火并感到温暖",law:"不可取暖、不可扑火，需黄金隔热",abilities:["鬼域扩张","现实覆盖"],weak:"鬼火对冲+黄金容器"},
-  {id:18,name:"血脸鬼",trigger:"看见墙面渗血人脸并擦除",law:"不可擦拭、不可尖叫，需鬼脸替戴",abilities:["无脸置换","影子剥离"],weak:"鬼脸反制/柴刀"},
-  {id:19,name:"脚印鬼",trigger:"在湿泥地看见多出的第四行脚印",law:"不可顺着脚印走，需倒走或鬼打墙",abilities:["影子剥离","无限循环"],weak:"鬼脚印追踪+鬼打墙"},
-  {id:20,name:"压床鬼",trigger:"仰卧入睡后听见耳边呼吸",law:"不可睁眼、不可挣扎，需侧卧含平安符",abilities:["灵异叠加","规则抹除"],weak:"平安符+鬼压床对冲"},
-  {id:21,name:"回廊鬼",trigger:"在楼梯间连续三次看见同一层标志",law:"不可继续上楼，需撒纸钱破循环",abilities:["无限循环","鬼域扩张"],weak:"鬼打墙/纸钱破局"},
-  {id:22,name:"拍肩鬼",trigger:"背后被拍三下肩膀且左肩发冷",law:"不可右转回头，需咬破指尖/鬼手抓回",abilities:["影子剥离","锁链拖行"],weak:"鬼拍肩反锁"},
-  {id:23,name:"橱柜鬼",trigger:"打开旧木橱闻到樟脑混尸臭",law:"不可关橱门、不可取物，需黄金贴缝",abilities:["门槛触发","黄金侵蚀"],weak:"鬼橱封物+黄金条"},
-  {id:24,name:"涂鸦鬼",trigger:"在墙上看见自己死状的粉笔字",law:"不可涂改、不可拍照，需红布遮盖",abilities:["规则抹除","纸钱买命"],weak:"鬼涂鸦反向改写"},
-  {id:25,name:"木偶鬼",trigger:"看见缺眼木偶正盯着你眨单眼",law:"不可修补、不可带走，需断其红线",abilities:["无脸置换","锁链拖行"],weak:"鬼木偶替身"},
-  {id:26,name:"标本鬼",trigger:"在玻璃柜看见会呼吸的人体标本",law:"不可敲玻璃、不可呼吸过重",abilities:["黄金侵蚀","声音锁定"],weak:"黄金容器隔离"},
-  {id:27,name:"电梯井鬼",trigger:"电梯停在不存在楼层并自动开门",law:"不可迈出、不可按关门，需背对站角落",abilities:["无限循环","门槛触发"],weak:"鬼绳固定+红绳"},
-  {id:28,name:"停尸柜鬼",trigger:"停尸柜自行弹开并冒白气",law:"不可数尸体、不可盖白布，需贴符撤离",abilities:["影子剥离","灵异叠加"],weak:"平安符+黄金抽屉"},
-  {id:29,name:"血浆鬼",trigger:"血库冷藏袋上浮现你的名字",law:"不可输血、不可直视血袋",abilities:["纸钱买命","现实覆盖"],weak:"鬼血反向封灵"},
-  {id:30,name:"楼梯鬼",trigger:"住院部楼梯多出一级台阶",law:"不可踩空、不可数台阶，需倒退撤离",abilities:["无限循环","门槛触发"],weak:"鬼脚印辨位"},
-  {id:31,name:"夜班公交鬼",trigger:"末班车在无站牌处停靠并开门",law:"不可上车、不可看司机后视镜",abilities:["鬼域扩张","锁链拖行"],weak:"鬼摇铃诱离"},
-  {id:32,name:"地铁站台鬼",trigger:"隧道吹出带纸灰味的冷风",law:"不可站黄线内、不可追末班灯",abilities:["影子剥离","声音锁定"],weak:"黄金栏杆隔绝"},
-  {id:33,name:"火化间鬼",trigger:"焚化炉自行点火并传出敲炉声",law:"不可开炉、不可应声，需红绳绕炉",abilities:["鬼域扩张","灵异叠加"],weak:"鬼火隔绝+柴刀"},
-  {id:34,name:"乱葬岗鬼",trigger:"踩到无碑坟土且脚踝发凉",law:"不可拔脚狂奔，需撒铜钱倒退",abilities:["锁链拖行","纸钱买命"],weak:"铜钱+鬼算盘"},
-  {id:35,name:"旧货市场鬼",trigger:"买下无主老座钟后指针逆转",law:"不可上发条、不可听报时",abilities:["无限循环","规则抹除"],weak:"黄金封钟+鬼绳"},
-  {id:36,name:"分拣室鬼",trigger:"分拣死信时看见寄往自己家的信",law:"不可拆封、不可改地址",abilities:["纸钱买命","规则抹除"],weak:"鬼邮局截留"},
-  {id:37,name:"后台戏鬼",trigger:"化妆镜里戏服自行穿上并转头",law:"不可穿戏服、不可照半面镜",abilities:["无脸置换","声音锁定"],weak:"鬼戏台替身"},
-  {id:38,name:"暗房鬼",trigger:"显影液中浮出未拍过的遗照",law:"不可用红光长时间照眼、不可撕照片",abilities:["镜像同步","影子剥离"],weak:"鬼镜反射+黄金夹"},
-  {id:39,name:"公厕鬼",trigger:"最里面隔间传出滴水与借纸声",law:"不可递纸、不可低头看门缝",abilities:["门槛触发","锁链拖行"],weak:"红绳系门+鬼敲门试探"},
-  {id:40,name:"当铺鬼",trigger:"柜台后递出你死当的器官/影子",law:"不可赎回、不可签字",abilities:["纸钱买命","黄金侵蚀"],weak:"黄金赎买+鬼算盘"},
-  {id:41,name:"管道鬼",trigger:"下水道传出婴儿爬行与金属刮擦",law:"不可探头看井盖、不可听回声",abilities:["声音锁定","鬼域扩张"],weak:"黄金井盖封锁"},
-  {id:42,name:"3号厅鬼",trigger:"电影散场后银幕仍在播放你的座位",law:"不可回头找座位、不可捡爆米花",abilities:["镜像同步","无限循环"],weak:"鬼镜破放映"},
-  {id:43,name:"百货鬼",trigger:"试衣间帘子后多出一双苍白手",law:"不可掀帘、不可试穿旧衣",abilities:["无脸置换","门槛触发"],weak:"黄金衣架隔断"},
-  {id:44,name:"14层鬼",trigger:"电梯在14层停下但按钮无14",law:"不可出电梯、不可数楼层",abilities:["无限循环","鬼域扩张"],weak:"鬼打墙改道"},
-  {id:45,name:"扎纸铺鬼",trigger:"纸扎童子自行转头并递出黄纸",law:"不可接黄纸、不可烧真钞",abilities:["纸钱买命","无脸置换"],weak:"红绳捆纸+鬼木偶"},
-  {id:46,name:"牌位阁鬼",trigger:"祠堂牌位多出一块无名木牌",law:"不可上香、不可念出木牌字",abilities:["旧账反噬","纸钱买命"],weak:"鬼算盘清算"},
-  {id:47,name:"渡口鬼",trigger:"雾中渡船靠岸并喊你名字上船",law:"不可答应、不可登船",abilities:["声音锁定","锁链拖行"],weak:"红绳系桩+鬼摇铃"},
-  {id:48,name:"福利院鬼",trigger:"空荡活动室传出集体拍手歌",law:"不可拍手附和、不可捡玩具",abilities:["无限循环","声音锁定"],weak:"鬼哭干扰/纸人"},
-  {id:49,name:"特护病房鬼",trigger:"无人病房监护仪显示你的心率",law:"不可拔管、不可躺病床",abilities:["现实覆盖","灵异叠加"],weak:"急救包+黄金床栏"},
-  {id:50,name:"网吧走廊鬼",trigger:"包间屏幕全黑却映出身后黑影",law:"不可看屏幕反光、不可回头",abilities:["影子剥离","镜像同步"],weak:"鬼影子潜行"},
-  {id:51,name:"闭馆区鬼",trigger:"书架自行倒下一本无字书",law:"不可捡书、不可默读",abilities:["规则抹除","门槛触发"],weak:"鬼报纸改写"},
-  {id:52,name:"B3车库鬼",trigger:"地下三层出现不存在的车位编号",law:"不可停车、不可开雨刷",abilities:["影子剥离","无限循环"],weak:"黄金车位锁"},
-  {id:53,name:"烂尾楼鬼",trigger:"未封顶楼传来砌砖声",law:"不可抬头、不可量距离",abilities:["现实覆盖","鬼域扩张"],weak:"撤离+鬼打墙"},
-  {id:54,name:"隔断间鬼",trigger:"隔壁敲墙三下后门缝塞进头发",law:"不可捡头发、不可敲回去",abilities:["门槛触发","锁链拖行"],weak:"鬼发缠绕反制"},
-  {id:55,name:"澡堂鬼",trigger:"雾气里多出一个不冲水的背影",law:"不可拍肩、不可关水龙头",abilities:["影子剥离","无脸置换"],weak:"鬼拍肩反制"},
-  {id:56,name:"麻将馆鬼",trigger:"空桌自动洗牌并喊三缺一",law:"不可摸牌、不可坐东南角",abilities:["纸钱买命","无限循环"],weak:"鬼算盘赌命"},
-  {id:57,name:"婚纱棚鬼",trigger:"样片新娘的脸变成你的熟人",law:"不可认脸、不可掀头纱",abilities:["无脸置换","镜像同步"],weak:"鬼脸/鬼镜"},
-  {id:58,name:"纺织厂鬼",trigger:"停转的纺机自行吐出一缕黑发",law:"不可扯断发丝、不可靠近滚筒",abilities:["锁链拖行","声音锁定"],weak:"鬼发反缠+柴刀"},
-  {id:59,name:"冷库鬼",trigger:"冷冻柜上结霜拼出“放我出去”",law:"不可哈气化霜、不可拉门",abilities:["黄金侵蚀","规则抹除"],weak:"黄金封条+鬼手"},
-  {id:60,name:"批发街鬼",trigger:"纸钱堆里混进印有你照片的冥币",law:"不可花出该冥币、不可销毁",abilities:["纸钱买命","旧账反噬"],weak:"鬼算盘销账"},
-  {id:61,name:"老茶馆鬼",trigger:"盖碗茶自行揭开并冒三缕阴气",law:"不可喝茶、不可吹气",abilities:["灵异叠加","声音锁定"],weak:"黄金茶盖隔绝"},
-  {id:62,name:"城中村鬼",trigger:"窄巷尽头出现与自己一模一样背影",law:"不可追赶、不可喊名",abilities:["无脸置换","镜像同步"],weak:"鬼镜辨伪"},
-  {id:63,name:"便利店鬼",trigger:"收银机自动打印买命小票",law:"不可接小票、不可扫码",abilities:["纸钱买命","规则抹除"],weak:"铜钱结账"},
-  {id:64,name:"烧烤巷鬼",trigger:"炭火无烟却飘出焦肉味",law:"不可闻味、不可翻烤串",abilities:["鬼域扩张","现实覆盖"],weak:"鬼火反烧"},
-  {id:65,name:"理发店鬼",trigger:"镜中理发师剪下你的影子头发",law:"不可闭眼、不可答发型要求",abilities:["影子剥离","镜像同步"],weak:"鬼发/鬼镜"},
-  {id:66,name:"锅炉房鬼",trigger:"熄火锅炉自行升温并传出叹息",law:"不可拧阀门、不可贴近铁门",abilities:["鬼域扩张","灵异叠加"],weak:"鬼火牵引+黄金"},
-  {id:67,name:"试衣间鬼",trigger:"帘外递进一件没有标签的寿衣",law:"不可试穿、不可问价",abilities:["无脸置换","门槛触发"],weak:"红绳结扣"},
-  {id:68,name:"钟表店鬼",trigger:"所有钟表同时指向你的出生时间",law:"不可校准、不可听滴答",abilities:["无限循环","声音锁定"],weak:"鬼摇铃乱时"},
-  {id:69,name:"钟楼鬼",trigger:"午夜钟声多敲一下",law:"不可数钟声、不可登顶",abilities:["无限循环","鬼域扩张"],weak:"黄金钟锤封锁"},
-  {id:70,name:"防空洞鬼",trigger:"洞壁抓痕渗出黑水并指向出口",law:"不可顺抓痕跑、不可回头",abilities:["影子剥离","无限循环"],weak:"鬼脚印倒行"},
-  {id:71,name:"水泥管鬼",trigger:"水泥管里传出滚动弹珠声",law:"不可探头、不可踢管口",abilities:["声音锁定","锁链拖行"],weak:"鬼绳封管"},
-  {id:72,name:"X光室鬼",trigger:"未通电X光机显出你体内多出的人影",law:"不可再拍片、不可站铅门后",abilities:["镜像同步","灵异叠加"],weak:"黄金铅衣隔绝"},
-  {id:73,name:"放映室鬼",trigger:"胶片自行倒放并出现空座位",law:"不可剪胶片、不可开观察窗",abilities:["无限循环","镜像同步"],weak:"鬼戏台截片"},
-  {id:74,name:"铁笼鬼",trigger:"拳场铁笼无人却自锁并渗血",law:"不可抓笼柱、不可数回合",abilities:["锁链拖行","现实覆盖"],weak:"柴刀断锁+鬼手"},
-  {id:75,name:"音乐室鬼",trigger:"破钢琴自动弹奏送葬曲",law:"不可按停琴键、不可唱歌词",abilities:["声音锁定","鬼域扩张"],weak:"鬼哭变调对冲"},
-  {id:76,name:"标本室鬼",trigger:"泡在福尔马林里的眼球转向门口",law:"不可开瓶、不可对视超过一息",abilities:["无脸置换","黄金侵蚀"],weak:"黄金夹取"},
-  {id:77,name:"水房鬼",trigger:"水龙头流出缠着黑发的温水",law:"不可洗手、不可看排水口",abilities:["锁链拖行","影子剥离"],weak:"鬼手堵口+红绳"},
-  {id:78,name:"后山鬼",trigger:"防空洞口野草自行分开如迎客",law:"不可走正中间、不可摘野花",abilities:["门槛触发","鬼域扩张"],weak:"纸钱引偏"},
-  {id:79,name:"电梯井鬼二型",trigger:"钢缆摩擦声变成女人低语",law:"不可仰头看轿厢顶、不可按警铃",abilities:["声音锁定","无限循环"],weak:"鬼绳固定轿厢"},
-  {id:80,name:"急救车鬼",trigger:"废弃车厢氧气瓶自己打开并起雾",law:"不可关门、不可戴氧气罩",abilities:["现实覆盖","灵异叠加"],weak:"急救包+黄金封闭"},
-  {id:81,name:"太平间鬼",trigger:"白布下脚尖自行转向朝你",law:"不可掀布、不可数脚趾",abilities:["影子剥离","门槛触发"],weak:"黄金尸袋封存"},
-  {id:82,name:"血库鬼",trigger:"冷藏抽屉自动弹开滴血成字",law:"不可触碰血滴、不可念名字",abilities:["纸钱买命","旧账反噬"],weak:"鬼血反向回收"},
-  {id:83,name:"灰雾鬼",trigger:"鬼域边缘灰雾中出现熟人求救",law:"不可回应、不可冲入灰雾",abilities:["鬼域扩张","无脸置换"],weak:"鬼眼强看破幻"},
-  {id:84,name:"镜面公寓鬼",trigger:"所有窗户同时映出相反动作",law:"不可做大幅动作、不可破窗",abilities:["镜像同步","影子剥离"],weak:"鬼镜同步反制"},
-  {id:85,name:"无脸美容鬼",trigger:"美容床上有正在揭面膜的无脸人",law:"不可看其真容、不可躺下",abilities:["无脸置换","规则抹除"],weak:"鬼脸替戴"},
-  {id:86,name:"影子剧场鬼",trigger:"墙上皮影自行演你的死法",law:"不可看结局、不可拍手",abilities:["影子剥离","无限循环"],weak:"鬼影子潜藏"},
-  {id:87,name:"循环楼梯鬼",trigger:"每下一层都回到同一扇血手印门",law:"不可推门、不可往下狂奔",abilities:["无限循环","门槛触发"],weak:"鬼打墙改道"},
-  {id:88,name:"播音室鬼",trigger:"广播念出你小学时的绰号",law:"不可应声、不可调频",abilities:["声音锁定","规则抹除"],weak:"鬼哭干扰电台"},
-  {id:89,name:"黄金矿洞鬼",trigger:"金矿脉出现黑色裂纹吞食金光",law:"不可依赖黄金贴脸、不可深入",abilities:["黄金侵蚀","鬼域扩张"],weak:"柴刀劈裂+鬼火"},
-  {id:90,name:"冥银行鬼",trigger:"柜员递出天地银行巨额存单",law:"不可接单、不可按手印",abilities:["纸钱买命","旧账反噬"],weak:"铜钱+鬼算盘抵账"},
-  {id:91,name:"锁链牢鬼",trigger:"脚下铁链自行收紧并拖向暗门",law:"不可挣扎乱跑，需断链或替身",abilities:["锁链拖行","现实覆盖"],weak:"柴刀断链/鬼绳"},
-  {id:92,name:"旧账密室鬼",trigger:"密室账本自行翻到杨间旧账页",law:"不可撕页、不可签担保",abilities:["旧账反噬","规则抹除"],weak:"鬼邮局/鬼算盘清账"},
-  {id:93,name:"古井源头鬼",trigger:"井底倒映出无你的世界",law:"不可探头过深、不可丢入黄金",abilities:["规则抹除","现实覆盖"],weak:"鬼眼+棺材钉压制"},
-  {id:94,name:"花轿鬼",trigger:"民国花轿帘动并递出红盖头",law:"不可接盖头、不可掀轿帘",abilities:["无脸置换","纸钱买命"],weak:"红绳结轿+纸人"},
-  {id:95,name:"水库堤鬼",trigger:"水面浮出湿透的黄色符纸",law:"不可捞符、不可沿堤直走",abilities:["锁链拖行","鬼域扩张"],weak:"鬼手抓离+红绳"},
-  {id:96,name:"义庄鬼",trigger:"义庄棺盖移位并传出指甲抓木",law:"不可压棺、不可点白烛",abilities:["灵异叠加","黄金侵蚀"],weak:"棺材钉镇棺"},
-  {id:97,name:"育婴室鬼",trigger:"空摇篮自行摇晃并出现双份哭声",law:"不可数摇篮、不可抱空被",abilities:["无脸置换","声音锁定"],weak:"鬼哭反制+纸人"},
-  {id:98,name:"野坟林鬼",trigger:"坟头纸幡无风自动指你后脑",law:"不可拔幡、不可背对坟头",abilities:["纸钱买命","影子剥离"],weak:"撒铜钱倒退"},
-  {id:99,name:"暗域裂隙鬼",trigger:"第五层裂隙中伸出多只重叠鬼手",law:"不可单靠肉身抵挡，必须鬼域/黄金",abilities:["鬼域扩张","灵异叠加","规则抹除"],weak:"棺材钉+无头鬼影+黄金"},
-  {id:100,name:"源头旧账终鬼",trigger:"旧账结算时出现杨间与你的因果投影",law:"选择决定世界线：助杨间成神/代其成神/毁神位",abilities:["旧账反噬","现实覆盖","规则抹除","黄金侵蚀"],weak:"综合平衡与最终抉择"}
-];// =========================================================
-// 段5：状态管理、角色创建、组合修正
-// =========================================================
-let state = {
-  created: false,
-  gen: 1,
+const NPCS = [
+  {id:"laochen", name:"老陈（情报/纸人）", desc:"卖各场景规则线索、纸人替身，偶尔有假货。", cost:300, gain:"paper+1 & 线索+洞察"},
+  {id:"daoba", name:"刀疤（红绳/凶器）", desc:"卖高强度红绳、铜钱、肢解情报。", cost:450, gain:"rope+1 & coin+1"},
+  {id:"lin", name:"林馆长（规律档案）", desc:"直接解析当前/指定厉鬼触发条件与杀人规律。", cost:500, gain:"规则理解+12 & 解锁鬼规律"},
+  {id:"zhao", name:"赵半仙（替死/铜钱）", desc:"铜钱压肩、替死卜卦，降低鬼复苏风险。", cost:600, gain:"铜钱+2 & 鬼复苏-4"},
+  {id:"zhou", name:"周干事（组织外勤）", desc:"组织支援黄金与信誉，提供关押协助。", cost:400, gain:"信誉+5 & 黄金隔绝+8"},
+  {id:"bank", name:"钱庄（黄金兑换）", desc:"按当前黑市汇率买卖黄金，黄金可完全隔绝灵异。", cost:0, gain:"兑换黄金"}
+]/* =========================================================
+   第三部分：全局状态与逻辑
+   ========================================================= */
+const state = {
+  generation: 1,
   name: "杨间",
   title: "鬼眼",
   gender: "男",
   age: 18,
-  look: "左手缠黑布",
-  habit: "进门先看门缝",
+  era: "initial",
+  origin: "student",
+  ability: "ghost_eye",
+  look: "左眼微红，左手缠黑布",
+  habit: "进门先看门缝与影子",
   room: "",
   nick: "",
-  era: "复苏初期",
-  origin: "普通学生",
-  ghostKey: "鬼眼·看破规律",
-  rank: "普通人",
-  turn: 0,
-  captured: 0,
+
+  // 属性
   stamina: 85,
-  maxStamina: 100,
-  rule: 40,
+  maxStamina: 85,
+  insight: 40,
   balance: 10,
   gold: 15,
   revive: 5,
+  godProgress: 0,
+
+  turn: 0,
+  jailed: 0,
   cash: 800,
-  vaultGold: 0,
-  loan: 0,
-  containers: 0,
-  paperMen: 0,
-  redRopes: 0,
-  copperCoins: 0,
-  talismans: 0,
-  suppressants: 0,
-  firstAid: 0,
-  credit: 10,
-  currentLocIndex: 0,
-  currentScene: null,
-  encounter: null,
-  exposure: null,
+  vault: 0, // 黄金克数
+  paper: 0,
+  rope: 0,
+  coin: 0,
+  rep: 10,
+
+  // 地点与遭遇
+  currentSceneId: 1,
+  exploredCount: 0,
+  investigated: false,
+  inEncounter: false,
+  currentGhost: null,
+  exposeExtra: 0,
+  timerId: null,
+  timeLeft: 20,
+  maxTime: 20,
+  extraExposeActive: false,
+
+  // 笔记与图鉴
+  knownGhosts: {},
   notes: [],
-  bestiary: {},
-  metGhosts: 0,
-  alive: true,
+  encounteredGhostIds: new Set(),
+  jailedGhostIds: new Set(),
+
+  // 死亡与未来记录
+  dead: false,
+  lastDeathCause: "",
   deathCount: 0,
-  afterlifeInsight: 1,
-  lastDeath: null,
-  logs: [],
-  // 世界线 / 杨间成神系统
-  world: {
-    yangJianDivinity: 30,   // 神性/成神进度
-    yangJianHumanity: 55,   // 人性保留
-    oldAccounts: 10,        // 旧账清理度
-    kingOrgThreat: 25,      // 国王组织/源头威胁
-    godOutcome: "未定",     // 成神/半神/未成神/陨落
-    playerInfluence: 0
-  }
+  lastFutureVision: "",
+
+  // 音乐
+  audioCtx: null,
+  musicOn: false,
+
+  // 当前设定页签
+  currentSetTab: "laws"
 };
 
-// 初始化本命鬼下拉框
-function initGhostSelect() {
-  const sel = document.getElementById("inpGhost");
-  sel.innerHTML = "";
-  Object.keys(MY_GHOSTS).forEach(k => {
-    const opt = document.createElement("option");
-    opt.value = k;
-    opt.textContent = k + " — " + MY_GHOSTS[k].desc;
-    sel.appendChild(opt);
+/* ------------------ 工具函数 ------------------ */
+function $(id){ return document.getElementById(id); }
+
+function addLog(msg){
+  const box = $("action-log");
+  if(!box) return;
+  const div = document.createElement("div");
+  div.className = "log-line";
+  div.textContent = msg;
+  box.insertBefore(div, box.firstChild);
+  while(box.children.length > 25){
+    box.removeChild(box.lastChild);
+  }
+}
+
+function showModal(html){
+  $("modal-box").innerHTML = html;
+  $("modal-mask").classList.add("show");
+}
+
+function closeModal(){
+  $("modal-mask").classList.remove("show");
+}
+
+function clamp(v, min, max){
+  return Math.max(min, Math.min(max, v));
+}
+
+/* ------------------ 创建页实时预览 ------------------ */
+function updateCreatePreview(){
+  const era = ERAS[$("inp-era").value];
+  const org = ORIGINS[$("inp-origin").value];
+  const ab = ABILITIES[$("inp-ability").value];
+
+  const stamina = clamp(org.stamina, 20, 120);
+  const insight = clamp(org.insight + ab.insightMod, 10, 100);
+  const balance = clamp(org.balance + ab.balanceMod, 5, 100);
+  const gold = clamp(org.gold + ab.goldMod, 0, 100);
+  const revive = clamp(org.revive + ab.reviveAdd, 0, 90);
+
+  $("create-preview").innerHTML =
+    `【当前推演】年代：<b>${era.name}</b>（灵异强度×${era.ghostPower}，金价${era.goldRate}元/克，成神要求${era.godReq}）<br>` +
+    `出身：<b>${org.name}</b>（${org.karma}）<br>` +
+    `本命：<b>${ab.name}</b> — ${ab.short}<br>` +
+    `初始面板：体力${stamina} / 规则理解${insight} / 平衡${balance} / 黄金${gold} / 鬼复苏${revive} / 现金${org.cash}元 / 金库${org.vault}克`;
+}
+
+/* ------------------ 开始游戏 ------------------ */
+function startGame(){
+  const eraKey = $("inp-era").value;
+  const orgKey = $("inp-origin").value;
+  const abKey = $("inp-ability").value;
+  const era = ERAS[eraKey];
+  const org = ORIGINS[orgKey];
+  const ab = ABILITIES[abKey];
+
+  state.name = $("inp-name").value.trim() || "杨间";
+  state.title = $("inp-title").value.trim() || "鬼眼";
+  state.gender = $("inp-gender").value;
+  state.age = Number($("inp-age").value) || 18;
+  state.era = eraKey;
+  state.origin = orgKey;
+  state.ability = abKey;
+  state.look = $("inp-look").value.trim() || "左手缠黑布";
+  state.habit = $("inp-habit").value.trim() || "进门先看门缝";
+  state.room = $("inp-room").value.trim();
+  state.nick = $("inp-nick").value.trim() || state.name;
+
+  state.stamina = clamp(org.stamina, 20, 120);
+  state.maxStamina = state.stamina;
+  state.insight = clamp(org.insight + ab.insightMod, 10, 100);
+  state.balance = clamp(org.balance + ab.balanceMod, 5, 100);
+  state.gold = clamp(org.gold + ab.goldMod, 0, 100);
+  state.revive = clamp(org.revive + ab.reviveAdd, 0, 95);
+
+  state.cash = org.cash;
+  state.vault = org.vault;
+  state.paper = org.paper;
+  state.rope = org.rope;
+  state.coin = org.coin;
+  state.rep = org.rep;
+
+  state.turn = 0;
+  state.jailed = 0;
+  state.godProgress = 0;
+  state.currentSceneId = 1;
+  state.exploredCount = 0;
+  state.investigated = false;
+  state.inEncounter = false;
+  state.currentGhost = null;
+  state.exposeExtra = 0;
+  state.dead = false;
+  state.lastDeathCause = "";
+  state.notes = [];
+  if(state.ability !== "none"){
+    state.notes.push(`已记录自身本命规律：${ab.name} — ${ab.short}`);
+  }
+
+  clearEncounterTimer();
+  $("view-create").classList.add("hidden");
+  $("view-sandbox").classList.remove("hidden");
+  $("view-settings").classList.add("hidden");
+  $("view-trade").classList.add("hidden");
+  $("view-music").classList.add("hidden");
+
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.view === "sandbox");
   });
+
+  renderSandbox();
+  enterScene(1, true);
+  addLog(`【踏入炼狱】${state.name}（${state.title}）于${era.name}觉醒，出身：${org.name}，本命：${ab.name}。`);
 }
 
-function updateComboPreview() {
-  const era = document.getElementById("inpEra").value;
-  const origin = document.getElementById("inpOrigin").value;
-  const ghostKey = document.getElementById("inpGhost").value;
-  const o = ORIGINS_DATA[origin];
-  const g = MY_GHOSTS[ghostKey];
-  const e = ERAS_DATA[era];
-  const preview = document.getElementById("comboPreview");
-  preview.innerHTML = `
-    <div><strong>当前组合：</strong>${origin} · ${era} · 本命【${g.name}·${g.domain}】</div>
-    <div style="margin-top:4px;"><strong>开局修正：</strong>现金 ${o.cash}元 | 黄金 ${o.gold}克 | 体力 ${o.stamina + (g.name==='鬼手'?0:0)} | 规则理解 ${o.rule + e.ruleBonus + Math.floor(g.ruleBonus/2)} | 平衡 ${o.balance} | 鬼复苏 ${o.revive + Math.floor(g.reviveAdd/2)}</div>
-    <div style="margin-top:4px;"><strong>出身特质：</strong>${o.trait}</div>
-    <div style="margin-top:4px;"><strong>鬼能力特性：</strong>${g.special}</div>
-    <div style="margin-top:4px;"><strong>年代世界线：</strong>${e.desc} ${e.yangJianStage}</div>
-  `;
-}
+/* ------------------ 沙盘渲染 ------------------ */
+function renderSandbox(){
+  const era = ERAS[state.era];
+  const org = ORIGINS[state.origin];
+  const ab = ABILITIES[state.ability];
 
-function enterSandbox() {
-  const name = document.getElementById("inpName").value.trim() || "无名者";
-  const title = document.getElementById("inpTitle").value.trim() || "无代号";
-  const gender = document.getElementById("inpGender").value;
-  const age = parseInt(document.getElementById("inpAge").value) || 18;
-  const era = document.getElementById("inpEra").value;
-  const origin = document.getElementById("inpOrigin").value;
-  const ghostKey = document.getElementById("inpGhost").value;
-  const look = document.getElementById("inpLook").value.trim() || "无显著特征";
-  const habit = document.getElementById("inpHabit").value.trim() || "无特殊习惯";
-  const room = document.getElementById("inpRoom").value.trim();
-  const nick = document.getElementById("inpNick").value.trim() || name;
+  $("sb-char-name").textContent = `${state.name} · 第${state.generation}代`;
+  $("sb-char-tag").textContent =
+    `${org.name} · ${era.name} · ${ab.type} · 本命：${state.title}`;
 
-  const o = ORIGINS_DATA[origin];
-  const g = MY_GHOSTS[ghostKey];
-  const e = ERAS_DATA[era];
+  $("sb-ability-desc").innerHTML =
+    `<b>我的鬼能力：</b>${ab.name} — ${ab.desc}`;
 
-  state = {
-    created: true,
-    gen: 1,
-    name, title, gender, age, look, habit, room, nick, era, origin, ghostKey,
-    rank: "普通人",
-    turn: 0,
-    captured: 0,
-    stamina: Math.min(100, o.stamina),
-    maxStamina: 100,
-    rule: Math.max(10, o.rule + e.ruleBonus + Math.floor(g.ruleBonus / 2)),
-    balance: o.balance,
-    gold: o.gold,
-    revive: Math.min(60, o.revive + Math.floor(g.reviveAdd / 2)),
-    cash: o.cash,
-    vaultGold: 0,
-    loan: 0,
-    containers: o.items["容器"] || 0,
-    paperMen: o.items["纸人"] || 0,
-    redRopes: o.items["红绳"] || 0,
-    copperCoins: o.items["铜钱"] || 0,
-    talismans: o.items["平安符"] || 0,
-    suppressants: o.items["压制剂"] || 0,
-    firstAid: o.items["急救包"] || 0,
-    credit: o.credit,
-    currentLocIndex: 0,
-    currentScene: null,
-    encounter: null,
-    exposure: null,
-    notes: [],
-    bestiary: {},
-    metGhosts: 0,
-    alive: true,
-    deathCount: state.deathCount || 0,
-    afterlifeInsight: state.afterlifeInsight || 1,
-    lastDeath: null,
-    logs: [],
-    world: {
-      yangJianDivinity: era === "复苏初期" ? 25 : (era === "复苏高峰" ? 50 : 75),
-      yangJianHumanity: 55,
-      oldAccounts: era === "复苏初期" ? 8 : (era === "复苏高峰" ? 20 : 35),
-      kingOrgThreat: era === "复苏初期" ? 20 : (era === "复苏高峰" ? 45 : 60),
-      godOutcome: "未定",
-      playerInfluence: 0
-    }
-  };
+  $("sb-extra-info").textContent =
+    `${state.gender} · ${state.age}岁 · 外貌：${state.look} · 习惯：${state.habit}`;
 
-  if (o.items["黄金容器"]) state.containers += 1;
-  if (o.items["规则残页"]) {
-    state.notes.push("规则残页：鬼的杀人规律一定绑定固定动作或感知，切忌在暴露时盲目硬拼。");
-  }
+  // 进度条
+  const maxS = Math.max(100, state.maxStamina);
+  $("bar-stamina").style.width = clamp((state.stamina/maxS)*100,0,100) + "%";
+  $("val-stamina").textContent = state.stamina;
 
-  document.getElementById("createScreen").classList.add("hidden");
-  document.getElementById("mainLayout").classList.remove("hidden");
+  $("bar-insight").style.width = clamp(state.insight,0,100) + "%";
+  $("val-insight").textContent = state.insight;
 
-  initLocationSelect();
-  addLog(`【开局】${name}（代号：${title}）踏入${era}，出身【${origin}】，本命【${g.name}·${g.domain}】。`);
-  addLog(`【世界线】当前杨间状态：${e.yangJianStage}。神性初值：${state.world.yangJianDivinity}。`);
-  renderAll();
-  enterLocation(0);
-}
+  $("bar-balance").style.width = clamp(state.balance,0,100) + "%";
+  $("val-balance").textContent = state.balance;
 
-function resetGame() {
-  if (!confirm("确定重新开始？当前进度会保留死后洞察与图鉴成就。")) return;
-  document.getElementById("mainLayout").classList.add("hidden");
-  document.getElementById("createScreen").classList.remove("hidden");
-  updateComboPreview();
-}// =========================================================
-// 段6：渲染、地点选择、探索、潜伏思考与暴露判定
-// =========================================================
-function initLocationSelect() {
-  const sel = document.getElementById("selLocation");
-  sel.innerHTML = "";
-  LOCATIONS_100.forEach((loc, idx) => {
-    const opt = document.createElement("option");
-    opt.value = idx;
-    opt.textContent = `${idx + 1}. ${loc}`;
-    sel.appendChild(opt);
-  });
-}
+  $("bar-gold").style.width = clamp(state.gold,0,100) + "%";
+  $("val-gold").textContent = state.gold;
 
-function addLog(text) {
-  const t = state.turn;
-  state.logs.unshift(`[回合${t}] ${text}`);
-  if (state.logs.length > 60) state.logs.pop();
-}
+  $("bar-revive").style.width = clamp(state.revive,0,100) + "%";
+  $("val-revive").textContent = state.revive;
 
-function getGhostPoolForLoc(locIdx) {
-  // 每个地点映射对应鬼，100场景对应100鬼，形成组合探索
-  return GHOSTS_100[locIdx % GHOSTS_100.length];
-}
+  // 资源
+  $("res-turn").textContent = state.turn;
+  $("res-jail").textContent = state.jailed;
+  $("res-god").textContent = calcGodProgress() + "%";
+  $("res-cash").textContent = state.cash + "元";
+  $("res-vault").textContent = state.vault.toFixed(1) + "克";
+  $("res-rep").textContent = state.rep;
+  $("res-paper").textContent = state.paper;
+  $("res-rope").textContent = state.rope;
+  $("res-coin").textContent = state.coin;
 
-function enterLocation(idx) {
-  if (!state.alive) return;
-  state.currentLocIndex = idx;
-  state.encounter = null;
-  state.exposure = null;
-  const locName = LOCATIONS_100[idx];
-  const era = ERAS_DATA[state.era];
-  state.currentScene = {
-    idx,
-    name: locName,
-    text: `你抵达【${locName}】。四周空气带着潮湿与纸灰味，灵异感知度：${Math.round(era.ghostPower * 100)}%。先在现场调查，再触发遭遇。`,
-    investigated: false,
-    clues: []
-  };
-  document.getElementById("selLocation").value = idx;
-  addLog(`前往地点：${locName}。`);
-  renderAll();
-}
-
-function exploreSelected() {
-  if (!state.alive) return;
-  const idx = parseInt(document.getElementById("selLocation").value) || 0;
-  enterLocation(idx);
-}
-
-function randomExplore() {
-  if (!state.alive) return;
-  const idx = Math.floor(Math.random() * LOCATIONS_100.length);
-  enterLocation(idx);
-}
-
-function restAction() {
-  if (!state.alive) return;
-  state.turn += 1;
-  state.stamina = Math.min(state.maxStamina, state.stamina + 10 + (state.origin === "上班族" ? 5 : 0));
-  state.revive = Math.min(100, state.revive + 2);
-  addLog("你短暂休整：体力+10，鬼复苏+2。");
-  if (state.revive >= 100) {
-    triggerDeath("鬼复苏达到100%，体内厉鬼彻底复苏，你变成了新的鬼。", null);
-    return;
-  }
-  renderAll();
-}
-
-function investigateScene() {
-  if (!state.alive || !state.currentScene) return;
-  if (state.currentScene.investigated) return;
-  state.currentScene.investigated = true;
-  state.stamina = Math.max(0, state.stamina - (state.origin === "快递骑手" ? 2 : 4));
-  state.rule = Math.min(100, state.rule + 2);
-
-  const ghost = getGhostPoolForLoc(state.currentScene.idx);
-  const myGhost = MY_GHOSTS[state.ghostKey];
-  const clues = [
-    `线索1：现场残留【${ghost.abilities[0]}】痕迹，触发条件疑似与「${ghost.trigger}」有关。`,
-    `线索2：规律指向——「${ghost.law}」。`
-  ];
-  if (state.rule >= 55 || state.ghostKey.includes("鬼眼") || state.ghostKey.includes("鬼报纸") || state.ghostKey.includes("鬼邮局") || state.origin === "规则学徒") {
-    clues.push(`深度洞察：此鬼可被【${ghost.weak}】克制，黄金可切断其灵异感知。`);
-    state.rule = Math.min(100, state.rule + 3);
-  }
-  state.currentScene.clues = clues;
-  addLog(`在【${state.currentScene.name}】调查完毕，获得线索。`);
-  renderAll();
-}
-
-function triggerEncounter() {
-  if (!state.alive || !state.currentScene) return;
-  if (!state.currentScene.investigated) {
-    alert("进入后先调查现场，再遭遇鬼魂（否则线索不足极易选错规律）。");
-    return;
-  }
-  const ghostTemplate = getGhostPoolForLoc(state.currentScene.idx);
-  const eraMod = ERAS_DATA[state.era].ghostPower;
-  const myGhost = MY_GHOSTS[state.ghostKey];
-
-  // 生成三条候选杀人规律（1真2假）
-  const trueLaw = ghostTemplate.law;
-  const fakeLaws = [
-    "只要屏住呼吸并闭眼即可完全无视该鬼",
-    "鬼害怕普通火焰与桃木剑，可用物理攻击消灭",
-    "必须主动大声念出经文超度它才能活命"
-  ];
-  const options = [
-    { text: trueLaw, correct: true },
-    { text: fakeLaws[0], correct: false },
-    { text: fakeLaws[1], correct: false },
-    { text: fakeLaws[2], correct: false }
-  ].sort(() => Math.random() - 0.5);
-
-  // 思考时间计算
-  let thinkTime = 6 + Math.floor(state.rule / 12);
-  if (state.ghostKey.includes("鬼眼") || state.ghostKey.includes("鬼敲门")) thinkTime += 3;
-  if (state.origin === "普通学生") thinkTime += 2;
-  if (state.origin === "规则学徒") thinkTime += 3;
-  if (state.era === "复苏高峰") thinkTime = Math.max(4, thinkTime - 1);
-
-  const abilities = [...ghostTemplate.abilities];
-  if (Math.random() < 0.35 * eraMod) {
-    const extra = ENEMY_GHOST_ABILITIES[Math.floor(Math.random() * ENEMY_GHOST_ABILITIES.length)];
-    if (!abilities.includes(extra)) abilities.push(extra);
-  }
-
-  state.encounter = {
-    ghost: { ...ghostTemplate, abilities },
-    options,
-    thinkTime,
-    thinkLeft: thinkTime,
-    chosenIndex: null,
-    resolved: false,
-    usedSkill: false
-  };
-  state.exposure = null;
-  state.metGhosts += 1;
-  state.bestiary[ghostTemplate.name] = (state.bestiary[ghostTemplate.name] || 0) + 1;
-  if (!state.notes.includes(trueLaw)) state.notes.push(`${ghostTemplate.name}：${trueLaw}`);
-
-  addLog(`遭遇【${ghostTemplate.name}】！进入潜伏思考时间（${thinkTime}秒），附带灵异能力：${abilities.join("、")}。`);
-  renderAll();
-}
-
-function chooseLaw(optIdx) {
-  if (!state.alive || !state.encounter || state.encounter.resolved) return;
-  state.encounter.chosenIndex = optIdx;
-  const opt = state.encounter.options[optIdx];
-  const ghost = state.encounter.ghost;
-
-  if (opt.correct) {
-    state.encounter.resolved = true;
-    addLog(`【洞察成功】选对【${ghost.name}】杀人规律：未触发杀人条件！`);
-    renderAll();
-  } else {
-    // 选错立刻被发现，进入额外暴露应变时间
-    let exposeTime = 3;
-    if (state.era === "复苏高峰") exposeTime = 2;
-    if (state.origin === "规则学徒") exposeTime = 4;
-    if (state.ghostKey.includes("鬼发")) exposeTime += 2;
-    if (state.ghostKey.includes("鬼戏台")) exposeTime += 2;
-
-    state.exposure = {
-      total: exposeTime,
-      left: exposeTime,
-      ghostName: ghost.name,
-      wrongOption: opt.text,
-      trueLaw: ghost.law,
-      abilities: ghost.abilities
-    };
-    addLog(`【选错规律】你误判为“${opt.text}”，立刻被【${ghost.name}】发现！进入额外暴露应变时间（${exposeTime}秒），鬼将按杀人规律出手！`);
-    renderAll();
+  // 笔记摘要
+  if(state.notes.length === 0){
+    $("notes-summary").textContent = "尚未记录规律。看线索推断、探测，或去林馆长/老陈处买情报。";
+  }else{
+    const last = state.notes[state.notes.length - 1];
+    $("notes-summary").textContent = `已记录 ${state.notes.length} 条规律。最新：${last}`;
   }
 }
 
-function useActiveGhostSkill() {
-  if (!state.alive || !state.encounter || state.encounter.usedSkill) return;
-  const g = MY_GHOSTS[state.ghostKey];
-  state.encounter.usedSkill = true;
-  const cost = Math.max(4, Math.floor(g.reviveAdd * 0.8));
-  state.revive = Math.min(100, state.revive + cost);
-  state.rule = Math.min(100, state.rule + 4);
-  addLog(`主动发动【${g.name}·${g.domain}】：${g.special}（鬼复苏+${cost}）`);
-  if (state.exposure) {
-    state.exposure.left += 2;
-    addLog(`鬼能力延缓了暴露时间2秒！`);
-  }
-  if (state.revive >= 100) {
-    triggerDeath(`过度使用【${g.name}】导致鬼复苏达到100%，当场厉鬼复苏死亡。`, state.encounter.ghost);
-    return;
-  }
-  renderAll();
-}
+/* ------------------ 进入场景 ------------------ */
+function enterScene(sceneId, silent=false){
+  if(state.dead) return;
+  clearEncounterTimer();
+  state.inEncounter = false;
+  state.investigated = false;
+  state.currentGhost = null;
+  state.exposeExtra = 0;
+  state.currentSceneId = sceneId;
 
-function resolveEncounterAction(actionType) {
-  if (!state.alive || !state.encounter) return;
-  const ghost = state.encounter.ghost;
-  const g = MY_GHOSTS[state.ghostKey];
+  const scene = SCENES.find(s => s.id === sceneId) || SCENES[0];
+  const ghost = GHOSTS.find(g => g.name === scene.ghost) || GHOSTS[0];
 
-  // 如果还在暴露且未选对规律，必须先处理现场
-  if (state.exposure && state.exposure.left > 0) {
-    if (actionType === "gold" && (state.gold >= 5 || state.containers > 0)) {
-      const costGold = state.origin === "黄金家庭" ? 3 : 5;
-      if (state.gold >= costGold) state.gold -= costGold;
-      else if (state.containers > 0) state.containers -= 1;
-      state.exposure.left = 0;
-      state.encounter.resolved = true;
-      state.captured += 1;
-      state.world.oldAccounts += 1;
-      state.world.playerInfluence += 1;
-      addLog(`在暴露倒计时内，你用黄金切断灵异感知，强行封锁【${ghost.name}】现场！关押+1。`);
-      renderAll();
-      return;
-    }
-    if (actionType === "flee") {
-      let fleeRate = 0.55 + state.rule / 250;
-      if (state.ghostKey.includes("鬼发") || state.ghostKey.includes("鬼打墙") || state.ghostKey.includes("鬼影子") || state.ghostKey.includes("鬼火")) fleeRate += 0.22;
-      if (state.origin === "快递骑手") fleeRate += 0.12;
-      if (Math.random() < fleeRate) {
-        state.exposure.left = 0;
-        state.encounter.resolved = true;
-        state.stamina = Math.max(5, state.stamina - 15);
-        addLog(`你在暴露时间内强行撤离【${ghost.name}】现场，体力-15，保住性命。`);
-        renderAll();
-        return;
-      } else {
-        state.exposure.left -= 1;
-        addLog(`撤离被【${ghost.abilities[0]}】阻断！暴露时间减少1秒。`);
-        if (state.exposure.left <= 0) applyGhostKill();
-        else renderAll();
-        return;
-      }
-    }
-    if (actionType === "counter" && (state.ghostKey.includes("无头鬼影") || state.ghostKey.includes("鬼手") || state.ghostKey.includes("柴刀") || state.ghostKey.includes("棺材钉") || state.ghostKey.includes("鬼脸") || state.ghostKey.includes("鬼木偶"))) {
-      state.revive = Math.min(100, state.revive + 10);
-      state.exposure.left = 0;
-      state.encounter.resolved = true;
-      state.captured += 1;
-      state.world.oldAccounts += 1;
-      state.world.playerInfluence += 2;
-      addLog(`以鬼制鬼！动用【${g.name}】反压【${ghost.name}】，强行关押成功（鬼复苏+10）。`);
-      if (state.revive >= 100) {
-        triggerDeath("以鬼制鬼时鬼复苏冲破临界，变成新的鬼。", ghost);
-      } else renderAll();
-      return;
-    }
-    // 普通应变失败
-    state.exposure.left -= 1;
-    addLog(`暴露时间内处理失败，【${ghost.name}】逼近一步！剩余暴露时间：${state.exposure.left}秒。`);
-    if (state.exposure.left <= 0) applyGhostKill();
-    else renderAll();
-    return;
-  }
+  $("scene-title").textContent = `${scene.name}（第${scene.id}/100景 · ${scene.layer}）`;
+  $("scene-text").textContent = scene.desc;
+  $("scene-meta").innerHTML =
+    `可能盘踞厉鬼：<b>${ghost.name}</b>（危险度：${ghost.level}）<br>` +
+    `提示：先调查获取规律线索，再决定规避、关押或正面遭遇。`;
 
-  // 正常已选对规律后的处理
-  if (actionType === "capture") {
-    let rate = 0.65 + state.rule / 220 + state.balance / 180;
-    if (state.ghostKey.includes("无头鬼影") || state.ghostKey.includes("鬼手") || state.ghostKey.includes("棺材钉")) rate += 0.2;
-    if (state.ghostKey.includes("鬼算盘")) rate += 0.1;
-    if (state.gold >= 8 || state.containers > 0) rate += 0.15;
-    if (state.era === "复苏初期") rate += 0.08;
-
-    if (Math.random() < rate) {
-      if (state.gold >= 5) state.gold -= 5;
-      else if (state.containers > 0) state.containers -= 1;
-      state.captured += 1;
-      state.revive = Math.min(100, state.revive + (state.ghostKey.includes("鬼算盘") ? 3 : 6));
-      state.rule = Math.min(100, state.rule + 5);
-      state.world.oldAccounts += 2;
-      state.world.playerInfluence += 2;
-      if (state.captured >= 3) state.rank = "驭鬼者";
-      if (state.captured >= 10) state.rank = "异类/队长级";
-      state.encounter.resolved = true;
-      addLog(`成功关押【${ghost.name}】！规则理解+5，关押+1，旧账清理+2。`);
-      if (state.revive >= 100) triggerDeath("关押成功后鬼复苏彻底失控，死亡。", ghost);
-      else renderAll();
-    } else {
-      state.stamina -= 25;
-      addLog(`关押【${ghost.name}】失败，体力-25，鬼复苏+4。`);
-      state.revive += 4;
-      if (state.stamina <= 0 || state.revive >= 100) {
-        triggerDeath(`关押【${ghost.name}】失败导致重创/复苏失控死亡。`, ghost);
-      } else renderAll();
-    }
-  } else if (actionType === "leave") {
-    state.encounter.resolved = true;
-    state.turn += 1;
-    addLog(`规避规律后安全离开【${ghost.name}】现场，规则理解+3。`);
-    state.rule = Math.min(100, state.rule + 3);
-    renderAll();
-  }
-}
-
-function applyGhostKill() {
-  const ex = state.exposure;
-  if (!ex) return;
-  const ghost = state.encounter ? state.encounter.ghost : { name: ex.ghostName };
-  // 检查保命道具
-  if (state.talismans > 0 || state.paperMen > 0) {
-    if (state.talismans > 0) {
-      state.talismans -= 1;
-      state.exposure.left = 1;
-      state.stamina -= 30;
-      addLog(`触发【平安符】替死，抵挡【${ex.ghostName}】致命一击！体力-30。`);
-      if (state.stamina <= 0) triggerDeath(`平安符挡下第一击后仍因体力耗尽死亡。`, ghost);
-      else renderAll();
-      return;
-    }
-    if (state.paperMen > 0) {
-      state.paperMen -= 1;
-      state.exposure.left = 1;
-      state.stamina -= 25;
-      state.revive += 8;
-      addLog(`纸人替位抵挡【${ex.ghostName}】杀人规律！纸人-1，鬼复苏+8。`);
-      if (state.revive >= 100) triggerDeath("纸人替死后鬼复苏失控死亡。", ghost);
-      else renderAll();
-      return;
-    }
-  }
-  triggerDeath(`在暴露应变时间内未能处理现场，被【${ex.ghostName}】按杀人规律（${ex.trueLaw}）直接抹杀。`, ghost);
-}// =========================================================
-// 段7：界面渲染与主舞台逻辑
-// =========================================================
-function renderAll() {
-  if (!state.created) return;
-  const g = MY_GHOSTS[state.ghostKey];
-  const e = ERAS_DATA[state.era];
-
-  document.getElementById("charHeaderName").textContent = `${state.name} · 第${state.gen}代`;
-  document.getElementById("charHeaderSub").textContent = `${state.origin} · ${state.era} · ${state.rank} · 本命：${g.name}`;
-  document.getElementById("charBioLine").textContent = `${state.gender} · ${state.age}岁 · 外貌：${state.look} · 习惯：${state.habit}`;
-  document.getElementById("charSkillDesc").textContent = `我的鬼能力：${g.name}·${g.domain} — ${g.desc}（${g.special}）`;
-
-  document.getElementById("charResources").innerHTML = `
-    <span>回合:<b>${state.turn}</b></span>
-    <span>关押:<b>${state.captured}</b></span>
-    <span>现金:<b>${state.cash}元</b></span>
-    <span>金库:<b>${state.vaultGold.toFixed(1)}克</b></span>
-    <span>容器:<b>${state.containers}</b></span>
-    <span>纸人:<b>${state.paperMen}</b></span>
-    <span>红绳:<b>${state.redRopes}</b></span>
-    <span>铜钱:<b>${state.copperCoins}</b></span>
-    <span>平安符:<b>${state.talismans}</b></span>
-    <span>压制剂:<b>${state.suppressants}</b></span>
-    <span>急救包:<b>${state.firstAid}</b></span>
-    <span>信誉:<b>${state.credit}</b></span>
-    <span>彼岸洞察:<b>Lv.${state.afterlifeInsight}</b></span>
-    <span>成神线:<b>${state.world.godOutcome}</b></span>
-    <span>杨间神性:<b>${state.world.yangJianDivinity}</b></span>
-  `;
-
-  document.getElementById("valStamina").textContent = state.stamina;
-  document.getElementById("barStamina").style.width = Math.max(0, Math.min(100, state.stamina)) + "%";
-  document.getElementById("valRule").textContent = state.rule;
-  document.getElementById("barRule").style.width = Math.max(0, Math.min(100, state.rule)) + "%";
-  document.getElementById("valBalance").textContent = state.balance;
-  document.getElementById("barBalance").style.width = Math.max(0, Math.min(100, state.balance)) + "%";
-  document.getElementById("valGold").textContent = state.gold;
-  document.getElementById("barGold").style.width = Math.max(0, Math.min(100, state.gold)) + "%";
-  document.getElementById("valRevive").textContent = state.revive;
-  document.getElementById("barRevive").style.width = Math.max(0, Math.min(100, state.revive)) + "%";
-
-  renderStage();
-  renderNotesPreview();
-  renderLogs();
-}
-
-function renderStage() {
-  const stage = document.getElementById("sceneStage");
-  if (!state.alive) {
-    stage.innerHTML = `<div class="death-title">当前角色已死亡。</div>`;
-    return;
-  }
-  if (!state.currentScene) {
-    stage.innerHTML = `<div class="scene-title">街区入口</div><div class="scene-text">点击「选择地点」打开完整列表，或随机探索。进入后先调查，再遭遇鬼魂。</div>`;
-    return;
-  }
-  const sc = state.currentScene;
-  const ghost = getGhostPoolForLoc(sc.idx);
-  let html = `
-    <div class="scene-title">${sc.name}</div>
-    <div class="scene-text">${sc.text}</div>
-    <div class="scene-hint">我的鬼：${MY_GHOSTS[state.ghostKey].name} · ${MY_GHOSTS[state.ghostKey].domain}</div>
-    <div class="scene-hint">提示：地下黑市可找老陈/刀疤/林馆长/赵半仙交易；组织外勤找周干事；顶部「交易」可打开钱庄。</div>
-    <div class="action-bar">
-      <button class="btn btn-blue" onclick="investigateScene()" ${sc.investigated ? "disabled" : ""}>🔍 调查现场（获得规律线索）</button>
-      <button class="btn btn-gold" onclick="triggerEncounter()">👁 遭遇鬼魂（进入思考时间）</button>
+  $("encounter-area").innerHTML = `
+    <div class="choice-list">
+      <button class="choice-btn" data-action="investigate-scene">🔍 先调查现场（获取规律线索 / 降低暴露）</button>
+      <button class="choice-btn" data-action="trigger-encounter">👁 深入探查/遭遇厉鬼（进入限时思考）</button>
+      <button class="choice-btn" data-action="leave-scene">🚪 谨慎撤离回街区入口</button>
     </div>
   `;
-  if (sc.investigated && sc.clues.length) {
-    html += `<div style="background:#121b28;padding:8px 10px;border-radius:5px;font-size:12.5px;color:#a8c7ee;margin-top:6px;">
-      ${sc.clues.map(c => `<div>• ${c}</div>`).join("")}
-      <div style="color:#d4a84f;margin-top:4px;">（提前知道规律线索，可大幅提高选对概率；也可花黄金/鬼能力强行处理）</div>
-    </div>`;
+
+  if(!silent){
+    addLog(`【移动】进入「${scene.name}」（${scene.layer}），空气中灵异浓度上升。`);
+  }
+  renderSandbox();
+}
+
+/* ------------------ 调查场景 ------------------ */
+function investigateScene(){
+  if(state.dead || state.inEncounter) return;
+  const scene = SCENES.find(s => s.id === state.currentSceneId) || SCENES[0];
+  const ghost = GHOSTS.find(g => g.name === scene.ghost) || GHOSTS[0];
+
+  state.turn++;
+  state.exploredCount++;
+  state.investigated = true;
+  state.stamina = clamp(state.stamina - 4, 0, state.maxStamina);
+  state.insight = clamp(state.insight + 3, 0, 100);
+
+  const hasEye = state.ability === "ghost_eye";
+  const clue = hasEye
+    ? `鬼眼窥视生效！【${ghost.name}】触发条件：${ghost.trigger}；杀人规律：${ghost.law}；弱点：${ghost.weak}。`
+    : `现场痕迹指向【${ghost.name}】：触发条件疑似「${ghost.trigger}」，切勿轻易触犯。`;
+
+  if(!state.knownGhosts[ghost.id]){
+    state.knownGhosts[ghost.id] = {
+      trigger: ghost.trigger,
+      law: ghost.law,
+      weak: ghost.weak
+    };
+    state.notes.push(`${ghost.name}：${ghost.trigger} → ${ghost.law}`);
   }
 
-  // 遭遇面板
-  if (state.encounter) {
-    const enc = state.encounter;
-    html += `
-      <div class="encounter-box">
-        <div class="encounter-title">☠ 遭遇鬼魂：【${enc.ghost.name}】</div>
-        <div style="font-size:12.5px;color:#e2c6c6;">灵异能力：${enc.ghost.abilities.map(a => `<span class="tag">${a}</span>`).join("")}</div>
-        <div style="font-size:12.5px;color:#ffd27d;margin-top:6px;">
-          潜伏思考时间：${enc.thinkLeft} / ${enc.thinkTime} 秒（规则理解越高，安全思考时间越长）
-        </div>
-        <div style="font-size:12.5px;color:#a8c7ee;margin-top:4px;">请选择你认为正确的固定触发条件/杀人规律：</div>
-        <div>
-          ${enc.options.map((op, i) => `
-            <button class="rule-option ${enc.chosenIndex === i ? "selected" : ""}" onclick="chooseLaw(${i})" ${enc.resolved ? "disabled" : ""}>
-              ${String.fromCharCode(65 + i)}. ${op.text}
-            </button>
-          `).join("")}
-        </div>
-        <div class="action-bar" style="margin-top:10px;">
-          <button class="btn" onclick="useActiveGhostSkill()" ${enc.usedSkill ? "disabled" : ""}>⚡ 主动发动本命鬼能力（强看/拖延，鬼复苏上升）</button>
-        </div>
-        ${renderExposureHtml()}
-        ${enc.resolved ? `
-          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-gold" onclick="resolveEncounterAction('capture')">🛡 黄金容器/鬼力关押</button>
-            <button class="btn" onclick="resolveEncounterAction('leave')">🚪 不触发规律，安全撤离</button>
-          </div>
-        ` : ""}
-      </div>
+  if(hasEye){
+    state.revive = clamp(state.revive + 2, 0, 100);
+  }
+
+  $("scene-text").textContent = `${scene.desc} 【调查结果】${clue}`;
+  $("encounter-area").innerHTML = `
+    <div class="choice-list">
+      <button class="choice-btn" data-action="trigger-encounter">👁 已掌握线索，正面遭遇/处理厉鬼</button>
+      <button class="choice-btn" data-action="leave-scene">🚪 趁未暴露立即撤离</button>
+    </div>
+  `;
+
+  addLog(`【调查】${scene.name}：发现「${ghost.name}」线索，规则理解+3。`);
+  checkReviveOrDeath();
+  renderSandbox();
+}
+
+/* ------------------ 触发遭遇 + 限时思考 ------------------ */
+function triggerEncounter(){
+  if(state.dead || state.inEncounter) return;
+  const scene = SCENES.find(s => s.id === state.currentSceneId) || SCENES[0];
+  const ghost = GHOSTS.find(g => g.name === scene.ghost) || GHOSTS[0];
+
+  state.inEncounter = true;
+  state.currentGhost = ghost;
+  state.encounteredGhostIds.add(ghost.id);
+
+  const era = ERAS[state.era];
+  const ab = ABILITIES[state.ability];
+  const origin = ORIGINS[state.origin];
+
+  // 思考时间计算：受出身、洞察、鬼眼影响
+  let baseTime = 18 + Math.floor(state.insight / 10);
+  if(state.origin === "rule_apprentice") baseTime += 5;
+  if(state.ability === "ghost_eye") baseTime += 3;
+  baseTime = clamp(baseTime, 10, 35);
+  state.maxTime = baseTime;
+  state.timeLeft = baseTime;
+
+  // 生成3个选项：1正确（或高胜率），2危险/错误
+  const correctOption = buildCorrectOption(ghost, ab, era);
+  const wrong1 = buildWrongOption(ghost, 1);
+  const wrong2 = buildWrongOption(ghost, 2);
+
+  const options = shuffle([correctOption, wrong1, wrong2]);
+
+  $("scene-title").textContent = `⚠️ 遭遇：${ghost.name}（${ghost.level}级）`;
+  $("scene-text").innerHTML =
+    `灵异降临！【${ghost.name}】已盯上你。${state.investigated ? "你已调查过现场，回忆起线索。" : "你尚未调查，只能凭直觉与经验判断！"}<br>` +
+    `<span style="color:#facc15;">限时思考：请在倒计时结束前选择符合规律的应对（选错将增加额外暴露时间并被鬼发现）。</span>`;
+
+  $("scene-meta").innerHTML =
+    `年代灵异强度：×${era.ghostPower} · 额外暴露层数：<b id="expose-val">${state.exposeExtra}</b>`;
+
+  const area = $("encounter-area");
+  area.innerHTML = `
+    <div class="countdown-bar"><div class="countdown-fill" id="cd-fill" style="width:100%"></div></div>
+    <div style="font-size:11.5px;color:#38bdf8;margin-bottom:4px;">
+      剩余思考时间：<b id="cd-text">${state.timeLeft}</b> 秒
+    </div>
+    <div class="choice-list" id="encounter-choices">
+      ${options.map((opt, idx) => `
+        <button class="choice-btn" data-action="choose-encounter" data-idx="${idx}">
+          ${String.fromCharCode(65+idx)}. ${opt.text}
+        </button>
+      `).join("")}
+    </div>
+  `;
+
+  state._currentChoices = options;
+  startEncounterTimer();
+  addLog(`【遭遇】正面遭遇「${ghost.name}」，进入限时思考（${state.timeLeft}秒）。`);
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function buildCorrectOption(ghost, ab, era){
+  // 如果普通人对鬼且无黄金/道具，正确做法只能是严守规律规避
+  if(ab.name.includes("普通人")){
+    return {
+      correct: true,
+      text: `严守规律规避【${ghost.trigger}】，绝不触发，并借黄金/纸人撤离（${ghost.weak}）`,
+      result: "avoid"
+    };
+  }
+  return {
+    correct: true,
+    text: `以【${ab.name}】配合规律弱点反制：${ghost.weak}`,
+    result: "counter"
+  };
+}
+
+function buildWrongOption(ghost, type){
+  if(type === 1){
+    return {
+      correct: false,
+      text: `直接徒手攻击/直视${ghost.name}，试图物理杀死它`,
+      result: "wrong_attack"
+    };
+  }
+  return {
+    correct: false,
+    text: `触犯禁忌【${ghost.trigger}】并试图慌乱逃跑`,
+    result: "wrong_trigger"
+  };
+}
+
+function startEncounterTimer(){
+  clearEncounterTimer();
+  state.timerId = setInterval(()=>{
+    if(!state.inEncounter || state.dead){
+      clearEncounterTimer();
+      return;
+    }
+    state.timeLeft--;
+    const fill = $("cd-fill");
+    const txt = $("cd-text");
+    if(fill) fill.style.width = clamp((state.timeLeft/state.maxTime)*100,0,100) + "%";
+    if(txt) txt.textContent = Math.max(0, state.timeLeft);
+
+    if(state.timeLeft <= 0){
+      clearEncounterTimer();
+      handleEncounterTimeout();
+    }
+  }, 1000);
+}
+
+function clearEncounterTimer(){
+  if(state.timerId){
+    clearInterval(state.timerId);
+    state.timerId = null;
+  }
+}
+
+function handleEncounterTimeout(){
+  if(!state.inEncounter || state.dead) return;
+  const ghost = state.currentGhost;
+  state.exposeExtra += 1;
+  addLog(`【超时】思考超时，被「${ghost.name}」发现，额外暴露+1！`);
+  // 超时后强制承受一次错误暴露判定
+  resolveWrongEncounter(ghost, true);
+}
+
+/* ------------------ 处理遭遇选择 ------------------ */
+function chooseEncounter(idx){
+  if(!state.inEncounter || state.dead) return;
+  clearEncounterTimer();
+
+  const opt = state._currentChoices[idx];
+  const ghost = state.currentGhost;
+  const ab = ABILITIES[state.ability];
+  const era = ERAS[state.era];
+
+  if(!opt.correct){
+    state.exposeExtra += 1;
+    addLog(`【选错】触发错误应对，额外暴露+1，被「${ghost.name}」锁定！`);
+    resolveWrongEncounter(ghost, false);
+    return;
+  }
+
+  // 选对
+  state.inEncounter = false;
+  state.turn++;
+
+  if(opt.result === "avoid"){
+    state.stamina = clamp(state.stamina - 8, 0, state.maxStamina);
+    state.insight = clamp(state.insight + 5, 0, 100);
+    state.jailed += 0;
+    addLog(`【规避成功】未触发「${ghost.name}」规律，安全脱身，规则理解+5。`);
+    $("scene-text").textContent = `你严格遵循铁律避开了【${ghost.name}】的杀人规律，成功存活。普通人面对鬼，活着就是胜利。`;
+  }else{
+    // 使用鬼能力反制/关押
+    const reviveCost = Math.round((3 + ghost.level.length) * era.reviveSpeed);
+    state.revive = clamp(state.revive + reviveCost, 0, 100);
+    state.stamina = clamp(state.stamina - 12, 0, state.maxStamina);
+    state.insight = clamp(state.insight + 8, 0, 100);
+    state.godProgress = clamp(state.godProgress + 3, 0, 100);
+
+    // 概率关押或获取物品
+    let jailedNow = false;
+    const jailChance = clamp(ab.combat + state.gold - ghost.level.length*12, 20, 95);
+    if(Math.random()*100 < jailChance || ghost.level === "C" || ghost.level === "B"){
+      jailedNow = true;
+      state.jailed++;
+      state.jailedGhostIds.add(ghost.id);
+      state.rep += 2;
+    }
+
+    if(jailedNow){
+      addLog(`【关押成功】以「${ab.name}」压制并关押了「${ghost.name}」！鬼复苏+${reviveCost}。`);
+      $("scene-text").textContent = `你利用【${ab.name}】看破并压制了【${ghost.name}】，成功将其关押/封禁。但驾驭厉鬼加速复苏，鬼复苏+${reviveCost}。`;
+    }else{
+      addLog(`【击退】以「${ab.name}」重创并逼退「${ghost.name}」，未能彻底关押，鬼复苏+${reviveCost}。`);
+      $("scene-text").textContent = `【${ghost.name}】凶险异常，你拼着鬼复苏+${reviveCost}将其逼退，未完全关押。`;
+    }
+  }
+
+  $("encounter-area").innerHTML = `
+    <div class="choice-list">
+      <button class="choice-btn" data-action="investigate-scene">🔍 继续调查当前区域</button>
+      <button class="choice-btn" data-action="random-explore">🎲 前往下一个随机地点</button>
+      <button class="choice-btn" data-action="open-locations">📍 选择其他地点</button>
+    </div>
+  `;
+
+  checkReviveOrDeath();
+  renderSandbox();
+}
+
+function resolveWrongEncounter(ghost, isTimeout){
+  const era = ERAS[state.era];
+  const ab = ABILITIES[state.ability];
+
+  // 扣血与鬼复苏
+  const dmg = Math.round((25 + state.exposeExtra * 15) * era.ghostPower);
+  state.stamina = clamp(state.stamina - dmg, 0, state.maxStamina);
+  state.revive = clamp(state.revive + 10 + state.exposeExtra * 5, 0, 100);
+
+  // 替死媒介/能力保命判定
+  if(state.paper > 0 && !isTimeout){
+    state.paper--;
+    addLog(`【纸人替死】消耗1个纸人替你挡下「${ghost.name}」必死一击！体力-${dmg}。`);
+    finishWrongSurvive(ghost, `纸人碎裂替你挡灾，你狼狈退回安全角，额外暴露层数${state.exposeExtra}。`);
+    return;
+  }
+  if(state.rope > 0 && state.exposeExtra >= 2){
+    state.rope--;
+    addLog(`【红绳拖延】消耗1根红绳缠绕「${ghost.name}」，争取到逃生缝隙！`);
+    finishWrongSurvive(ghost, `红绳崩断，你趁机脱离鬼域，但鬼复苏与体力受损严重。`);
+    return;
+  }
+  if(state.ability === "ghost_child" || state.ability === "ghost_mirror" || state.ability === "substitute_ghost"){
+    if(Math.random() < 0.55){
+      state.revive = clamp(state.revive + 12, 0, 100);
+      addLog(`【替死触发】${ab.name}强行转移死机，保住一命，鬼复苏暴涨！`);
+      finishWrongSurvive(ghost, `替死能力发动，你从死亡线上爬回，但复苏度更加危险。`);
+      return;
+    }
+  }
+  if(state.coin > 0){
+    state.coin--;
+    addLog(`【铜钱压魂】消耗1枚铜钱稳住三魂七魄，未被当场抹杀。`);
+    finishWrongSurvive(ghost, `铜钱裂开，你勉强保住性命，但已被鬼标记。`);
+    return;
+  }
+
+  // 否则死亡
+  if(state.stamina <= 0 || isTimeout || state.exposeExtra >= 2 || ab.name.includes("普通人")){
+    triggerDeath(ghost, isTimeout ? "思考超时被鬼发现，暴露过度" : "选错应对方式，触犯固定杀人规律");
+  }else{
+    finishWrongSurvive(ghost, `你身受重伤逃出，但鬼仍在身后徘徊。`);
+  }
+}
+
+function finishWrongSurvive(ghost, msg){
+  state.inEncounter = false;
+  $("scene-text").textContent = `【遇险】${msg}`;
+  $("encounter-area").innerHTML = `
+    <div class="choice-list">
+      <button class="choice-btn" data-action="trigger-encounter">⚠️ 再次强行面对「${ghost.name}」</button>
+      <button class="choice-btn" data-action="leave-scene">🚪 立刻撤回安全区</button>
+    </div>
+  `;
+  checkReviveOrDeath();
+  renderSandbox();
+}
+
+/* ------------------ 鬼复苏失控检查 ------------------ */
+function checkReviveOrDeath(){
+  if(state.dead) return;
+  if(state.revive >= 100){
+    triggerDeath(null, "驾驭厉鬼加速复苏，鬼复苏度达到100%失控反噬");
+  }
+}
+
+/* ------------------ 死亡机制：死因 + “没有你的未来” ------------------ */
+function triggerDeath(ghost, cause){
+  state.dead = true;
+  state.deathCount++;
+  clearEncounterTimer();
+
+  const ghostName = ghost ? ghost.name : "自身厉鬼复苏";
+  const fullCause = `死于【${ghostName}】：${cause}（年代：${ERAS[state.era].name}，额外暴露：${state.exposeExtra}）`;
+  state.lastDeathCause = fullCause;
+
+  // 洞察达标窥见“没有你的未来”
+  let futureVision = "";
+  if(state.insight < 50){
+    futureVision = `<p style="color:#94a3b8;">【洞察不足（当前规则理解 ${state.insight}/50）】你只知道自己怎么死的，意识消散在黑暗中，无法窥见没有你的未来。</p>`;
+  }else if(state.insight < 75){
+    futureVision = `
+      <p><b>【洞察达标 · 窥见“没有你的未来·残片”】</b></p>
+      <p>杨间死在第${state.turn}回合的【${ghostName}】事件中。没有你压制与关押，该厉鬼走出鬼域，大昌市街面率先沦陷。</p>
+      <p>总部外勤无人能正面钉死S级拼图，鬼邮局与凯撒大酒店信件彻底失控，普通人开始成片成为替死鬼。</p>
+    `;
+  }else if(state.insight < 90){
+    futureVision = `
+      <p><b>【洞察高阶 · 窥见“没有你的未来·全局”】</b></p>
+      <p>没有杨间，鬼眼拼图流落黑市，无头鬼影失控拼接百鬼。组织内部派系被朋友圈与源头旧账吞并，关押区全面崩溃。</p>
+      <p>${ERAS[state.era].desc} 如果缺少能平衡多鬼的异类，百鬼将在十年内完成万鬼归一，人间化为无光鬼域。</p>
+    `;
+  }else{
+    futureVision = `
+      <p><b>【终极洞察 · 窥见“没有你的未来·终焉旧账”】</b></p>
+      <p>在没有杨间的未来线里，棺材钉无人拔出钉死源头旧棺，八音盒诅咒蔓延，鬼邮局红戳盖满所有活人名字。</p>
+      <p>成神试炼台空无一人，最终没有人终结神秘复苏，也没有人成为镇压人间炼狱的异类之神——现实被鬼域完全覆盖，人间炼狱成为永恒常态。</p>
     `;
   }
-  stage.innerHTML = html;
+  state.lastFutureVision = futureVision;
+
+  showModal(`
+    <div class="modal-title">☠️ 你已死亡 · 死因洞悉</div>
+    <p><b>死因：</b>${fullCause}</p>
+    <p><b>规则理解（洞察）：</b>${state.insight} · 经历回合：${state.turn} · 关押厉鬼：${state.jailed}</p>
+    <hr style="border-color:#1e293b;margin:6px 0;">
+    ${futureVision}
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-gold" data-action="reincarnate">开启下一代（继承部分洞察）</button>
+      <button class="btn" data-action="back-to-create">重新创建角色</button>
+    </div>
+  `);
+
+  addLog(`【死亡】${fullCause}。洞察达到${state.insight}，${state.insight>=50 ? "已窥见没有你的未来。" : "未能窥见没有你的未来。"}`);
 }
 
-function renderExposureHtml() {
-  if (!state.exposure) return "";
-  const ex = state.exposure;
-  return `
-    <div class="exposure-banner">
-      <div><strong>⚠ 额外暴露应变时间：${ex.left} / ${ex.total} 秒</strong></div>
-      <div>你选错了【${ex.ghostName}】的杀人规律！鬼已发现你，附带能力：${ex.abilities.join("、")}。</div>
-      <div style="margin-top:6px;">暴露时间内若未处理现场，鬼会直接按杀人规律出手造成重创甚至死亡！</div>
-      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-gold btn-sm" onclick="resolveEncounterAction('gold')">🧱 黄金封锁现场（消耗5克黄金/容器）</button>
-        <button class="btn btn-blue btn-sm" onclick="resolveEncounterAction('flee')">🏃 强行撤离（受能力与灵异干扰）</button>
-        <button class="btn btn-danger btn-sm" onclick="resolveEncounterAction('counter')">☠ 以鬼制鬼硬压（需对应鬼能力）</button>
-      </div>
+/* ------------------ 成神 / 异类 / 未成神结局判定 ------------------ */
+function calcGodProgress(){
+  const era = ERAS[state.era];
+  const ab = ABILITIES[state.ability];
+  let score = 0;
+
+  // 鬼眼/本命权重
+  score += ab.godWeight * 18;
+  // 关押数量
+  score += Math.min(30, state.jailed * 3);
+  // 黄金隔绝
+  score += Math.min(20, state.gold * 0.4 + state.vault * 0.3);
+  // 平衡度
+  score += Math.min(20, state.balance * 0.35);
+  // 规则理解
+  score += Math.min(20, state.insight * 0.25);
+  // 减去鬼复苏风险
+  score -= Math.max(0, (state.revive - 60) * 0.8);
+
+  return clamp(Math.round(score), 0, 100);
+}
+
+function tryEvolveGod(){
+  if(state.dead) return;
+  const era = ERAS[state.era];
+  const progress = calcGodProgress()const ab = ABILITIES[state.ability];
+
+  let html = `
+    <div class="modal-title" style="color:#eab308;">⚡ 终焉清算 · 杨间是否成神</div>
+    <p>当前年代：<b>${era.name}</b>（成神标准要求进度 ≥ ${era.godReq}%，你当前进度：${progress}%）</p>
+    <p>关押厉鬼：${state.jailed} · 平衡：${state.balance} · 黄金隔绝：${state.gold}（金库${state.vault}克） · 规则理解：${state.insight} · 鬼复苏：${state.revive}</p>
+    <hr style="border-color:#1e293b;margin:6px 0;">
+  `;
+
+  if(state.ability === "none"){
+    html += `<p style="color:#f87171;"><b>【未成神 · 普通人结局】</b>你没有驾驭任何厉鬼，严格守规矩活到了最后，但无法对付源头。杨间未成神，后世仍需新的驭鬼者用棺材钉清算旧账。</p>`;
+  }else if(state.revive >= 85){
+    html += `<p style="color:#ef4444;"><b>【失败 · 厉鬼复苏成灾】</b>鬼复苏过高，你在成神前化为新的源头厉鬼。人间少了一个镇狱者，多了一只炼狱恶鬼。</p>`;
+  }else if(progress >= era.godReq && state.jailed >= 8 && state.balance >= 50){
+    html += `
+      <p style="color:#4ade80;"><b>【成神结局 · 人间炼狱之主 / 异类之神】</b></p>
+      <p>${state.name}（${state.title}）以【${ab.name}】统御百鬼，以黄金隔绝与多鬼平衡压住复苏，用棺材钉与柴刀清算源头旧账。鬼无法被杀死的铁律依旧存在，但你成了凌驾于百鬼之上的规则本身——<b>杨间成神，永镇人间炼狱</b>。</p>
+    `;
+  }else if(progress >= era.godReq * 0.7 && state.balance >= 30){
+    html += `
+      <p style="color:#facc15;"><b>【半神/异类结局 · 未完全成神】</b></p>
+      <p>${state.name}成为最顶尖的异类驭鬼者，能压制S级厉鬼并延缓神秘复苏，但平衡与关押尚不足以彻底登神。杨间未成神，人间仍处于规则常态与旧账拉扯中。</p>
+    `;
+  }else{
+    html += `
+      <p style="color:#f87171;"><b>【未成神结局 · 人间炼狱常态】</b></p>
+      <p>你的关押数、平衡或黄金隔绝不足，未能达成成神条件。杨间在此线未成神，只能勉强自保；没有你的终极清算，人间最终滑向无光鬼域。</p>
+    `;
+  }
+
+  html += `
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-gold" data-action="close-modal">继续沙盘</button>
     </div>
   `;
+  showModal(html);
 }
 
-function renderNotesPreview() {
-  const box = document.getElementById("ruleNotesPreview");
-  if (!state.notes.length) {
-    box.textContent = "尚未记录规律。看线索推断、探测，或去林馆长/老陈处买情报。";
-  } else {
-    box.innerHTML = state.notes.slice(-4).map(n => `<div>• ${n}</div>`).join("");
+/* ------------------ 休整 / 撤离 / 随机探索 ------------------ */
+function restCharacter(){
+  if(state.dead) return;
+  state.turn++;
+  state.stamina = clamp(state.stamina + 10, 0, state.maxStamina);
+  state.revive = clamp(state.revive + 2, 0, 100);
+  addLog("【休整】体力+10，鬼复苏+2。");
+  checkReviveOrDeath();
+  renderSandbox();
+}
+
+function randomExplore(){
+  if(state.dead) return;
+  const idx = Math.floor(Math.random() * SCENES.length);
+  enterScene(SCENES[idx].id, false);
+}
+
+function leaveScene(){
+  if(state.dead) return;
+  clearEncounterTimer();
+  state.inEncounter = false;
+  enterScene(1, false);
+  addLog("【撤离】退回街区入口，暂时脱离暴露区域。");
+}
+
+/* ------------------ 地点列表弹窗（100景） ------------------ */
+function openLocations(){
+  const listHtml = SCENES.map(s => `
+    <button class="btn" style="text-align:left;font-size:11.5px;" data-action="goto-scene" data-scene="${s.id}">
+      #${s.id} [${s.layer}] ${s.name}
+    </button>
+  `).join("");
+
+  showModal(`
+    <div class="modal-title" style="color:var(--cyan);">📍 选择地点（100个场景 · 五层世界）</div>
+    <div style="max-height:60vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0;">
+      ${listHtml}
+    </div>
+    <div class="btn-row">
+      <button class="btn" data-action="close-modal">关闭</button>
+    </div>
+  `);
+}
+
+/* ------------------ 图鉴与笔记弹窗 ------------------ */
+function openNotes(){
+  const list = state.notes.length
+    ? state.notes.map(n => `<li>${n}</li>`).join("")
+    : "<li>暂无记录，先去场景调查或找林馆长/老陈买情报。</li>";
+  showModal(`
+    <div class="modal-title" style="color:var(--gold);">📝 规则笔记</div>
+    <ul style="padding-left:16px;margin:6px 0;font-size:12px;">${list}</ul>
+    <div class="btn-row"><button class="btn" data-action="close-modal">关闭</button></div>
+  `);
+}
+
+function openCodex(){
+  const total = GHOSTS.length;
+  const seen = state.encounteredGhostIds.size;
+  const known = Object.keys(state.knownGhosts).length;
+  showModal(`
+    <div class="modal-title" style="color:var(--cyan);">📖 百鬼图鉴</div>
+    <p>已遭遇鬼：<b>${seen}/${total}</b> · 已掌握规律：<b>${known}/${total}</b> · 已关押：<b>${state.jailed}</b></p>
+    <p style="color:#94a3b8;font-size:11.5px;">五层分布：街面(1-20) / 规则边缘(21-40) / 驭鬼者与组织(41-60) / 关押与暗域(61-80) / 源头与旧账(81-100)。</p>
+    <div class="btn-row"><button class="btn" data-action="close-modal">关闭</button></div>
+  `);
+}
+
+/* ------------------ 交易视图 ------------------ */
+function renderTradeView(){
+  const era = ERAS[state.era];
+  $("trade-market-info").innerHTML =
+    `当前年代：<b>${era.name}</b> · 黄金汇率：<b>${era.goldRate} 元/克</b> · 你的现金：<b>${state.cash}元</b> · 金库：<b>${state.vault.toFixed(1)}克</b> · 黄金隔绝：<b>${state.gold}</b>`;
+
+  const items = [
+    {name:"买入黄金 10克（+黄金隔绝18）", cost: era.goldRate*10, action:"buy-gold"},
+    {name:"卖出黄金 10克（+现金，-黄金隔绝）", cost:0, action:"sell-gold"},
+    {name:"购买纸人（替死媒介）300元", cost:300, action:"buy-paper"},
+    {name:"购买红绳（束缚拖延）350元", cost:350, action:"buy-rope"},
+    {name:"购买铜钱（压魂稳命）400元", cost:400, action:"buy-coin"},
+    {name:"修复/加固黄金隔绝（600元）", cost:600, action:"repair-gold"}
+  ];
+
+  $("trade-items-list").innerHTML = items.map(it => `
+    <button class="btn" data-action="${it.action}" style="text-align:left;">
+      ${it.name}
+    </button>
+  `).join("");
+
+  $("npc-list").innerHTML = NPCS.map(n => `
+    <button class="btn" data-action="trade-npc" data-npc="${n.id}" style="text-align:left;">
+      <b>${n.name}</b>（${n.cost ? n.cost+"元" : "汇率兑换"}）<br>
+      <span style="font-size:10.5px;color:#94a3b8;">${n.desc}</span>
+    </button>
+  `).join("");
+}
+
+/* ------------------ 设定页渲染（确保点得进去） ------------------ */
+function renderSettingsContent(tab){
+  state.currentSetTab = tab;
+  document.querySelectorAll(".set-tab").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.tab === tab);
+  });
+
+  const box = $("settings-content");
+  const ab = ABILITIES[state.ability];
+
+  if(tab === "laws"){
+    box.innerHTML = `
+      <h3>核心铁律</h3>
+      <p>1. <b>鬼无法被杀死</b>：只能通过黄金隔绝、规律规避、鬼压制、关押或棺材钉钉死。</p>
+      <p>2. <b>只有鬼能对付鬼</b>：普通人无本命鬼时不可硬拼，只能靠规律与道具。</p>
+      <p>3. <b>固定触发条件与杀人规律</b>：每只鬼规律固定，选错会被鬼发现并进入额外暴露时间。</p>
+      <p>4. <b>黄金隔绝</b>：黄金完全隔绝灵异。复苏初期便宜，高峰与常态极度昂贵。</p>
+      <p>5. <b>驾驭加速复苏</b>：使用鬼能力会提升鬼复苏，达100%即失控死亡；需靠多鬼平衡维持。</p>
+    `;
+  }else if(tab === "expose"){
+    box.innerHTML = `
+      <h3>思考与额外暴露</h3>
+      <p>遭遇厉鬼时进入<b>限定思考时间倒计时</b>。思考时间受规则理解、出身（规则学徒）与鬼眼能力加成。</p>
+      <p>若倒计时归零，或选错应对方式，会被鬼发现：<b>额外暴露+1</b>，体力与鬼复苏大幅恶化；暴露叠加至2层或普通人触发规律即死。</p>
+      <p>死后必定知晓<b>死因</b>；当规则理解/洞察达到 50 / 75 / 90 阈值，可窥见不同层级的<b>“没有你的未来”</b>。</p>
+    `;
+  }else if(tab === "myghost"){
+    const list = Object.values(ABILITIES).map(a => `<li><b>${a.name}</b>：${a.short}</li>`).join("");
+    box.innerHTML = `
+      <h3>我的鬼能力 / 驾驭图谱</h3>
+      <p>当前选择：<b>${ab.name}</b> — ${ab.desc}</p>
+      <ul>${list}</ul>
+    `;
+  }else if(tab === "enemyghost"){
+    box.innerHTML = `
+      <h3>对面鬼能力与五层分布</h3>
+      <p>共收录 <b>100 只鬼</b>，按等级分为 C / B / A / S / 源头。</p>
+      <p>典型代表：敲门鬼（不应答）、门缝鬼（不偷看）、鬼邮局死信鬼（不拆红戳信）、凯撒大酒店迎宾鬼（不接房卡）、旧棺源头鬼（黄金隔绝呼吸）、原初镜主与终焉旧账鬼。</p>
+      <p>鬼的能力不可被寻常物理消灭，需用鬼眼窥视规律、柴刀肢解、棺材钉绝对钉死。</p>
+    `;
+  }else if(tab === "npc"){
+    box.innerHTML = `
+      <h3>NPC 交易渠道</h3>
+      <ul>
+        <li><b>老陈</b>：黑市情报、纸人替身（偶有假货）。</li>
+        <li><b>刀疤</b>：红绳、铜钱、凶器与关押情报。</li>
+        <li><b>林馆长</b>：规律档案，直接解锁厉鬼触发条件。</li>
+        <li><b>赵半仙</b>：算卦、铜钱、替死与降鬼复苏。</li>
+        <li><b>周干事</b>：组织外勤支援、黄金与信誉。</li>
+        <li><b>钱庄</b>：按年代黑市汇率买卖黄金。</li>
+      </ul>
+    `;
+  }else if(tab === "era"){
+    box.innerHTML = `
+      <h3>年代与五层世界</h3>
+      <p><b>年代：</b>复苏初期（黄金便宜，杨间起步） / 复苏高峰（百鬼夜行，组织割据） / 规则常态（灵异固化，源头旧账）。</p>
+      <p><b>世界五层：</b></p>
+      <ul>
+        <li>第一层：街面（1-20景）</li>
+        <li>第二层：规则边缘（21-40景）</li>
+        <li>第三层：驭鬼者与组织（41-60景）</li>
+        <li>第四层：关押与暗域（61-80景）</li>
+        <li>第五层：源头与旧账（81-100景）</li>
+      </ul>
+      <p>选择不同出身（普通学生/黄金家庭/幸存者旁支/鬼邮局信使等）会带来不同初始资金、物品、隐藏因果与结局倾向。</p>
+    `;
+  }else if(tab === "god"){
+    box.innerHTML = `
+      <h3>杨间是否成神 & “没有你的未来”</h3>
+      <p><b>成神条件：</b>本命鬼权重 + 关押数（建议≥8）+ 黄金隔绝 + 多鬼平衡（建议≥50）+ 规则理解，且鬼复苏不可失控，达到当前年代成神阈值。</p>
+      <p><b>结局分支：</b></p>
+      <ul>
+        <li><b>成神（异类之神）</b>：统御百鬼、钉死源头旧棺，永镇人间炼狱。</li>
+        <li><b>半神/未成神</b>：成为顶级异类或勉强自保，神秘复苏延缓但未终结。</li>
+        <li><b>厉鬼复苏失控</b>：化为新源头厉鬼。</li>
+      </ul>
+      <p><b>死后机制：</b>明确显示死因（哪只鬼、触发条件、超时或选错）；洞察≥50/75/90分别窥见“没有你的未来”残片、全局与终焉旧账。</p>
+    `;
+  }else if(tab === "app"){
+    box.innerHTML = `
+      <h3>WebIntoApp / 打包设定</h3>
+      <p>应用名称：<b>人间炼狱</b></p>
+      <p>Website URL：<b>https://rulesworld2026.github.io</b></p>
+      <p>Company / Brand Name：<b>rulesworld2026</b></p>
+      <p>Package Name：<b>com.rulesworld2026.infernal</b></p>
+      <p>Major Version：<b>1</b> · Minor Version：<b>0</b></p>
+    `;
   }
 }
 
-function renderLogs() {
-  const list = document.getElementById("actionLogList");
-  const e = ERAS_DATA[state.era];
-  const goldPrice = Math.round(400 * e.goldPriceMod);
-  const header = `<div class="log-item" style="color:#d4a84f;">【黑市行情】黄金汇率 ${goldPrice} 元/克 · 趋势：${state.era === "复苏初期" ? "平稳" : "黑市整顿"}</div>`;
-  list.innerHTML = header + state.logs.slice(0, 18).map(l => `<div class="log-item">${l}</div>`).join("");
-}// =========================================================
-// 段8：NPC交易、钱庄、笔记/图鉴、设定视图
-// =========================================================
-function openTradeModal() {
-  if (!state.created) return;
-  const modal = document.getElementById("tradeModal");
-  modal.classList.remove("hidden");
-  renderTradeContent();
+/* ------------------ 音乐合成 ------------------ */
+function toggleMusic(){
+  if(!state.audioCtx){
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    state.audioCtx = new AudioCtx();
+  }
+  if(state.musicOn){
+    state.musicOn = false;
+    if(state.musicOsc){
+      try{ state.musicOsc.stop(); }catch(e){}
+      state.musicOsc = null;
+    }
+    $("btn-music-toggle").textContent = "开启环境音";
+    addLog("【音乐】环境音已关闭。");
+  }else{
+    state.musicOn = true;
+    const osc = state.audioCtx.createOscillator();
+    const gain = state.audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = 55;
+    gain.gain.value = 0.04;
+    osc.connect(gain);
+    gain.connect(state.audioCtx.destination);
+    osc.start();
+    state.musicOsc = osc;
+    $("btn-music-toggle").textContent = "关闭环境音";
+    addLog("【音乐】开启55Hz低频阴冷环境音。");
+  }
 }
 
-function closeTradeModal() {
-  document.getElementById("tradeModal").classList.add("hidden");
+/* ------------------ 视图切换 ------------------ */
+function switchView(view){
+  $("view-create").classList.add("hidden");
+  $("view-sandbox").classList.add("hidden");
+  $("view-settings").classList.add("hidden");
+  $("view-trade").classList.add("hidden");
+  $("view-music").classList.add("hidden");
+
+  if(view === "create"){
+    $("view-create").classList.remove("hidden");
+  }else if(view === "sandbox"){
+    $("view-sandbox").classList.remove("hidden");
+    renderSandbox();
+  }else if(view === "settings"){
+    $("view-settings").classList.remove("hidden");
+    renderSettingsContent(state.currentSetTab || "laws");
+  }else if(view === "trade"){
+    $("view-trade").classList.remove("hidden");
+    renderTradeView();
+  }else if(view === "music"){
+    $("view-music").classList.remove("hidden");
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.view === view);
+  });
 }
 
-function renderTradeContent() {
-  const goldPrice = Math.round(400 * ERAS_DATA[state.era].goldPriceMod);
-  const container = document.getElementById("tradeContent");
-  container.innerHTML = `
-    <div class="npc-card">
-      <h5>老陈：杂货补给</h5>
-      <p>杂货补给、急救包、平安符。</p>
-      <div class="trade-row"><span>急救包（体力+30/抗重创）</span><button class="btn btn-sm" onclick="buyItem('firstAid', 150)">150元</button></div>
-      <div class="trade-row"><span>平安符（挡一次规律袭击）</span><button class="btn btn-sm" onclick="buyItem('talisman', 300)">300元</button></div>
-      <div class="trade-row"><span>杂货体力剂（体力+25）</span><button class="btn btn-sm" onclick="buyItem('stamina25', 80)">80元</button></div>
-    </div>
-    <div class="npc-card">
-      <h5>刀疤：黄金兑换/容器</h5>
-      <p>黄金兑换、黄金容器、压制剂。</p>
-      <div class="trade-row"><span>买黄金 5克</span><button class="btn btn-sm" onclick="buyGold(5, ${goldPrice})">${goldPrice * 5}元</button></div>
-      <div class="trade-row"><span>卖黄金 5克</span><button class="btn btn-sm" onclick="sellGold(5, ${goldPrice})">+${Math.floor(goldPrice * 5 * 0.92)}元</button></div>
-      <div class="trade-row"><span>黄金容器</span><button class="btn btn-sm" onclick="buyItem('container', 1200)">1200元</button></div>
-      <div class="trade-row"><span>压制剂（鬼复苏-15）</span><button class="btn btn-sm" onclick="buyItem('suppressant', 800)">800元</button></div>
-    </div>
-    <div class="npc-card">
-      <h5>林馆长：情报/旧档案</h5>
-      <p>情报、旧档案、回收规则笔记。</p>
-      <div class="trade-row"><span>买一条规则情报（规则+8，记录笔记）</span><button class="btn btn-sm" onclick="buyIntel()">400元</button></div>
-      <div class="trade-row"><span>旧档案（旧账+3，神性线索）</span><button class="btn btn-sm" onclick="buyArchive()">600元</button></div>
-    </div>
-    <div class="npc-card">
-      <h5>赵半仙：纸人/红绳</h5>
-      <p>纸人、红绳、回收拼图。</p>
-      <div class="trade-row"><span>纸人（替死一次）</span><button class="btn btn-sm" onclick="buyItem('paperMan', 220)">220元</button></div>
-      <div class="trade-row"><span>红绳（撤离/系尸/破循环）</span><button class="btn btn-sm" onclick="buyItem('redRope', 120)">120元</button></div>
-      <div class="trade-row"><span>铜钱（结阴债/破纸钱买命）</span><button class="btn btn-sm" onclick="buyItem('coin', 180)">180元</button></div>
-    </div>
-    <div class="npc-card">
-      <h5>周干事：组织特供</h5>
-      <p>组织特供、高信誉折扣。</p>
-      <div class="trade-row"><span>组织特供容器</span><button class="btn btn-sm" onclick="buyItem('container', ${state.credit >= 15 ? 900 : 1300})">${state.credit >= 15 ? 900 : 1300}元</button></div>
-      <div class="trade-row"><span>提升组织信誉（+3）</span><button class="btn btn-sm" onclick="boostCredit()">500元</button></div>
-    </div>
-    <div class="npc-card">
-      <h5>当前状态</h5>
-      <p>现金：${state.cash}元 | 黄金：${state.gold}克 | 金库：${state.vaultGold.toFixed(1)}克</p>
-      <p>容器：${state.containers} | 纸人：${state.paperMen} | 红绳：${state.redRopes} | 铜钱：${state.copperCoins}</p>
-      <p>平安符：${state.talismans} | 压制剂：${state.suppressants} | 信誉：${state.credit}</p>
-    </div>
-  `;
+/* ------------------ 全局点击事件委托（彻底修复设定点不进去） ------------------ */
+document.addEventListener("click", function(e){
+  const target = e.target.closest("[data-action]");
+  if(!target) return;
+  const action = target.dataset.action;
 
-  document.getElementById("bankContent").innerHTML = `
-    <button class="btn btn-sm" onclick="depositGold(10)">存入黄金10克</button>
-    <button class="btn btn-sm" onclick="withdrawGold(10)">取出黄金10克</button>
-    <button class="btn btn-sm" onclick="takeLoan(2000)">贷款2000元</button>
-    <button class="btn btn-sm" onclick="repayLoan(2000)">还款2000元</button>
-    <span style="font-size:12px;color:#8b9bb4;align-self:center;">当前贷款：${state.loan}元</span>
-  `;
-}
-
-function buyItem(type, price) {
-  if (state.cash < price) { alert("现金不足！"); return; }
-  state.cash -= price;
-  if (type === "firstAid") state.firstAid += 1;
-  if (type === "talisman") state.talismans += 1;
-  if (type === "container") state.containers += 1;
-  if (type === "suppressant") state.suppressants += 1;
-  if (type === "paperMan") state.paperMen += 1;
-  if (type === "redRope") state.redRopes += 1;
-  if (type === "coin") state.copperCoins += 1;
-  if (type === "stamina25") state.stamina = Math.min(state.maxStamina, state.stamina + 25);
-  addLog(`交易：花费${price}元购买 ${type}。`);
-  renderAll();
-  renderTradeContent();
-}
-
-function buyGold(grams, price) {
-  if (state.cash < price) { alert("现金不足！"); return; }
-  state.cash -= price;
-  state.gold += grams;
-  addLog(`从刀疤处购入黄金 ${grams}克，花费${price}元。`);
-  renderAll();
-  renderTradeContent();
-}
-
-function sellGold(grams, price) {
-  if (state.gold < grams) { alert("黄金不足！"); return; }
-  const gain = Math.floor(price * grams * 0.92);
-  state.gold -= grams;
-  state.cash += gain;
-  addLog(`卖出黄金 ${grams}克，获得${gain}元。`);
-  renderAll();
-  renderTradeContent();
-}
-
-function buyIntel() {
-  if (state.cash < 400) { alert("现金不足！"); return; }
-  state.cash -= 400;
-  state.rule = Math.min(100, state.rule + 8);
-  const g = GHOSTS_100[Math.floor(Math.random() * GHOSTS_100.length)];
-  state.notes.push(`${g.name}：${g.law}`);
-  addLog(`林馆长情报：获得【${g.name}】规则记录，规则理解+8。`);
-  renderAll();
-  renderTradeContent();
-}
-
-function buyArchive() {
-  if (state.cash < 600) { alert("现金不足！"); return; }
-  state.cash -= 600;
-  state.world.oldAccounts += 3;
-  state.world.yangJianDivinity += 2;
-  state.rule = Math.min(100, state.rule + 5);
-  addLog(`查阅旧档案：旧账清理+3，杨间神性+2，规则理解+5。`);
-  renderAll();
-  renderTradeContent();
-}
-
-function boostCredit() {
-  if (state.cash < 500) { alert("现金不足！"); return; }
-  state.cash -= 500;
-  state.credit += 3;
-  addLog("周干事处提升组织信誉+3。");
-  renderAll();
-  renderTradeContent();
-}
-
-function depositGold(g) {
-  if (state.gold < g) { alert("黄金不足"); return; }
-  state.gold -= g;
-  state.vaultGold += g;
-  addLog(`钱庄存入黄金${g}克。`);
-  renderAll();
-  renderTradeContent();
-}
-
-function withdrawGold(g) {
-  if (state.vaultGold < g) { alert("金库黄金不足"); return; }
-  state.vaultGold -= g;
-  state.gold += g;
-  addLog(`钱庄取出黄金${g}克。`);
-  renderAll();
-  renderTradeContent();
-}
-
-function takeLoan(amount) {
-  state.cash += amount;
-  state.loan += amount;
-  addLog(`钱庄贷款${amount}元。`);
-  renderAll();
-  renderTradeContent();
-}
-
-function repayLoan(amount) {
-  if (state.cash < amount || state.loan < amount) { alert("现金或贷款额度不足"); return; }
-  state.cash -= amount;
-  state.loan -= amount;
-  addLog(`钱庄还款${amount}元。`);
-  renderAll();
-  renderTradeContent();
-}
-
-function openNotesModal() {
-  document.getElementById("infoModalTitle").textContent = "规则笔记";
-  document.getElementById("infoModalBody").innerHTML = state.notes.length
-    ? state.notes.map(n => `<div style="padding:6px 0;border-bottom:1px dashed #263247;font-size:13px;">• ${n}</div>`).join("")
-    : "暂无记录。";
-  document.getElementById("infoModal").classList.remove("hidden");
-}
-
-function openBestiaryModal() {
-  document.getElementById("infoModalTitle").textContent = `图鉴与成就（已遇鬼 ${state.metGhosts}/100 · 关押 ${state.captured}）`;
-  const keys = Object.keys(state.bestiary);
-  document.getElementById("infoModalBody").innerHTML = keys.length
-    ? keys.map(k => `<div style="padding:5px 0;font-size:13px;">• ${k} × ${state.bestiary[k]}</div>`).join("")
-    : "尚未遭遇任何鬼。";
-  document.getElementById("infoModal").classList.remove("hidden");
-}
-
-function closeInfoModal() {
-  document.getElementById("infoModal").classList.add("hidden");
-}
-
-function showView(view) {
-  if (view === "sandbox") {
-    document.getElementById("viewCodex").classList.add("hidden");
-    document.getElementById("viewSandbox").classList.remove("hidden");
-    document.querySelectorAll(".side-item").forEach(el => el.classList.toggle("active", el.dataset.view === "sandbox"));
+  // 顶部导航
+  if(action === "nav"){
+    const v = target.dataset.view;
+    switchView(v);
     return;
   }
-  if (view === "trade") {
-    openTradeModal();
+
+  // 创建页
+  if(action === "start-game"){
+    startGame();
     return;
   }
-  const box = document.getElementById("viewCodex");
-  document.getElementById("viewSandbox").classList.add("hidden");
-  box.classList.remove("hidden");
-  document.querySelectorAll(".side-item").forEach(el => el.classList.toggle("active", el.dataset.view === view));
-
-  if (view === "law") {
-    box.innerHTML = `<h3>核心铁律</h3>${CORE_LAWS.map(l => `<p>${l}</p>`).join("")}`;
-  } else if (view === "expose") {
-    box.innerHTML = `<h3>思考时间与暴露</h3>
-      <p>遭遇鬼后进入潜伏思考时间：规则理解越高，安全思考时间越长。</p>
-      <p>选错杀人规律，会立刻被鬼发现：除反噬外，还会进入额外暴露应变时间。</p>
-      <p>暴露时间内若仍未处理现场，鬼会直接按杀人规律出手，造成重创甚至死亡。</p>`;
-  } else if (view === "myghost") {
-    box.innerHTML = `<h3>我的鬼能力</h3>` + Object.values(MY_GHOSTS).map(g =>
-      `<p><strong>${g.name}（${g.domain}）：</strong>${g.desc} <span style="color:#8ec5fc;">${g.special}</span></p>`
-    ).join("");
-  } else if (view === "enemyghost") {
-    box.innerHTML = `<h3>对面鬼灵异能力</h3>
-      <p>鬼除了杀人规律，还带有具体能力：${ENEMY_GHOST_ABILITIES.join("、")}。</p>
-      <p>这些能力会直接影响洞察、黄金封锁、平衡、撤退、救援和诱饵成功率。</p>`;
-  } else if (view === "trade") {
-    box.innerHTML = `<h3>NPC 交易系统</h3>
-      <p>老陈：杂货补给、急救包、平安符。</p>
-      <p>刀疤：黄金兑换、黄金容器、压制剂。</p>
-      <p>林馆长：情报、旧档案、回收规则笔记。</p>
-      <p>赵半仙：纸人、红绳、回收拼图。</p>
-      <p>周干事：组织特供、高信誉折扣。</p>
-      <p>钱庄：金库存取、贷款还款。</p>`;
-  } else if (view === "era") {
-    box.innerHTML = `<h3>年代与五层</h3>
-      <p>复苏初期 / 复苏高峰 / 规则常态。</p>
-      <p>世界五层：街面 / 规则边缘 / 驱鬼者与组织 / 关押与暗域 / 源头与旧账。</p>
-      <p>不同出身、年代、本命鬼组合会改变初始属性、暴露时间、杨间成神线及最终结局。</p>`;
-  }
-}// =========================================================
-// 段9：杨间成神判定、死亡机制、死因解析、无我未来
-// =========================================================
-function advanceYangJianPlot() {
-  if (!state.alive) return;
-  state.turn += 1;
-  state.world.oldAccounts += 1;
-  state.world.yangJianDivinity += 3;
-  state.world.yangJianHumanity += 1;
-  state.world.playerInfluence += 1;
-  evaluateGodOutcome();
-  addLog(`推演杨间/旧账脉络：神性+3，旧账清理+1，当前杨间线【${state.world.godOutcome}】。`);
-  renderAll();
-}
-
-function evaluateGodOutcome() {
-  const w = state.world;
-  if (w.yangJianDivinity >= 110 && w.yangJianHumanity >= 35 && w.oldAccounts >= 45) {
-    w.godOutcome = "杨间成神（人间之神/镇压炼狱）";
-  } else if (w.yangJianDivinity >= 85 && w.yangJianHumanity >= 20) {
-    w.godOutcome = "杨间半神/异类巅峰（未完全登神）";
-  } else if (w.oldAccounts >= 60 && w.yangJianDivinity < 70) {
-    w.godOutcome = "杨间未成神（旧账清算/规则常态停滞）";
-  } else if (w.kingOrgThreat >= 80 && w.yangJianDivinity < 50) {
-    w.godOutcome = "杨间陨落/源头反噬（炼狱失控）";
-  } else {
-    w.godOutcome = "未定（世界线仍在变动）";
-  }
-  return w.godOutcome;
-}
-
-function triggerDeath(cause, ghost) {
-  state.alive = false;
-  state.deathCount += 1;
-  const g = MY_GHOSTS[state.ghostKey];
-  const outcome = evaluateGodOutcome();
-
-  const record = {
-    turn: state.turn,
-    cause,
-    ghostName: ghost ? ghost.name : "无（自身厉鬼复苏）",
-    wrongLaw: state.exposure ? state.exposure.wrongOption : "未进入暴露或已选对但仍失手",
-    trueLaw: state.exposure ? state.exposure.trueLaw : (ghost ? ghost.law : "无"),
-    abilities: state.exposure ? state.exposure.abilities : (ghost ? ghost.abilities : ["自身复苏"]),
-    revive: state.revive,
-    stamina: state.stamina,
-    captured: state.captured,
-    era: state.era,
-    origin: state.origin,
-    myGhost: `${g.name}·${g.domain}`,
-    godOutcome: outcome
-  };
-  state.lastDeath = record;
-  state.afterlifeInsight = Math.min(5, state.afterlifeInsight + 1);
-  addLog(`【死亡】第${state.gen}代${state.name}死亡：${cause}`);
-  renderAll();
-  renderDeathScreen(record);
-}
-
-function renderDeathScreen(record) {
-  const box = document.getElementById("deathContainer");
-  const canSeeFuture = state.afterlifeInsight >= 2 || state.origin === "幸存者旁支";
-  const futureHtml = canSeeFuture ? buildNoYouFuture(record) : `
-    <div class="future-box">
-      <div class="future-title">🌌 彼岸视界未完全开启（当前洞察 Lv.${state.afterlifeInsight}）</div>
-      <div style="font-size:13px;color:#a9c3e6;">
-        你目前能清晰知道自己怎么死的，但还无法完整观测“没有你的未来”。<br>
-        继续提高彼岸洞察（死亡次数/幸存者旁支/旧账清理）即可解锁“没有你的未来”完整推演。
-      </div>
-    </div>
-  `;
-
-  box.innerHTML = `
-    <div class="death-box">
-      <div class="death-title">☠ 死亡结算 · 你知道自己是怎么死的</div>
-      <div style="font-size:13px;color:#f0c7c7;line-height:1.7;">
-        <div><strong>死因总览：</strong>${record.cause}</div>
-        <div><strong>致死鬼灵：</strong>${record.ghostName}</div>
-        <div><strong>错误判断的规律：</strong>${record.wrongLaw}</div>
-        <div><strong>真实杀人规律：</strong>${record.trueLaw}</div>
-        <div><strong>对面鬼灵异能力：</strong>${record.abilities.join("、")}</div>
-        <div><strong>临终状态：</strong>第${record.turn}回合 · 鬼复苏 ${record.revive}% · 体力 ${record.stamina} · 关押 ${record.captured} · 本命【${record.myGhost}】</div>
-        <div><strong>出身/年代：</strong>${record.origin} · ${record.era}</div>
-        <div><strong>当前杨间世界线：</strong>${record.godOutcome}</div>
-      </div>
-      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-gold" onclick="rebirthNextGen()">进入第${state.gen + 1}代（保留彼岸洞察Lv.${state.afterlifeInsight}）</button>
-        <button class="btn btn-blue" onclick="openNoYouFutureModal()">🔮 查看「没有你的未来」</button>
-      </div>
-    </div>
-    ${futureHtml}
-  `;
-}
-
-function buildNoYouFuture(record) {
-  const outcome = evaluateGodOutcome();
-  const yj = state.world.yangJianDivinity;
-  const human = state.world.yangJianHumanity;
-  const old = state.world.oldAccounts;
-  const threat = state.world.kingOrgThreat;
-
-  let futureDesc = "";
-  if (outcome.includes("成神")) {
-    futureDesc = `没有你的存在，杨间依然在旧账清算与源头决战中彻底登神。他以鬼眼与无头鬼影为神基，将万鬼关押进新鬼域，人间进入“神治规则常态”。街面灵异事故下降72%，但所有驭鬼者都必须接受神性规则约束。你留下的关押记录（${record.captured}）被写入旧档，成为无名尘埃。`;
-  } else if (outcome.includes("半神")) {
-    futureDesc = `没有你之后，杨间虽压制了国王组织与大部分S级鬼域，却在源头旧账中出现分歧，未能真正成神，只停留在半神/异类巅峰。世界五层界限更加模糊，复苏高峰期延迟了二十年，人间仍在炼狱边缘徘徊。`;
-  } else if (outcome.includes("未成神")) {
-    futureDesc = `没有你的未来里，旧账清理度虽达${old}，但杨间神性被因果反噬压制，最终未成神。灵异复苏进入“规则常态”后无人镇压全局，各组织割据，黄金成为唯一硬通货，普通人依靠死守杀人规律苟活。`;
-  } else {
-    futureDesc = `由于你提前死亡，旧账与源头裂隙失控，杨间在神性不足（${yj}）的情况下遭遇反噬，未成神甚至可能陨落。灰雾覆盖城市，鬼域扩张成为日常，没有你的未来是一片彻底的灵异炼狱。`;
+  if(action === "open-settings-create"){
+    switchView("settings");
+    return;
   }
 
-  return `
-    <div class="future-box">
-      <div class="future-title">🔮 没有你的未来 · 世界线推演（彼岸洞察 Lv.${state.afterlifeInsight}）</div>
-      <div style="font-size:13px;color:#cfe0f7;line-height:1.75;">
-        <div><strong>杨间最终结局：</strong>${outcome}（神性 ${yj} / 人性 ${human} / 旧账 ${old} / 源头威胁 ${threat}）</div>
-        <div style="margin-top:6px;"><strong>世界推演：</strong>${futureDesc}</div>
-        <div style="margin-top:8px;color:#8ec5fc;"><strong>你的死因回响：</strong>你因【${record.wrongLaw}】误判被【${record.ghostName}】以【${record.abilities.join("、")}】抹杀；虽身死，但你的图鉴与规则笔记成为后来者参照的残页。</div>
-      </div>
-    </div>
-  `;
-}
+  // 沙盘主操作
+  if(action === "restart"){
+    clearEncounterTimer();
+    state.dead = false;
+    switchView("create");
+    return;
+  }
+  if(action === "open-locations"){
+    openLocations();
+    return;
+  }
+  if(action === "goto-scene"){
+    closeModal();
+    const sid = Number(target.dataset.scene);
+    enterScene(sid, false);
+    switchView("sandbox");
+    return;
+  }
+  if(action === "random-explore"){
+    closeModal();
+    switchView("sandbox");
+    randomExplore();
+    return;
+  }
+  if(action === "rest"){
+    restCharacter();
+    return;
+  }
+  if(action === "open-npc-all"){
+    switchView("trade");
+    return;
+  }
+  if(action === "evolve-god"){
+    tryEvolveGod();
+    return;
+  }
+  if(action === "investigate-scene"){
+    investigateScene();
+    return;
+  }
+  if(action === "trigger-encounter"){
+    triggerEncounter();
+    return;
+  }
+  if(action === "choose-encounter"){
+    const idx = Number(target.dataset.idx);
+    chooseEncounter(idx);
+    return;
+  }
+  if(action === "leave-scene"){
+    leaveScene();
+    return;
+  }
+  if(action === "open-notes"){
+    openNotes();
+    return;
+  }
+  if(action === "open-codex"){
+    openCodex();
+    return;
+  }
 
-function openNoYouFutureModal() {
-  if (!state.lastDeath) { alert("尚未死亡，无法观测。"); return; }
-  document.getElementById("infoModalTitle").textContent = "没有你的未来";
-  document.getElementById("infoModalBody").innerHTML = buildNoYouFuture(state.lastDeath);
-  document.getElementById("infoModal").classList.remove("hidden");
-}
+  // 死亡弹窗
+  if(action === "reincarnate"){
+    closeModal();
+    state.generation++;
+    state.dead = false;
+    state.stamina = state.maxStamina;
+    state.revive = clamp(state.revive - 20, 5, 60);
+    state.insight = clamp(state.insight + 10, 0, 100);
+    state.notes.push(`第${state.generation-1}代死于：${state.lastDeathCause}`);
+    enterScene(1, false);
+    switchView("sandbox");
+    addLog(`【第${state.generation}代】继承部分洞察与死因记忆，重入人间炼狱。`);
+    return;
+  }
+  if(action === "back-to-create"){
+    closeModal();
+    switchView("create");
+    return;
+  }
 
-function rebirthNextGen() {
-  const nextGen = state.gen + 1;
-  const keepInsight = state.afterlifeInsight;
-  const keepDeath = state.deathCount;
-  const keepBestiary = state.bestiary;
-  const keepLogs = state.logs;
-  document.getElementById("deathContainer").innerHTML = "";
-  document.getElementById("createScreen").classList.remove("hidden");
-  document.getElementById("mainLayout").classList.add("hidden");
-  document.getElementById("inpName").value = state.name + "·后裔";
-  updateComboPreview();
+  // 设定页
+  if(action === "set-tab"){
+    const tab = target.dataset.tab;
+    renderSettingsContent(tab);
+    return;
+  }
+  if(action === "back-to-sandbox"){
+    switchView("sandbox");
+    return;
+  }
 
-  // 暂存跨代数据
-  window.__crossGen = { nextGen, keepInsight, keepDeath, keepBestiary, keepLogs };
-  alert(`进入第${nextGen}代：保留彼岸洞察 Lv.${keepInsight} 与图鉴成就。请在创建界面选择新的出身、年代与本命鬼能力，不同选择将导向不同杨间成神线与结局！`);
-}// =========================================================
-// 段10：音乐占位、初始化、跨代数据挂载
-// =========================================================
-let musicPlaying = false;
-let audioCtx = null;
-let droneOsc = null;
+  // 音乐
+  if(action === "toggle-music"){
+    toggleMusic();
+    return;
+  }
 
-function toggleMusic() {
-  const btn = document.getElementById("btnMusic");
-  if (!musicPlaying) {
-    try {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      droneOsc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      droneOsc.type = "sine";
-      droneOsc.frequency.value = 68;
-      gain.gain.value = 0.025;
-      droneOsc.connect(gain);
-      gain.connect(audioCtx.destination);
-      droneOsc.start();
-      musicPlaying = true;
-      btn.textContent = "🎵 音乐：开";
-    } catch (e) {
-      btn.textContent = "🎵 音乐不可用";
+  // 交易购买
+  if(action === "buy-gold"){
+    const cost = ERAS[state.era].goldRate * 10;
+    if(state.cash >= cost){
+      state.cash -= cost;
+      state.vault += 10;
+      state.gold = clamp(state.gold + 18, 0, 100);
+      addLog(`【钱庄】花费${cost}元买入10克黄金，黄金隔绝+18。`);
+      renderTradeView();
+      renderSandbox();
+    }else{
+      addLog("【钱庄】现金不足。");
     }
-  } else {
-    if (droneOsc) {
-      try { droneOsc.stop(); } catch (e) {}
-      droneOsc = null;
+    return;
+  }
+  if(action === "sell-gold"){
+    if(state.vault >= 10){
+      const gain = Math.floor(ERAS[state.era].goldRate * 10 * 0.9);
+      state.vault -= 10;
+      state.cash += gain;
+      state.gold = clamp(state.gold - 18, 0, 100);
+      addLog(`【钱庄】卖出10克黄金，获得${gain}元。`);
+      renderTradeView();
+      renderSandbox();
+    }else{
+      addLog("【钱庄】金库黄金不足10克。");
     }
-    musicPlaying = false;
-    btn.textContent = "🎵 音乐";
+    return;
   }
-}
+  if(action === "buy-paper"){
+    if(state.cash >= 300){ state.cash -= 300; state.paper++; addLog("【购买】纸人+1。"); renderTradeView(); renderSandbox(); }
+    else addLog("现金不足。");
+    return;
+  }
+  if(action === "buy-rope"){
+    if(state.cash >= 350){ state.cash -= 350; state.rope++; addLog("【购买】红绳+1。"); renderTradeView(); renderSandbox(); }
+    else addLog("现金不足。");
+    return;
+  }
+  if(action === "buy-coin"){
+    if(state.cash >= 400){ state.cash -= 400; state.coin++; addLog("【购买】铜钱+1。"); renderTradeView(); renderSandbox(); }
+    else addLog("现金不足。");
+    return;
+  }
+  if(action === "repair-gold"){
+    if(state.cash >= 600){
+      state.cash -= 600;
+      state.gold = clamp(state.gold + 15, 0, 100);
+      addLog("【黄金加固】黄金隔绝+15。");
+      renderTradeView(); renderSandbox();
+    }else addLog("现金不足。");
+    return;
+  }
 
-// 补丁：覆盖 enterSandbox 以支持跨代继承与更多组合差异结局
-const _baseEnterSandbox = enterSandbox;
-enterSandbox = function() {
-  _baseEnterSandbox();
-  if (window.__crossGen) {
-    state.gen = window.__crossGen.nextGen;
-    state.afterlifeInsight = window.__crossGen.keepInsight;
-    state.deathCount = window.__crossGen.keepDeath;
-    state.bestiary = window.__crossGen.keepBestiary;
-    state.logs = window.__crossGen.keepLogs;
-    addLog(`【转生】进入第${state.gen}代，继承彼岸洞察Lv.${state.afterlifeInsight}。`);
-    renderAll();
+  // NPC 交易
+  if(action === "trade-npc"){
+    const npcId = target.dataset.npc;
+    const npc = NPCS.find(n => n.id === npcId);
+    if(!npc) return;
+    if(state.cash < npc.cost){
+      addLog(`【${npc.name}】资金不足（需要${npc.cost}元）。`);
+      return;
+    }
+    state.cash -= npc.cost;
+    if(npcId === "laochen"){
+      state.paper++;
+      state.insight = clamp(state.insight + 4, 0, 100);
+      addLog("【老陈】获得纸人+1与零散线索，洞察+4。");
+    }else if(npcId === "daoba"){
+      state.rope++; state.coin++;
+      addLog("【刀疤】获得红绳+1、铜钱+1。");
+    }else if(npcId === "lin"){
+      state.insight = clamp(state.insight + 12, 0, 100);
+      const scene = SCENES.find(s => s.id === state.currentSceneId);
+      const ghost = GHOSTS.find(g => g.name === scene.ghost);
+      if(ghost && !state.knownGhosts[ghost.id]){
+        state.knownGhosts[ghost.id] = {trigger:ghost.trigger, law:ghost.law, weak:ghost.weak};
+        state.notes.push(`${ghost.name}：${ghost.trigger} → ${ghost.law}`);
+      }
+      addLog("【林馆长】查阅规律档案，洞察+12并解锁当前鬼规律。");
+    }else if(npcId === "zhao"){
+      state.coin += 2;
+      state.revive = clamp(state.revive - 4, 0, 100);
+      addLog("【赵半仙】铜钱+2，鬼复苏-4。");
+    }else if(npcId === "zhou"){
+      state.rep += 5;
+      state.gold = clamp(state.gold + 8, 0, 100);
+      addLog("【周干事】组织支援到达，信誉+5，黄金隔绝+8。");
+    }
+    renderTradeView();
+    renderSandbox();
+    return;
   }
-  // 根据出身/年代/本命鬼给予专属世界线微调
-  if (state.era === "规则常态" && state.origin === "幸存者旁支") {
-    state.world.oldAccounts += 8;
-    state.world.yangJianDivinity += 5;
-    addLog("【特殊因果】幸存者旁支在规则常态下提前接触旧账，杨间成神线大幅推进！");
-  }
-  if (state.ghostKey.includes("棺材钉") || state.ghostKey.includes("鬼邮局") || state.ghostKey.includes("柴刀")) {
-    state.world.yangJianDivinity += 6;
-    state.world.kingOrgThreat = Math.max(0, state.world.kingOrgThreat - 8);
-    addLog("【高阶本命因果】你的本命鬼与旧账/源头高度契合，对杨间成神线产生直接影响。");
-  }
-  if (state.origin === "黄金家庭") {
-    state.world.yangJianHumanity += 4;
-  }
-  evaluateGodOutcome();
-  renderAll();
-};
 
-// 初始化界面
-initGhostSelect();
-updateComboPreview();
+  if(action === "close-modal"){
+    closeModal();
+    return;
+  }
+});
+
+/* 绑定创建页表单变化预览 */
+["inp-era","inp-origin","inp-ability"].forEach(id=>{
+  const el = $(id);
+  if(el) el.addEventListener("change", updateCreatePreview);
+});
+
+/* 初始化 */
+window.addEventListener("DOMContentLoaded", ()=>{
+  updateCreatePreview();
+  renderSettingsContent("laws");
+  // 默认打开创建页；点击沙盘也能进入
+  switchView("create");
+});
 </script>
 </body>
 </html>
