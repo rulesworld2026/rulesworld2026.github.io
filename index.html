@@ -1,4096 +1,2254 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#06090e">
-  <link rel="manifest" href="./manifest.json?v=9">
-  <link rel="icon" href="./icon.png" type="image/png">
-  <title>人间炼狱 · 规则沙盘</title>
-
-  <style>
-    :root {
-      --bg: #06090e;
-      --panel: #0f151d;
-      --line: #22303f;
-      --txt: #cbd5e1;
-      --dim: #758190;
-      --gold: #b8942e;
-      --red: #d64545;
-      --green: #3f9d68;
-      --blue: #4a86c9;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--bg);
-      color: var(--txt);
-      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 12px;
-    }
-
-    button {
-      font-family: inherit;
-    }
-
-    #errBar {
-      display: none;
-      background: #4a1515;
-      color: #ffd4d4;
-      font-size: 10px;
-      padding: 4px 8px;
-      z-index: 9999;
-    }
-
-    #app {
-      width: 100vw;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      padding-top: env(safe-area-inset-top, 0px);
-    }
-
-    #topbar {
-      flex: 0 0 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 8px;
-      border-bottom: 1px solid var(--line);
-      background: #0a0f15;
-    }
-
-    .brand {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 12.5px;
-      letter-spacing: 1px;
-      white-space: nowrap;
-    }
-
-    .top-btns {
-      display: flex;
-      gap: 4px;
-    }
-
-    .srv-btn {
-      background: #16130b;
-      border: 1px solid #463b1c;
-      color: var(--gold);
-      border-radius: 4px;
-      padding: 4px 7px;
-      font-size: 10px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .srv-btn.blue {
-      border-color: #294a68;
-      color: #9cc6ee;
-      background: #0f1923;
-    }
-
-    .srv-btn.red {
-      border-color: #5c2828;
-      color: #f0a0a0;
-      background: #1b0f0f;
-    }
-
-    main {
-      flex: 1;
-      min-height: 0;
-      padding: 4px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .view {
-      height: 100%;
-      display: none;
-    }
-
-    .view.on {
-      display: block;
-    }
-
-    /* 设定集 */
-    #wiki.view.on {
-      display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: 6px;
-      height: 100%;
-    }
-
-    #wikiNav {
-      overflow-y: auto;
-      border-right: 1px solid var(--line);
-      padding-right: 4px;
-    }
-
-    #wikiNav a {
-      display: block;
-      padding: 6px 4px;
-      color: var(--dim);
-      font-size: 10.5px;
-      border-left: 2px solid transparent;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    #wikiNav a.on {
-      color: var(--gold);
-      border-color: var(--gold);
-      background: #111923;
-    }
-
-    #wikiBody {
-      overflow-y: auto;
-      font-size: 11.5px;
-      line-height: 1.7;
-      padding-right: 4px;
-    }
-
-    #wikiBody h2 {
-      color: var(--gold);
-      font-size: 14px;
-      margin-bottom: 5px;
-    }
-
-    /* 创建角色 */
-    #simSetup {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: auto;
-    }
-
-    .setup-card {
-      width: min(680px, 97%);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 11px;
-    }
-
-    .setup-card h2 {
-      color: var(--gold);
-      font-size: 14.5px;
-      margin-bottom: 4px;
-    }
-
-    .setup-card .sub {
-      color: var(--dim);
-      font-size: 10px;
-      margin-bottom: 8px;
-      line-height: 1.5;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 5px;
-      margin-bottom: 8px;
-    }
-
-    label {
-      display: block;
-      font-size: 9px;
-      color: var(--dim);
-      margin-bottom: 2px;
-    }
-
-    input,
-    select {
-      width: 100%;
-      background: #17202b;
-      border: 1px solid var(--line);
-      color: var(--txt);
-      padding: 5px;
-      border-radius: 4px;
-      font-size: 11px;
-      outline: none;
-    }
-
-    .btn {
-      background: var(--gold);
-      color: #090c11;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 11.5px;
-      cursor: pointer;
-    }
-
-    .btn.ghost {
-      background: none;
-      border: 1px solid var(--line);
-      color: var(--txt);
-      font-weight: 400;
-    }
-
-    .btn.small {
-      padding: 4px 8px;
-      font-size: 10px;
-    }
-
-    /* 沙盘布局 */
-    #simGame {
-      height: 100%;
-      display: none;
-      grid-template-columns: 1fr;
-      grid-template-rows: auto minmax(0, 1fr) 132px;
-      gap: 4px;
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      min-height: 0;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .char-panel {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 6px;
-      padding: 5px 7px;
-      overflow: hidden;
-    }
-
-    .char-title {
-      color: var(--gold);
-      font-size: 11.5px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .char-sub {
-      color: var(--dim);
-      font-size: 9px;
-      margin-bottom: 3px;
-    }
-
-    .char-card-mini {
-      font-size: 8.8px;
-      color: #9fb0c4;
-      border-left: 2px solid var(--gold);
-      padding: 2px 4px;
-      background: #121a24;
-      margin-bottom: 3px;
-      line-height: 1.38;
-    }
-
-    .bar-row {
-      display: grid;
-      grid-template-columns: 40px 1fr 22px;
-      align-items: center;
-      gap: 4px;
-      margin-bottom: 2px;
-      font-size: 9px;
-    }
-
-    .bar-row span {
-      color: var(--dim);
-    }
-
-    .bar-row b {
-      text-align: right;
-      font-size: 9.5px;
-    }
-
-    .bar {
-      height: 5px;
-      background: #1b2531;
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .bar i {
-      display: block;
-      height: 100%;
-      border-radius: 3px;
-      transition: width 0.2s;
-    }
-
-    .char-meta {
-      font-size: 8.8px;
-      color: var(--dim);
-      line-height: 1.42;
-    }
-
-    .char-meta b {
-      color: var(--gold);
-    }
-
-    .stage-panel {
-      padding: 5px;
-      gap: 4px;
-    }
-
-    #locControl {
-      flex: 0 0 auto;
-      display: flex;
-      gap: 4px;
-    }
-
-    .loc-main-btn {
-      flex: 1;
-      height: 32px;
-      background: #131c26;
-      border: 1px solid var(--line);
-      color: var(--gold);
-      border-radius: 5px;
-      font-size: 10px;
-      cursor: pointer;
-      padding: 0 8px;
-      text-align: left;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .loc-main-btn.gold {
-      flex: 0 0 auto;
-      border-color: #463b1c;
-      background: #16130b;
-    }
-
-    #serviceBar {
-      flex: 0 0 auto;
-      display: flex;
-      gap: 3px;
-      flex-wrap: wrap;
-    }
-
-    #sceneBox {
-      flex: 1;
-      min-height: 0;
-      background: #0b1118;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 6px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-    }
-
-    .scene-title {
-      color: var(--red);
-      font-weight: 700;
-      font-size: 11px;
-      margin-bottom: 2px;
-    }
-
-    .clue-line {
-      font-size: 9.8px;
-      line-height: 1.45;
-      margin-bottom: 2px;
-    }
-
-    .clue-line b {
-      color: var(--gold);
-    }
-
-    .power-line {
-      margin-top: 3px;
-      padding: 3px 5px;
-      border-radius: 4px;
-      background: #1a1212;
-      border-left: 2px solid var(--red);
-      font-size: 9.5px;
-      line-height: 1.42;
-      color: #f0caca;
-    }
-
-    .myghost-line {
-      margin-top: 3px;
-      padding: 3px 5px;
-      border-radius: 4px;
-      background: #111c24;
-      border-left: 2px solid var(--blue);
-      font-size: 9.5px;
-      line-height: 1.42;
-      color: #b8daf7;
-    }
-
-    /* 思考/暴露时间条 */
-    .timer-box {
-      margin: 4px 0;
-      padding: 4px 6px;
-      border-radius: 4px;
-      background: #121a23;
-      border: 1px solid #263646;
-    }
-
-    .timer-box.exposed {
-      background: #221111;
-      border-color: #6b2c2c;
-    }
-
-    .timer-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 9px;
-      margin-bottom: 2px;
-      color: var(--dim);
-    }
-
-    .timer-track {
-      height: 5px;
-      background: #1c2733;
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .timer-fill {
-      height: 100%;
-      background: var(--gold);
-      transition: width 0.25s linear;
-    }
-
-    .timer-fill.danger {
-      background: var(--red);
-    }
-
-    .law-box {
-      margin-top: 4px;
-      padding: 4px 6px;
-      border-radius: 4px;
-      background: #131d27;
-      border-left: 2px solid var(--gold);
-      font-size: 9.8px;
-      line-height: 1.42;
-    }
-
-    .law-box.known {
-      border-color: var(--green);
-      color: #d8f3e3;
-    }
-
-    .choice-group {
-      margin-top: 5px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .choice-title {
-      font-size: 9px;
-      color: var(--dim);
-      margin-bottom: 1px;
-    }
-
-    .choice-btn {
-      width: 100%;
-      background: #121c27;
-      border: 1px solid #29394a;
-      color: var(--txt);
-      border-radius: 5px;
-      padding: 5px 7px;
-      font-size: 10px;
-      text-align: left;
-      cursor: pointer;
-      line-height: 1.32;
-    }
-
-    .choice-btn b {
-      color: var(--gold);
-    }
-
-    .choice-btn small {
-      display: block;
-      color: var(--dim);
-      font-size: 8.5px;
-      margin-top: 1px;
-    }
-
-    .choice-btn.danger {
-      border-color: #5c2828;
-      background: #1a1111;
-    }
-
-    .choice-btn.danger b {
-      color: #f0a0a0;
-    }
-
-    .choice-btn.good {
-      border-color: #2d5840;
-      background: #101a14;
-    }
-
-    .choice-btn.good b {
-      color: #9bd6b3;
-    }
-
-    .choice-btn:disabled {
-      opacity: 0.42;
-    }
-
-    .law-btn {
-      background: #131c26;
-      border: 1px solid #29394a;
-      color: var(--txt);
-      border-radius: 4px;
-      padding: 5px 7px;
-      font-size: 9.8px;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .law-btn.bad {
-      border-color: #3a2323;
-      color: #6d4c4c;
-      text-decoration: line-through;
-    }
-
-    .law-btn:disabled {
-      opacity: 0.45;
-    }
-
-    #actions {
-      flex: 0 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 3px;
-    }
-
-    .act-btn {
-      background: #141f2b;
-      border: 1px solid #28394c;
-      color: var(--txt);
-      border-radius: 5px;
-      padding: 5px 6px;
-      font-size: 9.5px;
-      cursor: pointer;
-      text-align: left;
-      line-height: 1.28;
-    }
-
-    .act-btn b {
-      color: var(--gold);
-      font-size: 10px;
-    }
-
-    .act-btn small {
-      display: block;
-      color: var(--dim);
-      font-size: 8px;
-    }
-
-    /* 底部笔记与日志 */
-    .side-panel {
-      padding: 4px;
-      gap: 4px;
-      display: grid;
-      grid-template-rows: 1fr 1fr;
-      min-height: 0;
-    }
-
-    .side-box {
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      background: #0b1118;
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 4px;
-      overflow: hidden;
-    }
-
-    .side-title {
-      font-size: 8.8px;
-      color: var(--gold);
-      margin-bottom: 2px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex: 0 0 auto;
-    }
-
-    .note-list,
-    .log-list {
-      overflow-y: auto;
-      font-size: 8.8px;
-      line-height: 1.42;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .note-item,
-    .log-item {
-      padding: 2px 0;
-      border-bottom: 1px dashed #1a2632;
-    }
-
-    .log-item {
-      color: var(--dim);
-      font-family: ui-monospace, monospace;
-    }
-
-    .log-item.warn {
-      color: #e3a5a5;
-    }
-
-    .log-item.good {
-      color: #9bd6b3;
-    }
-
-    /* 通用弹窗 */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(3, 5, 8, 0.93);
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
-
-    .modal.on {
-      display: flex;
-    }
-
-    .modal-card {
-      width: min(520px, 96%);
-      background: #101720;
-      border: 1px solid #4a2c2c;
-      border-radius: 8px;
-      padding: 12px;
-    }
-
-    .modal-card h2 {
-      color: var(--red);
-      font-size: 14.5px;
-      margin-bottom: 5px;
-    }
-
-    .modal-card p {
-      font-size: 10.5px;
-      line-height: 1.5;
-      margin-bottom: 5px;
-    }
-
-    .modal-card .row {
-      display: flex;
-      gap: 5px;
-      margin: 7px 0;
-    }
-
-    .modal-card .row input {
-      flex: 1;
-    }
-
-    /* 地点列表弹窗 */
-    .loc-picker {
-      width: min(560px, 96%);
-      height: min(86dvh, 720px);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .loc-picker-head,
-    .econ-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .loc-picker-head h2,
-    .econ-head h2 {
-      color: var(--gold);
-      font-size: 14.5px;
-      margin: 0;
-    }
-
-    .loc-filter,
-    .econ-tabs {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .fbtn,
-    .econ-tab {
-      background: #131c26;
-      border: 1px solid var(--line);
-      color: var(--dim);
-      border-radius: 4px;
-      padding: 4px 7px;
-      font-size: 9.5px;
-      cursor: pointer;
-    }
-
-    .fbtn.on,
-    .econ-tab.on {
-      color: var(--gold);
-      border-color: var(--gold);
-      background: #18222d;
-    }
-
-    .loc-list,
-    .econ-body {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding-right: 2px;
-    }
-
-    .loc-row,
-    .econ-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      width: 100%;
-      min-height: 46px;
-      background: #111a24;
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 6px 8px;
-      color: var(--txt);
-      text-align: left;
-      cursor: pointer;
-      flex: 0 0 auto;
-    }
-
-    .loc-icon {
-      font-size: 17px;
-      width: 24px;
-      text-align: center;
-      flex: 0 0 auto;
-    }
-
-    .loc-info,
-    .econ-row-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.32;
-    }
-
-    .loc-info b,
-    .econ-row-info b {
-      font-size: 11px;
-      color: var(--gold);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .loc-info small,
-    .econ-row-info small {
-      font-size: 9px;
-      color: var(--dim);
-      line-height: 1.35;
-    }
-
-    .loc-enter {
-      color: var(--dim);
-      font-size: 9.5px;
-      flex: 0 0 auto;
-    }
-
-    .loc-empty,
-    .econ-tip {
-      color: var(--dim);
-      text-align: center;
-      padding: 16px 0;
-      font-size: 10px;
-      line-height: 1.5;
-    }
-
-    /* 交易经济弹窗 */
-    .econ-modal-card {
-      width: min(580px, 96%);
-      height: min(88dvh, 740px);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .econ-assets {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 4px;
-      background: #0b1118;
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 6px;
-      font-size: 9.5px;
-      line-height: 1.45;
-      flex: 0 0 auto;
-    }
-
-    .econ-assets b {
-      color: var(--gold);
-    }
-
-    .econ-npc-desc {
-      font-size: 9.8px;
-      color: #b8daf7;
-      background: #101b26;
-      border-left: 2px solid var(--blue);
-      padding: 4px 6px;
-      border-radius: 4px;
-      line-height: 1.45;
-      flex: 0 0 auto;
-    }
-
-    .econ-buy-btn {
-      flex: 0 0 auto;
-      background: #16130b;
-      border: 1px solid #463b1c;
-      color: var(--gold);
-      border-radius: 4px;
-      padding: 5px 8px;
-      font-size: 9.5px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .econ-buy-btn.blue {
-      background: #0f1923;
-      border-color: #294a68;
-      color: #9cc6ee;
-    }
-
-    .econ-buy-btn.red {
-      background: #1b0f0f;
-      border-color: #5c2828;
-      color: #f0a0a0;
-    }
-
-    .econ-buy-btn:disabled {
-      opacity: 0.4;
-    }
-
-    .econ-input-row {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-      background: #111a24;
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 6px 7px;
-      flex: 0 0 auto;
-    }
-
-    .econ-input-row input {
-      flex: 1;
-      min-width: 55px;
-    }
-
-    .econ-msg {
-      font-size: 9.5px;
-      color: #9cc6ee;
-      min-height: 14px;
-      flex: 0 0 auto;
-    }
-  </style>
-</head><body>
-  <div id="errBar"></div>
-
-  <div id="app">
-    <div id="topbar">
-      <div class="brand">人间炼狱 · 规则沙盘</div>
-      <div class="top-btns">
-        <button class="srv-btn" id="bgmBtn" onclick="toggleBGM()">🎵 音乐</button>
-        <button class="srv-btn" onclick="openEcon()">💰 交易</button>
-        <button class="srv-btn blue" onclick="show('sim')">沙盘</button>
-        <button class="srv-btn" onclick="show('wiki')">设定</button>
-      </div>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人间炼狱 · 规则沙盘</title>
+<style>
+:root {
+  --bg-main: #090c11;
+  --bg-panel: #111722;
+  --bg-card: #151d2b;
+  --bg-hover: #1e293b;
+  --gold: #d4a84f;
+  --gold-bright: #f3c869;
+  --blue: #4f8fd4;
+  --green: #4fc47a;
+  --red: #d9534f;
+  --blood: #9b2c2c;
+  --text-main: #e6edf7;
+  --text-dim: #8b9bb4;
+  --border: #263247;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height: 1.55;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #0d121a;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand {
+  color: var(--gold-bright);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+.top-actions {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  background: #172132;
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.15s;
+}
+.btn:hover { background: var(--bg-hover); border-color: var(--gold); }
+.btn-gold { background: var(--gold); color: #141006; font-weight: 700; border-color: var(--gold-bright); }
+.btn-gold:hover { background: var(--gold-bright); }
+.btn-danger { background: #3a1717; border-color: #7c2d2d; color: #f6b2b2; }
+.btn-blue { border-color: var(--blue); color: #9fc9f7; }
+.btn-sm { padding: 4px 9px; font-size: 12px; }
+.hidden { display: none !important; }
+
+.create-wrap {
+  max-width: 960px;
+  margin: 50px auto;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.6);
+}
+.create-title {
+  color: var(--gold-bright);
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.create-desc {
+  color: var(--text-dim);
+  font-size: 13px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+}
+.form-item label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 5px;
+}
+.form-item input, .form-item select {
+  width: 100%;
+  background: #0c1119;
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 8px 10px;
+  font-size: 13px;
+  outline: none;
+}
+.form-item input:focus, .form-item select:focus { border-color: var(--gold); }
+.combo-preview {
+  margin-top: 16px;
+  background: #0d141f;
+  border: 1px solid #2b3b54;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 12.5px;
+  color: #b7c8e0;
+}
+.combo-preview strong { color: var(--gold-bright); }
+.create-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+}
+
+.layout-main {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  min-height: calc(100vh - 55px);
+}
+.sidebar {
+  background: #0c1119;
+  border-right: 1px solid var(--border);
+  padding: 12px 0;
+}
+.side-item {
+  padding: 11px 18px;
+  color: var(--text-dim);
+  font-size: 13.5px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+.side-item:hover { background: #131b28; color: var(--text-main); }
+.side-item.active {
+  background: #182334;
+  color: var(--gold-bright);
+  border-left-color: var(--gold);
+  font-weight: 600;
+}
+.content-area {
+  padding: 14px 18px;
+  max-width: 1180px;
+}
+.codex-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+}
+.codex-box h3 {
+  color: var(--gold-bright);
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+.codex-box p, .codex-box li {
+  font-size: 13.5px;
+  color: #d3deee;
+  margin-bottom: 8px;
+}
+.codex-box ul { padding-left: 20px; }
+
+.card-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.char-header {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+}
+.char-name {
+  color: var(--gold-bright);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.char-sub {
+  color: var(--text-dim);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.char-bio-box {
+  border-left: 3px solid var(--gold);
+  padding-left: 10px;
+  background: #121a27;
+  padding: 8px 10px;
+  border-radius: 0 5px 5px 0;
+  font-size: 12.5px;
+  margin-bottom: 8px;
+}
+.char-bio-box .skill-desc {
+  color: #8ec5fc;
+  margin-top: 4px;
+}
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+}
+.stat-label { width: 62px; color: var(--text-dim); }
+.stat-bar-bg {
+  flex: 1;
+  height: 8px;
+  background: #1a2434;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.stat-bar-fill { height: 100%; border-radius: 4px; }
+.bar-green { background: linear-gradient(90deg, #2d8a4e, #4fc47a); }
+.bar-blue { background: linear-gradient(90deg, #285f9e, #4f8fd4); }
+.bar-gold { background: linear-gradient(90deg, #9e7928, #f3c869); }
+.bar-red { background: linear-gradient(90deg, #7c1f1f, #e04f4f); }
+.stat-val { width: 34px; text-align: right; color: var(--text-main); font-weight: 600; }
+
+.char-resources {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 10px;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+.char-resources span b { color: var(--gold); }
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.action-bar select, .action-bar input {
+  background: #0d141f;
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.scene-title {
+  color: #e05a5a;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.scene-text {
+  font-size: 13.5px;
+  color: #d8e3f2;
+  margin-bottom: 8px;
+}
+.scene-hint {
+  font-size: 12.5px;
+  color: #c9a959;
+  margin-bottom: 8px;
+}
+.encounter-box {
+  background: #171419;
+  border: 1px solid #5e2f2f;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.encounter-title {
+  color: #ff7b7b;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.rule-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #141c29;
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 9px 12px;
+  margin-top: 7px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.rule-option:hover { border-color: var(--gold); background: #1c2739; }
+.rule-option.selected { border-color: var(--gold-bright); background: #283347; }
+
+.exposure-banner {
+  background: #3b1212;
+  border: 1px solid #b83b3b;
+  color: #ffbaba;
+  padding: 9px 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  animation: pulseRed 1.1s infinite alternate;
+}
+@keyframes pulseRed {
+  from { box-shadow: 0 0 4px #7c1f1f; }
+  to { box-shadow: 0 0 14px #d9534f; }
+}
+
+.footer-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+.small-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+}
+.small-panel h4 {
+  color: var(--gold);
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.log-list {
+  max-height: 145px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: #9db0ca;
+}
+.log-item { padding: 3px 0; border-bottom: 1px dashed #1d2738; }
+
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 16px;
+}
+.modal-box {
+  background: #121925;
+  border: 1px solid #364663;
+  border-radius: 9px;
+  max-width: 760px;
+  width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 18px;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+.modal-header h3 { color: var(--gold-bright); font-size: 17px; }
+.npc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.npc-card {
+  background: #0e1520;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+}
+.npc-card h5 { color: var(--gold); margin-bottom: 4px; font-size: 14px; }
+.npc-card p { font-size: 12px; color: var(--text-dim); margin-bottom: 6px; }
+.trade-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid #1b2638;
+}
+
+.death-box {
+  background: #1a0e12;
+  border: 1px solid #822c38;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+}
+.death-title {
+  color: #ff6b6b;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.future-box {
+  background: #0e1624;
+  border: 1px solid #395885;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 12px;
+}
+.future-title {
+  color: #7cc0ff;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.tag {
+  display: inline-block;
+  background: #1d2a3f;
+  color: #9fc4ef;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 11px;
+  margin-right: 4px;
+}
+@media (max-width: 820px) {
+  .layout-main { grid-template-columns: 1fr; }
+  .sidebar { display: flex; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
+  .side-item { white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; }
+  .side-item.active { border-bottom-color: var(--gold); }
+  .char-header, .form-grid, .npc-grid, .footer-panels { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body><div class="topbar">
+  <div class="brand">人间炼狱 · 规则沙盘</div>
+  <div class="top-actions">
+    <button class="btn" id="btnMusic" onclick="toggleMusic()">🎵 音乐</button>
+    <button class="btn" id="btnTradeTop" onclick="openTradeModal()">💰 交易</button>
+    <button class="btn btn-blue" id="btnSandboxTop" onclick="showView('sandbox')">沙盘</button>
+    <button class="btn" id="btnSettingTop" onclick="showView('codex')">设定</button>
+  </div>
+</div>
+
+<!-- 角色创建界面 -->
+<div id="createScreen" class="create-wrap">
+  <div class="create-title">创建专属角色 · 踏入人间炼狱</div>
+  <div class="create-desc">
+    100 个场景 + 100 只鬼。严格遵循铁律：鬼无法被杀死、只有鬼能对付鬼、固定触发条件与杀人规律、黄金隔绝、驾驭加速复苏。遭遇时有限定思考时间，选错会被鬼发现并进入额外暴露时间。死后可知死因，洞察达标可窥见“没有你的未来”。
+  </div>
+  <div class="form-grid">
+    <div class="form-item">
+      <label>姓名</label>
+      <input id="inpName" value="杨间" placeholder="输入姓名">
     </div>
+    <div class="form-item">
+      <label>称号/代号</label>
+      <input id="inpTitle" placeholder="例：鬼眼" value="鬼眼">
+    </div>
+    <div class="form-item">
+      <label>性别</label>
+      <select id="inpGender">
+        <option value="男">男</option>
+        <option value="女">女</option>
+        <option value="未知">未知</option>
+      </select>
+    </div>
+    <div class="form-item">
+      <label>年龄</label>
+      <input id="inpAge" type="number" value="18" min="12" max="80">
+    </div>
+    <div class="form-item">
+      <label>年代（决定灵异强度与杨间成神环境）</label>
+      <select id="inpEra" onchange="updateComboPreview()">
+        <option value="复苏初期">复苏初期（规则初显，黄金便宜，杨间起步）</option>
+        <option value="复苏高峰">复苏高峰（万鬼咆哮，厉鬼复苏潮，成神争夺激烈）</option>
+        <option value="规则常态">规则常态（灵异常态化，旧账浮现，神位已定或空缺）</option>
+      </select>
+    </div>
+    <div class="form-item">
+      <label>出身（影响初始属性、资金、物品、隐藏因果）</label>
+      <select id="inpOrigin" onchange="updateComboPreview()">
+        <option value="普通学生">普通学生</option>
+        <option value="上班族">上班族</option>
+        <option value="医生护士">医生护士</option>
+        <option value="黄金家庭">黄金家庭</option>
+        <option value="幸存者旁支">幸存者旁支</option>
+        <option value="组织相关">组织相关</option>
+        <option value="孤儿/善堂">孤儿/善堂</option>
+        <option value="规则学徒">规则学徒</option>
+        <option value="快递骑手">快递骑手</option>
+        <option value="正行商家">正行商家</option>
+      </select>
+    </div>
+    <div class="form-item">
+      <label>本命鬼 / 驾驭能力（神秘复苏体系扩展）</label>
+      <select id="inpGhost" onchange="updateComboPreview()"></select>
+    </div>
+    <div class="form-item">
+      <label>外貌特征</label>
+      <input id="inpLook" placeholder="例：左手缠黑布" value="左手缠黑布">
+    </div>
+    <div class="form-item">
+      <label>初始习惯（影响洞察与首遇判定）</label>
+      <input id="inpHabit" placeholder="例：进门先看门缝" value="进门先看门缝">
+    </div>
+    <div class="form-item">
+      <label>联机房间号（可空）</label>
+      <input id="inpRoom" placeholder="同房间共享事件">
+    </div>
+    <div class="form-item">
+      <label>联机昵称</label>
+      <input id="inpNick" placeholder="默认用姓名">
+    </div>
+  </div>
+  <div class="combo-preview" id="comboPreview"></div>
+  <div class="create-actions">
+    <button class="btn btn-gold" onclick="enterSandbox()">进入沙盘</button>
+    <button class="btn" onclick="showView('codex')">先看设定</button>
+  </div>
+</div>
 
-    <main>
-      <section id="wiki" class="view on">
-        <aside id="wikiNav"></aside>
-        <article id="wikiBody"></article>
-      </section>
+<!-- 主界面 -->
+<div id="mainLayout" class="layout-main hidden">
+  <div class="sidebar">
+    <div class="side-item" data-view="law" onclick="showView('law')">核心铁律</div>
+    <div class="side-item" data-view="expose" onclick="showView('expose')">思考与暴露</div>
+    <div class="side-item" data-view="myghost" onclick="showView('myghost')">我的鬼能力</div>
+    <div class="side-item" data-view="enemyghost" onclick="showView('enemyghost')">对面鬼能力</div>
+    <div class="side-item" data-view="trade" onclick="showView('trade')">NPC 交易</div>
+    <div class="side-item" data-view="era" onclick="showView('era')">年代与五层</div>
+    <div class="side-item active" data-view="sandbox" onclick="showView('sandbox')">沙盘主控</div>
+  </div>
 
-      <section id="sim" class="view">
-        <div id="simSetup">
-          <div class="setup-card">
-            <h2>创建专属角色 · 踏入人间炼狱</h2>
-            <p class="sub">
-              100 个场景 + 100 只鬼。严格遵循铁律：鬼无法被杀死、只有鬼能对付鬼、固定触发条件与杀人规律、黄金隔绝、驾驭加速复苏。遭遇时有限定思考时间，选错会被鬼发现并进入额外暴露时间。
-            </p>
+  <div class="content-area">
+    <!-- 设定/法典视图 -->
+    <div id="viewCodex" class="codex-box hidden"></div>
 
-            <div class="form-grid">
-              <div>
-                <label>姓名</label>
-                <input id="nameInput" placeholder="例：杨间">
-              </div>
-
-              <div>
-                <label>称号/代号</label>
-                <input id="titleInput" placeholder="例：鬼眼">
-              </div>
-
-              <div>
-                <label>性别</label>
-                <select id="genderSelect">
-                  <option>男</option>
-                  <option>女</option>
-                  <option>未知</option>
-                </select>
-              </div>
-
-              <div>
-                <label>年龄</label>
-                <input id="ageInput" type="number" value="24">
-              </div>
-
-              <div>
-                <label>年代</label>
-                <select id="eraSelect">
-                  <option>复苏初期</option>
-                  <option>复苏高峰</option>
-                  <option>规则常态</option>
-                </select>
-              </div>
-
-              <div>
-                <label>出身</label>
-                <select id="originSelect">
-                  <option>普通学生</option>
-                  <option>上班族</option>
-                  <option>医生护士</option>
-                  <option>黄金家庭</option>
-                  <option>幸存者旁支</option>
-                  <option>组织相关</option>
-                  <option>孤儿/善堂</option>
-                  <option>规则学徒</option>
-                  <option>快递骑手</option>
-                  <option>正行商家</option>
-                </select>
-              </div>
-
-              <div>
-                <label>本命鬼 / 驾驭能力</label>
-                <select id="myGhostSelect">
-                  <option value="none">尚未驾驭（普通人）</option>
-                  <option value="eye">鬼眼 · 看破规律</option>
-                  <option value="shadow">无头鬼影 · 压制厉鬼</option>
-                  <option value="hand">鬼手 · 灵异抓取</option>
-                  <option value="hair">鬼发 · 缠绕拖延</option>
-                  <option value="cry">鬼哭 · 干扰内斗</option>
-                </select>
-              </div>
-
-              <div>
-                <label>外貌特征</label>
-                <input id="lookInput" placeholder="例：左手缠黑布">
-              </div>
-
-              <div>
-                <label>初始习惯</label>
-                <input id="habitInput" placeholder="例：进门先看门缝">
-              </div>
-
-              <div>
-                <label>联机房间号（可空）</label>
-                <input id="roomInput" placeholder="同房间共享事件">
-              </div>
-
-              <div>
-                <label>联机昵称</label>
-                <input id="nickInput" placeholder="默认用姓名">
-              </div>
+    <!-- 沙盘主界面 -->
+    <div id="viewSandbox">
+      <!-- 角色属性面板 -->
+      <div class="card-panel">
+        <div class="char-header">
+          <div>
+            <div class="char-name" id="charHeaderName">杨间 · 第1代</div>
+            <div class="char-sub" id="charHeaderSub">普通学生 · 复苏初期 · 普通人 · 本命：鬼眼</div>
+            <div class="char-bio-box">
+              <div id="charBioLine">男 · 18岁 · 外貌：左手缠黑布 · 习惯：进门先看门缝</div>
+              <div class="skill-desc" id="charSkillDesc">我的鬼能力：鬼域窥视 — 看破灵异，洞察/探测加成；主动强看弱点或规律，但鬼复苏上升。</div>
             </div>
-
-            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button class="btn" onclick="startGame()">进入沙盘</button>
-              <button class="btn ghost" onclick="show('wiki')">先看设定</button>
+            <div class="char-resources" id="charResources"></div>
+          </div>
+          <div>
+            <div class="stat-row"><span class="stat-label">体力</span><div class="stat-bar-bg"><div class="stat-bar-fill bar-green" id="barStamina"></div></div><span class="stat-val" id="valStamina">85</span></div>
+            <div class="stat-row"><span class="stat-label">规则理解</span><div class="stat-bar-bg"><div class="stat-bar-fill bar-blue" id="barRule"></div></div><span class="stat-val" id="valRule">40</span></div>
+            <div class="stat-row"><span class="stat-label">平衡</span><div class="stat-bar-bg"><div class="stat-bar-fill bar-gold" id="barBalance"></div></div><span class="stat-val" id="valBalance">10</span></div>
+            <div class="stat-row"><span class="stat-label">黄金</span><div class="stat-bar-bg"><div class="stat-bar-fill bar-gold" id="barGold"></div></div><span class="stat-val" id="valGold">15</span></div>
+            <div class="stat-row"><span class="stat-label">鬼复苏</span><div class="stat-bar-bg"><div class="stat-bar-fill bar-red" id="barRevive"></div></div><span class="stat-val" id="valRevive">5</span></div>
+            <div style="margin-top:8px;">
+              <button class="btn btn-danger btn-sm" style="width:100%;" onclick="resetGame()">重新开始</button>
             </div>
           </div>
         </div>
+      </div>
 
-        <div id="simGame">
-          <aside class="panel char-panel">
-            <div>
-              <div id="charTitle" class="char-title"></div>
-              <div id="charSub" class="char-sub"></div>
-              <div id="charCard" class="char-card-mini"></div>
-              <div id="charMeta" class="char-meta"></div>
-            </div>
-
-            <div>
-              <div id="bars"></div>
-              <button class="btn ghost small" style="width: 100%; margin-top: 4px;" onclick="resetGame()">重新开始</button>
-            </div>
-          </aside>
-
-          <section class="panel stage-panel">
-            <div id="locControl">
-              <button id="locPickBtn" class="loc-main-btn" onclick="openLocPicker()">📍 选择地点（100）</button>
-              <button class="loc-main-btn gold" onclick="randomExplore()">🎲 随机探索</button>
-            </div>
-
-            <div id="serviceBar"></div>
-            <div id="sceneBox"></div>
-            <div id="actions"></div>
-          </section>
-
-          <aside class="panel side-panel">
-            <div class="side-box">
-              <div class="side-title">
-                <span id="sideTitle">规则笔记</span>
-                <span>
-                  <button class="srv-btn" style="padding: 0 4px; font-size: 8px;" onclick="switchSide('notes')">笔记</button>
-                  <button class="srv-btn" style="padding: 0 4px; font-size: 8px;" onclick="switchSide('codex')">图鉴</button>
-                </span>
-              </div>
-              <div class="note-list" id="noteList"></div>
-            </div>
-
-            <div class="side-box">
-              <div class="side-title">
-                <span>行动日志</span>
-                <span id="onlineTag" style="color: var(--dim); font-size: 8px;"></span>
-              </div>
-              <div class="log-list" id="logList"></div>
-            </div>
-          </aside>
+      <!-- 行动与地点选择 -->
+      <div class="card-panel">
+        <div class="action-bar">
+          <select id="selLocation" style="flex:1;min-width:220px;"></select>
+          <button class="btn btn-gold" onclick="exploreSelected()">📍 选择地点 (100)</button>
+          <button class="btn" onclick="randomExplore()">🎲 随机探索</button>
+          <button class="btn btn-blue" onclick="restAction()">休整：体力+10 鬼复苏+2</button>
+          <button class="btn" onclick="openTradeModal()">💰 全部 NPC 交易</button>
+          <button class="btn" onclick="advanceYangJianPlot()">🌌 杨间/旧账推演</button>
         </div>
-      </section>
-    </main>
-  </div>
-
-  <div id="deathModal" class="modal">
-    <div class="modal-card">
-      <h2>死亡 · 触发继承</h2>
-      <p id="deathReason"></p>
-      <p id="deathStats"></p>
-      <p id="inheritInfo" style="color: var(--dim);"></p>
-      <div class="row">
-        <input id="heirInput" placeholder="继承者姓名">
-        <button class="btn" onclick="doInherit()">继承并继续</button>
+        <div id="sceneStage"></div>
       </div>
-      <button class="btn ghost small" onclick="resetGame()">彻底重新开始</button>
+
+      <!-- 底部规则笔记与行动日志 -->
+      <div class="footer-panels">
+        <div class="small-panel">
+          <h4>
+            <span>规则笔记 / 图鉴</span>
+            <span>
+              <button class="btn btn-sm" onclick="openNotesModal()">笔记</button>
+              <button class="btn btn-sm" onclick="openBestiaryModal()">图鉴</button>
+            </span>
+          </h4>
+          <div id="ruleNotesPreview" style="color:#9db0ca;font-size:12px;">尚未记录规律。看线索推断、探测，或去林馆长/老陈处买情报。</div>
+        </div>
+        <div class="small-panel">
+          <h4><span>行动日志</span><span style="color:#687994;font-weight:400;">单机/联机共享</span></h4>
+          <div class="log-list" id="actionLogList"></div>
+        </div>
+      </div>
+
+      <!-- 死后与无我未来容器 -->
+      <div id="deathContainer"></div>
     </div>
   </div>
+</div>
 
-  <div id="locModal" class="modal">
-    <div class="modal-card loc-picker">
-      <div class="loc-picker-head">
-        <h2>选择场景 · 100</h2>
-        <button class="btn ghost small" onclick="closeLocPicker()">关闭</button>
-      </div>
-
-      <input id="locSearch" placeholder="搜索地点 / 鬼名 / 能力 / 提示..." oninput="renderLocList()">
-
-      <div class="loc-filter" id="locFilter">
-        <button class="fbtn on" onclick="setLocFilter('all', this)">全部</button>
-        <button class="fbtn" onclick="setLocFilter('safe', this)">危1-2</button>
-        <button class="fbtn" onclick="setLocFilter('mid', this)">危3-4</button>
-        <button class="fbtn" onclick="setLocFilter('high', this)">危5-6</button>
-        <button class="fbtn" onclick="setLocFilter('key', this)">黑市/组织/关押</button>
-      </div>
-
-      <div class="loc-list" id="locList"></div>
+<!-- 交易模态框 -->
+<div id="tradeModal" class="modal-mask hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>地下黑市与组织交易 · NPC 系统</h3>
+      <button class="btn btn-sm" onclick="closeTradeModal()">关闭</button>
+    </div>
+    <div id="tradeContent" class="npc-grid"></div>
+    <div style="margin-top:14px;border-top:1px solid #263247;padding-top:12px;">
+      <h4 style="color:var(--gold);margin-bottom:8px;">钱庄（金库存取 / 贷款 / 还款）</h4>
+      <div id="bankContent" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
     </div>
   </div>
+</div>
 
-  <div id="econModal" class="modal">
-    <div class="modal-card econ-modal-card">
-      <div class="econ-head">
-        <h2>NPC 交易与经济</h2>
-        <button class="btn ghost small" onclick="closeEcon()">关闭</button>
-      </div>
-
-      <div id="econAssets" class="econ-assets"></div>
-      <div id="econTabs" class="econ-tabs"></div>
-      <div id="econNpcDesc" class="econ-npc-desc"></div>
-      <div id="econBody" class="econ-body"></div>
-      <div id="econMsg" class="econ-msg"></div>
+<!-- 笔记/图鉴/设定模态框 -->
+<div id="infoModal" class="modal-mask hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="infoModalTitle">记录</h3>
+      <button class="btn btn-sm" onclick="closeInfoModal()">关闭</button>
     </div>
-  </div><script>
-  window.onerror = function(msg) {
-    var e = document.getElementById('errBar');
-    if (e) {
-      e.style.display = 'block';
-      e.textContent = '脚本错误：' + msg;
+    <div id="infoModalBody"></div>
+  </div>
+</div><script>
+// =========================================================
+// 段3：核心规则数据、年代、出身、本命鬼能力、对面鬼能力
+// =========================================================
+const CORE_LAWS = [
+  "① 鬼无法被杀死：物理、火焰、爆炸、符咒、法事均无效。粉碎、烧灰、碾成肉泥，它也会重新出现。",
+  "② 能对付鬼的只有鬼：人类只能借用、驾驭、平衡、关押，不能根除。",
+  "③ 每一只鬼都有固定触发条件和杀人规律：洞察规律、不触发，是普通人活下来的唯一途径。",
+  "黄金：黄金可隔绝、关押鬼，但不伤害鬼，只切断灵异感知通路。",
+  "代价：使用鬼力会加速体内鬼复苏；完全复苏即死亡，变成新的鬼。"
+];
+
+const ERAS_DATA = {
+  "复苏初期": {
+    desc: "灵异刚刚复苏，大部分鬼处于潜伏与成长阶段，官方组织尚未完全成型，黄金价格较低，杨间正在大昌市起步。",
+    ruleBonus: 5,
+    goldPriceMod: 0.85,
+    ghostPower: 0.88,
+    yangJianStage: "大昌市初露锋芒（尚未成神，成神潜力极高）",
+    special: "旧账尚未全面爆发，关押成功率+8%，黄金获取更容易。"
+  },
+  "复苏高峰": {
+    desc: "全球灵异事件井喷，S级鬼域频出，驭鬼者大量死于复苏，杨间与朋友圈、鬼邮局、国王组织激烈碰撞。",
+    ruleBonus: 0,
+    goldPriceMod: 1.15,
+    ghostPower: 1.15,
+    yangJianStage: "灵异顶峰争锋（半神/成神关键期，极易改变世界线）",
+    special: "对面鬼灵异能力触发率+15%，关押奖励翻倍，但暴露时间缩短1秒。"
+  },
+  "规则常态": {
+    desc: "灵异成为世界常态，五层暗域固化，源头与旧账结算期。杨间是否成神直接决定人间是神治还是炼狱。",
+    ruleBonus: -5,
+    goldPriceMod: 1.35,
+    ghostPower: 1.28,
+    yangJianStage: "神位已定或空缺（取决于旧账结算与是否有人替代）",
+    special: "规则抹除、黄金侵蚀等高阶鬼能力出现率大增；成神结局分歧最大。"
+  }
+};
+
+const ORIGINS_DATA = {
+  "普通学生": {
+    desc: "普通高中生/大学生，意外卷入灵异事件。底子薄但可塑性强，初始资金800元。",
+    cash: 800,
+    gold: 15,
+    stamina: 85,
+    rule: 40,
+    balance: 10,
+    revive: 5,
+    credit: 10,
+    items: {},
+    trait: "初生牛犊：首次遭遇鬼时安全思考时间+2秒，规则理解成长+10%。"
+  },
+  "上班族": {
+    desc: "写字楼社畜，熟悉城市监控与消防通道，擅长摸鱼保命。",
+    cash: 1600,
+    gold: 10,
+    stamina: 90,
+    rule: 35,
+    balance: 12,
+    revive: 4,
+    credit: 12,
+    items: {"平安符": 1},
+    trait: "社畜直觉：撤离成功率+10%，休整时体力恢复额外+5。"
+  },
+  "医生护士": {
+    desc: "医院工作者，熟悉人体死亡征象与停尸间规则，对复苏体征敏感。",
+    cash: 1400,
+    gold: 12,
+    stamina: 80,
+    rule: 48,
+    balance: 15,
+    revive: 3,
+    credit: 15,
+    items: {"急救包": 2},
+    trait: "死亡辨识：能多看出1条鬼的杀人规律线索，重创后存活率提高。"
+  },
+  "黄金家庭": {
+    desc: "家族靠黄金贸易起家，深知黄金隔绝灵异的秘密。",
+    cash: 5000,
+    gold: 65,
+    stamina: 75,
+    rule: 30,
+    balance: 8,
+    revive: 6,
+    credit: 20,
+    items: {"黄金容器": 1},
+    trait: "黄金亲和：黄金封锁成功率+20%，黑市黄金兑换无手续费。"
+  },
+  "幸存者旁支": {
+    desc: "某次灵异事件幸存者后代，体内有微弱诅咒/旧账痕迹，天生易撞鬼。",
+    cash: 600,
+    gold: 20,
+    stamina: 88,
+    rule: 45,
+    balance: 18,
+    revive: 10,
+    credit: 6,
+    items: {"红绳": 1, "纸人": 1},
+    trait: "旧账残响：遭遇鬼时更容易触发隐藏线索，死后“没有你的未来”推演清晰度+30%。"
+  },
+  "组织相关": {
+    desc: "驭鬼者组织外围成员，懂一点规矩，能接触周干事与特供。",
+    cash: 1200,
+    gold: 25,
+    stamina: 82,
+    rule: 50,
+    balance: 14,
+    revive: 7,
+    credit: 25,
+    items: {"容器": 1, "压制剂": 1},
+    trait: "组织门路：周干事高信誉折扣初始生效，情报购买半价。"
+  },
+  "孤儿/善堂": {
+    desc: "从善堂或孤儿院走出，见过太多畸形与死亡，对纸人红绳不陌生。",
+    cash: 300,
+    gold: 8,
+    stamina: 95,
+    rule: 38,
+    balance: 16,
+    revive: 5,
+    credit: 8,
+    items: {"红绳": 2, "纸人": 2, "平安符": 1},
+    trait: "阴童命格：鬼哭、鬼婴、纸钱类鬼规律易看破，替死道具效果+15%。"
+  },
+  "规则学徒": {
+    desc: "跟随老辈规则研究者记笔记，虽未驾驭强鬼，但理论扎实。",
+    cash: 700,
+    gold: 18,
+    stamina: 76,
+    rule: 65,
+    balance: 12,
+    revive: 4,
+    credit: 14,
+    items: {"规则残页": 1, "平安符": 1},
+    trait: "条文癖：安全思考时间+3秒；选错规律后的暴露时间延长1.5秒缓冲。"
+  },
+  "快递骑手": {
+    desc: "熟悉城市街巷与老旧小区，跑得快，消息灵通，常帮人送古怪包裹。",
+    cash: 1100,
+    gold: 10,
+    stamina: 92,
+    rule: 36,
+    balance: 10,
+    revive: 5,
+    credit: 11,
+    items: {"红绳": 1},
+    trait: "街巷活地图：探索新地点体力消耗-2，撤离/诱饵成功率+12%。"
+  },
+  "正行商家": {
+    desc: "表面做正经生意，暗地有现金流水和仓储，擅长与钱庄和黑市周旋。",
+    cash: 3200,
+    gold: 30,
+    stamina: 80,
+    rule: 34,
+    balance: 11,
+    revive: 4,
+    credit: 18,
+    items: {"纸人": 1, "平安符": 1},
+    trait: "现金流：交易折价5%，钱庄贷款额度+3000元。"
+  }
+};
+
+const MY_GHOSTS = {
+  "鬼眼·看破规律": {
+    name: "鬼眼",
+    domain: "鬼域窥视",
+    desc: "看破规律，洞察/探测加成，主动可强看弱点或规律，但鬼复苏上升。",
+    reviveAdd: 5,
+    ruleBonus: 12,
+    balanceReq: 20,
+    special: "洞察+25%，主动强看弱点时鬼复苏+8；遭遇思考时间+3秒。"
+  },
+  "无头鬼影·压制封印": {
+    name: "无头鬼影",
+    domain: "阴影压制",
+    desc: "压制其他鬼，增强封锁与以鬼制鬼。",
+    reviveAdd: 8,
+    ruleBonus: 6,
+    balanceReq: 35,
+    special: "关押成功率+20%，以鬼制鬼时对面鬼灵异能力削弱15%。"
+  },
+  "鬼手·灵异抓取": {
+    name: "鬼手",
+    domain: "苍白抓取",
+    desc: "灵异抓取，强化关押与容器封锁。",
+    reviveAdd: 7,
+    ruleBonus: 7,
+    balanceReq: 25,
+    special: "黄金封锁/容器关押成功率+18%，可强抓暴露中的鬼。"
+  },
+  "鬼发·缠绕拖延": {
+    name: "鬼发",
+    domain: "黑丝缠绕",
+    desc: "缠绕拖延，强化撤离/救援/诱饵。",
+    reviveAdd: 6,
+    ruleBonus: 5,
+    balanceReq: 18,
+    special: "撤离与救援成功率+22%，暴露时间可拖延2秒。"
+  },
+  "鬼哭·哭声干扰": {
+    name: "鬼哭",
+    domain: "啼哭侵蚀",
+    desc: "哭声干扰，强化祸水东引，削弱对面鬼。",
+    reviveAdd: 9,
+    ruleBonus: 8,
+    balanceReq: 30,
+    special: "可祸水东引，削弱对面鬼20%杀伤力，但自身鬼复苏+8。"
+  },
+  "鬼火·阴燃灼烧": {
+    name: "鬼火",
+    domain: "青焰鬼域",
+    desc: "青绿色鬼火无法烧死鬼，却能阻断灵异感知并灼烧鬼域，强化隔离与突围。",
+    reviveAdd: 8,
+    ruleBonus: 7,
+    balanceReq: 28,
+    special: "对抗鬼域扩张/影子剥离时成功率+20%，黄金封锁附带鬼火隔离。"
+  },
+  "鬼绳·悬吊束缚": {
+    name: "鬼绳",
+    domain: "吊死结",
+    desc: "绳索自虚空中垂落，捆缚灵异躯体，延缓杀人规律触发。",
+    reviveAdd: 6,
+    ruleBonus: 6,
+    balanceReq: 22,
+    special: "关押与平衡成功率+15%，首次暴露时自动替玩家挡一次拖行。"
+  },
+  "鬼镜·镜像同步": {
+    name: "鬼镜",
+    domain: "镜界倒影",
+    desc: "借镜面复制与反射灵异，看破镜像同步与置换类规律。",
+    reviveAdd: 7,
+    ruleBonus: 10,
+    balanceReq: 32,
+    special: "免疫首次无脸置换/镜像同步，洞察镜像规律+25%。"
+  },
+  "鬼报纸·篡改信息": {
+    name: "鬼报纸",
+    domain: "铅字改写",
+    desc: "以旧报纸文字微弱改写触发条件，制造短暂认知盲区。",
+    reviveAdd: 10,
+    ruleBonus: 11,
+    balanceReq: 40,
+    special: "可强行掩盖一次错误规律暴露，暴露时间转为隐蔽推演。"
+  },
+  "棺材钉·钉死灵异": {
+    name: "棺材钉",
+    domain: "镇棺钉",
+    desc: "传闻能钉死厉鬼灵异，极大压制复苏与鬼域，但驾驭代价极重。",
+    reviveAdd: 14,
+    ruleBonus: 9,
+    balanceReq: 50,
+    special: "关押成功时额外压制20%鬼复苏，对S级鬼杀伤/封印+30%。"
+  },
+  "柴刀·肢解鬼躯": {
+    name: "柴刀",
+    domain: "锈刀劈灵",
+    desc: "锈迹柴刀劈开灵异连接，虽杀不死鬼，却能削去其灵异能力。",
+    reviveAdd: 12,
+    ruleBonus: 6,
+    balanceReq: 45,
+    special: "可斩断对面鬼一项灵异能力（如锁链拖行/声音锁定），鬼复苏消耗大。"
+  },
+  "鬼邮局·信件投递": {
+    name: "鬼邮局",
+    domain: "死信追踪",
+    desc: "沾染邮局气息，可通过旧信件追踪鬼的源头与旧账，提示杀人规律。",
+    reviveAdd: 7,
+    ruleBonus: 14,
+    balanceReq: 35,
+    special: "遭遇时自动多显1条线索，旧账/源头场景收益+25%。"
+  },
+  "鬼戏台·唱腔锁魂": {
+    name: "鬼戏台",
+    domain: "红幕戏腔",
+    desc: "戏腔起落间干扰声音锁定与无限循环，以戏中角色代受一击。",
+    reviveAdd: 9,
+    ruleBonus: 8,
+    balanceReq: 34,
+    special: "免疫声音锁定，暴露时间+2秒，可用戏偶替死一次。"
+  },
+  "鬼算盘·拨珠算账": {
+    name: "鬼算盘",
+    domain: "旧账清算",
+    desc: "噼啪珠响算清因果与纸钱买命规律，强化平衡与压复苏。",
+    reviveAdd: 5,
+    ruleBonus: 12,
+    balanceReq: 26,
+    special: "平衡+15，压制剂效果+25%，抗纸钱买命/黄金侵蚀能力+20%。"
+  },
+  "鬼木偶·替身承伤": {
+    name: "鬼木偶",
+    domain: "傀儡代死",
+    desc: "枯木人偶承接部分杀人规律，为撤离和救援争取生机。",
+    reviveAdd: 8,
+    ruleBonus: 6,
+    balanceReq: 24,
+    special: "致命重创时自动由木偶代受，转化为体力-35、鬼复苏+12。"
+  },
+  "鬼摇铃·铃声招魂": {
+    name: "鬼摇铃",
+    domain: "催命铃音",
+    desc: "铃声吸引游荡鬼灵注意，用于诱饵、祸水东引与探测盲区。",
+    reviveAdd: 7,
+    ruleBonus: 7,
+    balanceReq: 20,
+    special: "诱饵/祸水东引成功率+25%，探测鬼域边缘成功率+15%。"
+  },
+  "鬼影子·替影潜行": {
+    name: "鬼影子",
+    domain: "黑斑潜藏",
+    desc: "将自身藏入鬼影夹层，规避感知与影子剥离。",
+    reviveAdd: 6,
+    ruleBonus: 6,
+    balanceReq: 19,
+    special: "规避影子剥离/鬼域扩张成功率+20%，潜行撤离+18%。"
+  },
+  "鬼血·污血封灵": {
+    name: "鬼血",
+    domain: "腥红浸染",
+    desc: "暗红鬼血浸染黄金容器与地面，强化封锁并腐蚀鬼的移动。",
+    reviveAdd: 11,
+    ruleBonus: 5,
+    balanceReq: 38,
+    special: "容器封锁+22%，但每次使用鬼复苏上升明显。"
+  },
+  "鬼脸·无面替戴": {
+    name: "鬼脸",
+    domain: "假面替戴",
+    desc: "苍白鬼脸可短暂替换面孔，反制无脸置换与镜像识别。",
+    reviveAdd: 8,
+    ruleBonus: 9,
+    balanceReq: 30,
+    special: "反制无脸置换/镜像同步，误导对面鬼规律判定+18%。"
+  },
+  "鬼脚印·踏痕锁位": {
+    name: "鬼脚印",
+    domain: "湿泥足印",
+    desc: "每一步留下阴冷足印，锁定鬼移动轨迹并辅助看破门槛/落点规律。",
+    reviveAdd: 5,
+    ruleBonus: 10,
+    balanceReq: 20,
+    special: "探测与追踪+20%，对鬼打墙/无限循环场景破局+18%。"
+  },
+  "鬼敲门·叩门问路": {
+    name: "鬼敲门",
+    domain: "三长两短",
+    desc: "以叩门声试探灵异房间与门后杀机，避免盲目踏入门槛触发。",
+    reviveAdd: 6,
+    ruleBonus: 11,
+    balanceReq: 24,
+    special: "安全思考时间+2秒，门缝/房间类场景洞察+25%。"
+  },
+  "鬼涂鸦·血字显现": {
+    name: "鬼涂鸦",
+    domain: "墙面血字",
+    desc: "墙壁渗出暗红字迹，提示隐藏杀人条件与旧账人名。",
+    reviveAdd: 7,
+    ruleBonus: 13,
+    balanceReq: 28,
+    special: "每场遭遇额外获得1条隐藏规律提示，规则笔记收益+20%。"
+  },
+  "鬼压床·梦魇迟滞": {
+    name: "鬼压床",
+    domain: "窒息梦魇",
+    desc: "拉入半梦半醒迟滞，拖慢鬼出手速度，换取撤离与平衡时间。",
+    reviveAdd: 6,
+    ruleBonus: 7,
+    balanceReq: 23,
+    special: "暴露时间内鬼出手延迟1.5秒，重创伤害-15%。"
+  },
+  "鬼打墙·空间回廊": {
+    name: "鬼打墙",
+    domain: "鬼域回廊",
+    desc: "扭曲短距离路径，困住鬼或绕开鬼域扩张，强化撤离与诱饵。",
+    reviveAdd: 5,
+    ruleBonus: 8,
+    balanceReq: 22,
+    special: "撤离+20%，可抵消无限循环一次判定。"
+  },
+  "鬼拍肩·阳火锁肩": {
+    name: "鬼拍肩",
+    domain: "阴拍灭灯",
+    desc: "拍肩灭阳火，反向锁定鬼的灵异坐标，强化平衡与反噬。",
+    reviveAdd: 8,
+    ruleBonus: 6,
+    balanceReq: 29,
+    special: "以鬼制鬼+18%，被鬼拍肩类规律选中时免疫一次即死。"
+  },
+  "鬼橱·阴灶封物": {
+    name: "鬼橱",
+    domain: "旧木阴橱",
+    desc: "老式木橱隔板天然含金漆残片，可临时藏匿灵异物品与纸人。",
+    reviveAdd: 4,
+    ruleBonus: 7,
+    balanceReq: 18,
+    special: "物品栏上限+4，黄金容器封锁+15%，压制鬼复苏更稳。"
+  }
+};
+
+const ENEMY_GHOST_ABILITIES = [
+  "鬼域扩张", "规则抹除", "镜像同步", "无脸置换", "影子剥离",
+  "无限循环", "声音锁定", "黄金侵蚀", "纸钱买命", "锁链拖行",
+  "门槛触发", "视线剥夺", "灵异叠加", "现实覆盖", "旧账反噬"
+];// =========================================================
+// 段4：100个场景 + 100只鬼（固定触发条件与杀人规律）
+// =========================================================
+const LOCATIONS_100 = [
+  "街区入口", "大昌市老城区", "第七中学旧教学楼", "市立第三医院停尸间", "安康精神病院",
+  "老式筒子楼403", "午夜公交末班车", "废弃地铁站台", "殡仪馆火化间", "城郊乱葬岗",
+  "红木家具旧货市场", "鬼邮局分拣室", "荒废戏台后台", "老照相馆暗房", "水井巷公共厕所",
+  "黄金当铺暗室", "黑市地下管道", "和平电影院3号厅", "老旧百货大楼", "电梯公寓14层",
+  "纸扎铺后巷", "祠堂牌位阁楼", "江边渡口旧船", "废弃儿童福利院", "养老院特护病房",
+  "网吧包间走廊", "大学图书馆闭馆区", "地下停车场B3", "烂尾楼顶层", "出租屋隔断间",
+  "老旧澡堂池子", "麻将馆后门", "婚纱摄影棚", "废弃纺织厂车间", "冷链物流仓库",
+  "殡葬用品批发街", "老茶馆雅间", "城中村麻将巷", "午夜便利店", "烧烤摊后巷",
+  "理发店镜台", "老澡堂锅炉房", "裁缝铺试衣间", "旧钟表店柜台", "古董钟楼内部",
+  "防空洞深处", "水泥管堆放场", "烂尾医院X光室", "老式电影院放映室", "地下拳场铁笼",
+  "废弃小学音乐教室", "生物标本室", "校园旧锅炉房", "宿舍楼水房", "后山防空洞入口",
+  "医院电梯井", "救护车废弃车厢", "太平间走廊尽头", "血库冷藏室", "住院部楼梯拐角",
+  "鬼域边缘灰雾带", "镜面公寓走廊", "无脸美容院", "影子剧场", "循环回廊楼梯",
+  "声音封锁播音室", "黄金侵蚀矿洞", "纸钱冥银行", "锁链地下牢", "旧账祠堂密室",
+  "源头古井底", "民国老宅花轿房", "水鬼水库堤坝", "荒村义庄", "鬼婴育婴室",
+  "哭坟坡野坟林", "无头骑士旧道", "黑发缠绕美发店", "苍白抓取标本馆", "木偶戏班库房",
+  "血字涂鸦墙巷", "鬼敲门单元门", "湿泥脚印小巷", "鬼压床集体宿舍", "鬼打墙地下通道",
+  "鬼拍肩夜班车间", "鬼算盘旧当铺", "鬼摇铃殡仪馆", "鬼火沼气池", "鬼绳吊桥",
+  "棺材铺后堂", "柴刀屠案旧屋", "报纸印刷车间", "鬼戏台正厅", "鬼邮局死信室",
+  "第五层暗域裂隙", "旧账结算法坛", "杨间鬼眼投影区", "成神祭坛遗址", "无我未来观测台"
+];
+
+const GHOSTS_100 = [
+  {id:1,name:"敲门鬼",trigger:"听见三长两短敲门声后开门或应答",law:"不能应声、不能开门，需以黄金封门缝",abilities:["声音锁定","门槛触发"],weak:"门缝黄金条隔绝"},
+  {id:2,name:"无头鬼影",trigger:"低头看见没有影子的地面并踩中黑影",law:"不能踩影，需借光或鬼影压制",abilities:["影子剥离","鬼域扩张"],weak:"无头鬼影/鬼手压制"},
+  {id:3,name:"饿死鬼",trigger:"在饥饿状态闻到尸饭香",law:"不可进食、不可吞咽口水，需黄金容器封口",abilities:["灵异叠加","现实覆盖"],weak:"黄金容器+压制剂"},
+  {id:4,name:"哭坟鬼",trigger:"听见坟边女人哭声并回头",law:"不可回头、不可搭话，需红绳系腕撤离",abilities:["声音锁定","无限循环"],weak:"红绳+鬼哭干扰"},
+  {id:5,name:"鬼婴",trigger:"听到婴儿啼哭并靠近摇篮",law:"不可抱婴、不可掀布，需纸人替位",abilities:["无脸置换","纸钱买命"],weak:"纸人+黄金隔绝"},
+  {id:6,name:"镜中鬼",trigger:"午夜对镜梳头或眨眼",law:"不可直视镜面超过三秒，需黑布遮镜",abilities:["镜像同步","无脸置换"],weak:"鬼镜反制/黄金布"},
+  {id:7,name:"报纸鬼",trigger:"阅读旧报纸上自己的讣告",law:"不可翻看背面，需撕角以黄金夹封印",abilities:["规则抹除","现实覆盖"],weak:"鬼报纸/柴刀斩连接"},
+  {id:8,name:"水鬼",trigger:"在死水边看见倒影招手",law:"不可下水、不可应声，需红绳拖离",abilities:["锁链拖行","鬼域扩张"],weak:"鬼手抓离+红绳"},
+  {id:9,name:"绳鬼",trigger:"抬头看见悬挂绳套并数结",law:"不可数数、不可垫脚，需柴刀断绳",abilities:["锁链拖行","无限循环"],weak:"柴刀/鬼绳反制"},
+  {id:10,name:"绣花鞋鬼",trigger:"半夜看见床边多出一双红鞋",law:"不可穿鞋、不可背对床沿",abilities:["门槛触发","影子剥离"],weak:"黄金粉撒门槛"},
+  {id:11,name:"柴刀鬼",trigger:"听见磨刀声并递出脖颈",law:"不可弯腰、不可递物，需鬼木偶替身",abilities:["现实覆盖","灵异叠加"],weak:"木偶替死+无头鬼影"},
+  {id:12,name:"邮差鬼",trigger:"签收写着亡者名字的挂号信",law:"不可签真名，需用代号或烧纸退回",abilities:["纸钱买命","规则抹除"],weak:"鬼邮局追踪/鬼算盘"},
+  {id:13,name:"戏子鬼",trigger:"在空戏台前鼓掌或接唱",law:"不可鼓掌、不可接词，需闭耳撤离",abilities:["声音锁定","无限循环"],weak:"鬼戏台替角"},
+  {id:14,name:"纸人鬼",trigger:"纸扎人眼珠转向你并微笑",law:"不可对视、不可点火，需红绳捆纸人",abilities:["无脸置换","纸钱买命"],weak:"红绳+赵半仙纸人反制"},
+  {id:15,name:"算盘鬼",trigger:"听见算盘声并被问欠多少阴债",law:"不可报数、不可赖账，需铜钱结清",abilities:["纸钱买命","黄金侵蚀"],weak:"铜钱还账+鬼算盘"},
+  {id:16,name:"摇铃鬼",trigger:"听见铜铃由远及近并停步",law:"不可停步、不可循声，需以铃声祸水东引",abilities:["声音锁定","锁链拖行"],weak:"鬼摇铃反向引诱"},
+  {id:17,name:"火场鬼",trigger:"看见青绿鬼火并感到温暖",law:"不可取暖、不可扑火，需黄金隔热",abilities:["鬼域扩张","现实覆盖"],weak:"鬼火对冲+黄金容器"},
+  {id:18,name:"血脸鬼",trigger:"看见墙面渗血人脸并擦除",law:"不可擦拭、不可尖叫，需鬼脸替戴",abilities:["无脸置换","影子剥离"],weak:"鬼脸反制/柴刀"},
+  {id:19,name:"脚印鬼",trigger:"在湿泥地看见多出的第四行脚印",law:"不可顺着脚印走，需倒走或鬼打墙",abilities:["影子剥离","无限循环"],weak:"鬼脚印追踪+鬼打墙"},
+  {id:20,name:"压床鬼",trigger:"仰卧入睡后听见耳边呼吸",law:"不可睁眼、不可挣扎，需侧卧含平安符",abilities:["灵异叠加","规则抹除"],weak:"平安符+鬼压床对冲"},
+  {id:21,name:"回廊鬼",trigger:"在楼梯间连续三次看见同一层标志",law:"不可继续上楼，需撒纸钱破循环",abilities:["无限循环","鬼域扩张"],weak:"鬼打墙/纸钱破局"},
+  {id:22,name:"拍肩鬼",trigger:"背后被拍三下肩膀且左肩发冷",law:"不可右转回头，需咬破指尖/鬼手抓回",abilities:["影子剥离","锁链拖行"],weak:"鬼拍肩反锁"},
+  {id:23,name:"橱柜鬼",trigger:"打开旧木橱闻到樟脑混尸臭",law:"不可关橱门、不可取物，需黄金贴缝",abilities:["门槛触发","黄金侵蚀"],weak:"鬼橱封物+黄金条"},
+  {id:24,name:"涂鸦鬼",trigger:"在墙上看见自己死状的粉笔字",law:"不可涂改、不可拍照，需红布遮盖",abilities:["规则抹除","纸钱买命"],weak:"鬼涂鸦反向改写"},
+  {id:25,name:"木偶鬼",trigger:"看见缺眼木偶正盯着你眨单眼",law:"不可修补、不可带走，需断其红线",abilities:["无脸置换","锁链拖行"],weak:"鬼木偶替身"},
+  {id:26,name:"标本鬼",trigger:"在玻璃柜看见会呼吸的人体标本",law:"不可敲玻璃、不可呼吸过重",abilities:["黄金侵蚀","声音锁定"],weak:"黄金容器隔离"},
+  {id:27,name:"电梯井鬼",trigger:"电梯停在不存在楼层并自动开门",law:"不可迈出、不可按关门，需背对站角落",abilities:["无限循环","门槛触发"],weak:"鬼绳固定+红绳"},
+  {id:28,name:"停尸柜鬼",trigger:"停尸柜自行弹开并冒白气",law:"不可数尸体、不可盖白布，需贴符撤离",abilities:["影子剥离","灵异叠加"],weak:"平安符+黄金抽屉"},
+  {id:29,name:"血浆鬼",trigger:"血库冷藏袋上浮现你的名字",law:"不可输血、不可直视血袋",abilities:["纸钱买命","现实覆盖"],weak:"鬼血反向封灵"},
+  {id:30,name:"楼梯鬼",trigger:"住院部楼梯多出一级台阶",law:"不可踩空、不可数台阶，需倒退撤离",abilities:["无限循环","门槛触发"],weak:"鬼脚印辨位"},
+  {id:31,name:"夜班公交鬼",trigger:"末班车在无站牌处停靠并开门",law:"不可上车、不可看司机后视镜",abilities:["鬼域扩张","锁链拖行"],weak:"鬼摇铃诱离"},
+  {id:32,name:"地铁站台鬼",trigger:"隧道吹出带纸灰味的冷风",law:"不可站黄线内、不可追末班灯",abilities:["影子剥离","声音锁定"],weak:"黄金栏杆隔绝"},
+  {id:33,name:"火化间鬼",trigger:"焚化炉自行点火并传出敲炉声",law:"不可开炉、不可应声，需红绳绕炉",abilities:["鬼域扩张","灵异叠加"],weak:"鬼火隔绝+柴刀"},
+  {id:34,name:"乱葬岗鬼",trigger:"踩到无碑坟土且脚踝发凉",law:"不可拔脚狂奔，需撒铜钱倒退",abilities:["锁链拖行","纸钱买命"],weak:"铜钱+鬼算盘"},
+  {id:35,name:"旧货市场鬼",trigger:"买下无主老座钟后指针逆转",law:"不可上发条、不可听报时",abilities:["无限循环","规则抹除"],weak:"黄金封钟+鬼绳"},
+  {id:36,name:"分拣室鬼",trigger:"分拣死信时看见寄往自己家的信",law:"不可拆封、不可改地址",abilities:["纸钱买命","规则抹除"],weak:"鬼邮局截留"},
+  {id:37,name:"后台戏鬼",trigger:"化妆镜里戏服自行穿上并转头",law:"不可穿戏服、不可照半面镜",abilities:["无脸置换","声音锁定"],weak:"鬼戏台替身"},
+  {id:38,name:"暗房鬼",trigger:"显影液中浮出未拍过的遗照",law:"不可用红光长时间照眼、不可撕照片",abilities:["镜像同步","影子剥离"],weak:"鬼镜反射+黄金夹"},
+  {id:39,name:"公厕鬼",trigger:"最里面隔间传出滴水与借纸声",law:"不可递纸、不可低头看门缝",abilities:["门槛触发","锁链拖行"],weak:"红绳系门+鬼敲门试探"},
+  {id:40,name:"当铺鬼",trigger:"柜台后递出你死当的器官/影子",law:"不可赎回、不可签字",abilities:["纸钱买命","黄金侵蚀"],weak:"黄金赎买+鬼算盘"},
+  {id:41,name:"管道鬼",trigger:"下水道传出婴儿爬行与金属刮擦",law:"不可探头看井盖、不可听回声",abilities:["声音锁定","鬼域扩张"],weak:"黄金井盖封锁"},
+  {id:42,name:"3号厅鬼",trigger:"电影散场后银幕仍在播放你的座位",law:"不可回头找座位、不可捡爆米花",abilities:["镜像同步","无限循环"],weak:"鬼镜破放映"},
+  {id:43,name:"百货鬼",trigger:"试衣间帘子后多出一双苍白手",law:"不可掀帘、不可试穿旧衣",abilities:["无脸置换","门槛触发"],weak:"黄金衣架隔断"},
+  {id:44,name:"14层鬼",trigger:"电梯在14层停下但按钮无14",law:"不可出电梯、不可数楼层",abilities:["无限循环","鬼域扩张"],weak:"鬼打墙改道"},
+  {id:45,name:"扎纸铺鬼",trigger:"纸扎童子自行转头并递出黄纸",law:"不可接黄纸、不可烧真钞",abilities:["纸钱买命","无脸置换"],weak:"红绳捆纸+鬼木偶"},
+  {id:46,name:"牌位阁鬼",trigger:"祠堂牌位多出一块无名木牌",law:"不可上香、不可念出木牌字",abilities:["旧账反噬","纸钱买命"],weak:"鬼算盘清算"},
+  {id:47,name:"渡口鬼",trigger:"雾中渡船靠岸并喊你名字上船",law:"不可答应、不可登船",abilities:["声音锁定","锁链拖行"],weak:"红绳系桩+鬼摇铃"},
+  {id:48,name:"福利院鬼",trigger:"空荡活动室传出集体拍手歌",law:"不可拍手附和、不可捡玩具",abilities:["无限循环","声音锁定"],weak:"鬼哭干扰/纸人"},
+  {id:49,name:"特护病房鬼",trigger:"无人病房监护仪显示你的心率",law:"不可拔管、不可躺病床",abilities:["现实覆盖","灵异叠加"],weak:"急救包+黄金床栏"},
+  {id:50,name:"网吧走廊鬼",trigger:"包间屏幕全黑却映出身后黑影",law:"不可看屏幕反光、不可回头",abilities:["影子剥离","镜像同步"],weak:"鬼影子潜行"},
+  {id:51,name:"闭馆区鬼",trigger:"书架自行倒下一本无字书",law:"不可捡书、不可默读",abilities:["规则抹除","门槛触发"],weak:"鬼报纸改写"},
+  {id:52,name:"B3车库鬼",trigger:"地下三层出现不存在的车位编号",law:"不可停车、不可开雨刷",abilities:["影子剥离","无限循环"],weak:"黄金车位锁"},
+  {id:53,name:"烂尾楼鬼",trigger:"未封顶楼传来砌砖声",law:"不可抬头、不可量距离",abilities:["现实覆盖","鬼域扩张"],weak:"撤离+鬼打墙"},
+  {id:54,name:"隔断间鬼",trigger:"隔壁敲墙三下后门缝塞进头发",law:"不可捡头发、不可敲回去",abilities:["门槛触发","锁链拖行"],weak:"鬼发缠绕反制"},
+  {id:55,name:"澡堂鬼",trigger:"雾气里多出一个不冲水的背影",law:"不可拍肩、不可关水龙头",abilities:["影子剥离","无脸置换"],weak:"鬼拍肩反制"},
+  {id:56,name:"麻将馆鬼",trigger:"空桌自动洗牌并喊三缺一",law:"不可摸牌、不可坐东南角",abilities:["纸钱买命","无限循环"],weak:"鬼算盘赌命"},
+  {id:57,name:"婚纱棚鬼",trigger:"样片新娘的脸变成你的熟人",law:"不可认脸、不可掀头纱",abilities:["无脸置换","镜像同步"],weak:"鬼脸/鬼镜"},
+  {id:58,name:"纺织厂鬼",trigger:"停转的纺机自行吐出一缕黑发",law:"不可扯断发丝、不可靠近滚筒",abilities:["锁链拖行","声音锁定"],weak:"鬼发反缠+柴刀"},
+  {id:59,name:"冷库鬼",trigger:"冷冻柜上结霜拼出“放我出去”",law:"不可哈气化霜、不可拉门",abilities:["黄金侵蚀","规则抹除"],weak:"黄金封条+鬼手"},
+  {id:60,name:"批发街鬼",trigger:"纸钱堆里混进印有你照片的冥币",law:"不可花出该冥币、不可销毁",abilities:["纸钱买命","旧账反噬"],weak:"鬼算盘销账"},
+  {id:61,name:"老茶馆鬼",trigger:"盖碗茶自行揭开并冒三缕阴气",law:"不可喝茶、不可吹气",abilities:["灵异叠加","声音锁定"],weak:"黄金茶盖隔绝"},
+  {id:62,name:"城中村鬼",trigger:"窄巷尽头出现与自己一模一样背影",law:"不可追赶、不可喊名",abilities:["无脸置换","镜像同步"],weak:"鬼镜辨伪"},
+  {id:63,name:"便利店鬼",trigger:"收银机自动打印买命小票",law:"不可接小票、不可扫码",abilities:["纸钱买命","规则抹除"],weak:"铜钱结账"},
+  {id:64,name:"烧烤巷鬼",trigger:"炭火无烟却飘出焦肉味",law:"不可闻味、不可翻烤串",abilities:["鬼域扩张","现实覆盖"],weak:"鬼火反烧"},
+  {id:65,name:"理发店鬼",trigger:"镜中理发师剪下你的影子头发",law:"不可闭眼、不可答发型要求",abilities:["影子剥离","镜像同步"],weak:"鬼发/鬼镜"},
+  {id:66,name:"锅炉房鬼",trigger:"熄火锅炉自行升温并传出叹息",law:"不可拧阀门、不可贴近铁门",abilities:["鬼域扩张","灵异叠加"],weak:"鬼火牵引+黄金"},
+  {id:67,name:"试衣间鬼",trigger:"帘外递进一件没有标签的寿衣",law:"不可试穿、不可问价",abilities:["无脸置换","门槛触发"],weak:"红绳结扣"},
+  {id:68,name:"钟表店鬼",trigger:"所有钟表同时指向你的出生时间",law:"不可校准、不可听滴答",abilities:["无限循环","声音锁定"],weak:"鬼摇铃乱时"},
+  {id:69,name:"钟楼鬼",trigger:"午夜钟声多敲一下",law:"不可数钟声、不可登顶",abilities:["无限循环","鬼域扩张"],weak:"黄金钟锤封锁"},
+  {id:70,name:"防空洞鬼",trigger:"洞壁抓痕渗出黑水并指向出口",law:"不可顺抓痕跑、不可回头",abilities:["影子剥离","无限循环"],weak:"鬼脚印倒行"},
+  {id:71,name:"水泥管鬼",trigger:"水泥管里传出滚动弹珠声",law:"不可探头、不可踢管口",abilities:["声音锁定","锁链拖行"],weak:"鬼绳封管"},
+  {id:72,name:"X光室鬼",trigger:"未通电X光机显出你体内多出的人影",law:"不可再拍片、不可站铅门后",abilities:["镜像同步","灵异叠加"],weak:"黄金铅衣隔绝"},
+  {id:73,name:"放映室鬼",trigger:"胶片自行倒放并出现空座位",law:"不可剪胶片、不可开观察窗",abilities:["无限循环","镜像同步"],weak:"鬼戏台截片"},
+  {id:74,name:"铁笼鬼",trigger:"拳场铁笼无人却自锁并渗血",law:"不可抓笼柱、不可数回合",abilities:["锁链拖行","现实覆盖"],weak:"柴刀断锁+鬼手"},
+  {id:75,name:"音乐室鬼",trigger:"破钢琴自动弹奏送葬曲",law:"不可按停琴键、不可唱歌词",abilities:["声音锁定","鬼域扩张"],weak:"鬼哭变调对冲"},
+  {id:76,name:"标本室鬼",trigger:"泡在福尔马林里的眼球转向门口",law:"不可开瓶、不可对视超过一息",abilities:["无脸置换","黄金侵蚀"],weak:"黄金夹取"},
+  {id:77,name:"水房鬼",trigger:"水龙头流出缠着黑发的温水",law:"不可洗手、不可看排水口",abilities:["锁链拖行","影子剥离"],weak:"鬼手堵口+红绳"},
+  {id:78,name:"后山鬼",trigger:"防空洞口野草自行分开如迎客",law:"不可走正中间、不可摘野花",abilities:["门槛触发","鬼域扩张"],weak:"纸钱引偏"},
+  {id:79,name:"电梯井鬼二型",trigger:"钢缆摩擦声变成女人低语",law:"不可仰头看轿厢顶、不可按警铃",abilities:["声音锁定","无限循环"],weak:"鬼绳固定轿厢"},
+  {id:80,name:"急救车鬼",trigger:"废弃车厢氧气瓶自己打开并起雾",law:"不可关门、不可戴氧气罩",abilities:["现实覆盖","灵异叠加"],weak:"急救包+黄金封闭"},
+  {id:81,name:"太平间鬼",trigger:"白布下脚尖自行转向朝你",law:"不可掀布、不可数脚趾",abilities:["影子剥离","门槛触发"],weak:"黄金尸袋封存"},
+  {id:82,name:"血库鬼",trigger:"冷藏抽屉自动弹开滴血成字",law:"不可触碰血滴、不可念名字",abilities:["纸钱买命","旧账反噬"],weak:"鬼血反向回收"},
+  {id:83,name:"灰雾鬼",trigger:"鬼域边缘灰雾中出现熟人求救",law:"不可回应、不可冲入灰雾",abilities:["鬼域扩张","无脸置换"],weak:"鬼眼强看破幻"},
+  {id:84,name:"镜面公寓鬼",trigger:"所有窗户同时映出相反动作",law:"不可做大幅动作、不可破窗",abilities:["镜像同步","影子剥离"],weak:"鬼镜同步反制"},
+  {id:85,name:"无脸美容鬼",trigger:"美容床上有正在揭面膜的无脸人",law:"不可看其真容、不可躺下",abilities:["无脸置换","规则抹除"],weak:"鬼脸替戴"},
+  {id:86,name:"影子剧场鬼",trigger:"墙上皮影自行演你的死法",law:"不可看结局、不可拍手",abilities:["影子剥离","无限循环"],weak:"鬼影子潜藏"},
+  {id:87,name:"循环楼梯鬼",trigger:"每下一层都回到同一扇血手印门",law:"不可推门、不可往下狂奔",abilities:["无限循环","门槛触发"],weak:"鬼打墙改道"},
+  {id:88,name:"播音室鬼",trigger:"广播念出你小学时的绰号",law:"不可应声、不可调频",abilities:["声音锁定","规则抹除"],weak:"鬼哭干扰电台"},
+  {id:89,name:"黄金矿洞鬼",trigger:"金矿脉出现黑色裂纹吞食金光",law:"不可依赖黄金贴脸、不可深入",abilities:["黄金侵蚀","鬼域扩张"],weak:"柴刀劈裂+鬼火"},
+  {id:90,name:"冥银行鬼",trigger:"柜员递出天地银行巨额存单",law:"不可接单、不可按手印",abilities:["纸钱买命","旧账反噬"],weak:"铜钱+鬼算盘抵账"},
+  {id:91,name:"锁链牢鬼",trigger:"脚下铁链自行收紧并拖向暗门",law:"不可挣扎乱跑，需断链或替身",abilities:["锁链拖行","现实覆盖"],weak:"柴刀断链/鬼绳"},
+  {id:92,name:"旧账密室鬼",trigger:"密室账本自行翻到杨间旧账页",law:"不可撕页、不可签担保",abilities:["旧账反噬","规则抹除"],weak:"鬼邮局/鬼算盘清账"},
+  {id:93,name:"古井源头鬼",trigger:"井底倒映出无你的世界",law:"不可探头过深、不可丢入黄金",abilities:["规则抹除","现实覆盖"],weak:"鬼眼+棺材钉压制"},
+  {id:94,name:"花轿鬼",trigger:"民国花轿帘动并递出红盖头",law:"不可接盖头、不可掀轿帘",abilities:["无脸置换","纸钱买命"],weak:"红绳结轿+纸人"},
+  {id:95,name:"水库堤鬼",trigger:"水面浮出湿透的黄色符纸",law:"不可捞符、不可沿堤直走",abilities:["锁链拖行","鬼域扩张"],weak:"鬼手抓离+红绳"},
+  {id:96,name:"义庄鬼",trigger:"义庄棺盖移位并传出指甲抓木",law:"不可压棺、不可点白烛",abilities:["灵异叠加","黄金侵蚀"],weak:"棺材钉镇棺"},
+  {id:97,name:"育婴室鬼",trigger:"空摇篮自行摇晃并出现双份哭声",law:"不可数摇篮、不可抱空被",abilities:["无脸置换","声音锁定"],weak:"鬼哭反制+纸人"},
+  {id:98,name:"野坟林鬼",trigger:"坟头纸幡无风自动指你后脑",law:"不可拔幡、不可背对坟头",abilities:["纸钱买命","影子剥离"],weak:"撒铜钱倒退"},
+  {id:99,name:"暗域裂隙鬼",trigger:"第五层裂隙中伸出多只重叠鬼手",law:"不可单靠肉身抵挡，必须鬼域/黄金",abilities:["鬼域扩张","灵异叠加","规则抹除"],weak:"棺材钉+无头鬼影+黄金"},
+  {id:100,name:"源头旧账终鬼",trigger:"旧账结算时出现杨间与你的因果投影",law:"选择决定世界线：助杨间成神/代其成神/毁神位",abilities:["旧账反噬","现实覆盖","规则抹除","黄金侵蚀"],weak:"综合平衡与最终抉择"}
+];// =========================================================
+// 段5：状态管理、角色创建、组合修正
+// =========================================================
+let state = {
+  created: false,
+  gen: 1,
+  name: "杨间",
+  title: "鬼眼",
+  gender: "男",
+  age: 18,
+  look: "左手缠黑布",
+  habit: "进门先看门缝",
+  room: "",
+  nick: "",
+  era: "复苏初期",
+  origin: "普通学生",
+  ghostKey: "鬼眼·看破规律",
+  rank: "普通人",
+  turn: 0,
+  captured: 0,
+  stamina: 85,
+  maxStamina: 100,
+  rule: 40,
+  balance: 10,
+  gold: 15,
+  revive: 5,
+  cash: 800,
+  vaultGold: 0,
+  loan: 0,
+  containers: 0,
+  paperMen: 0,
+  redRopes: 0,
+  copperCoins: 0,
+  talismans: 0,
+  suppressants: 0,
+  firstAid: 0,
+  credit: 10,
+  currentLocIndex: 0,
+  currentScene: null,
+  encounter: null,
+  exposure: null,
+  notes: [],
+  bestiary: {},
+  metGhosts: 0,
+  alive: true,
+  deathCount: 0,
+  afterlifeInsight: 1,
+  lastDeath: null,
+  logs: [],
+  // 世界线 / 杨间成神系统
+  world: {
+    yangJianDivinity: 30,   // 神性/成神进度
+    yangJianHumanity: 55,   // 人性保留
+    oldAccounts: 10,        // 旧账清理度
+    kingOrgThreat: 25,      // 国王组织/源头威胁
+    godOutcome: "未定",     // 成神/半神/未成神/陨落
+    playerInfluence: 0
+  }
+};
+
+// 初始化本命鬼下拉框
+function initGhostSelect() {
+  const sel = document.getElementById("inpGhost");
+  sel.innerHTML = "";
+  Object.keys(MY_GHOSTS).forEach(k => {
+    const opt = document.createElement("option");
+    opt.value = k;
+    opt.textContent = k + " — " + MY_GHOSTS[k].desc;
+    sel.appendChild(opt);
+  });
+}
+
+function updateComboPreview() {
+  const era = document.getElementById("inpEra").value;
+  const origin = document.getElementById("inpOrigin").value;
+  const ghostKey = document.getElementById("inpGhost").value;
+  const o = ORIGINS_DATA[origin];
+  const g = MY_GHOSTS[ghostKey];
+  const e = ERAS_DATA[era];
+  const preview = document.getElementById("comboPreview");
+  preview.innerHTML = `
+    <div><strong>当前组合：</strong>${origin} · ${era} · 本命【${g.name}·${g.domain}】</div>
+    <div style="margin-top:4px;"><strong>开局修正：</strong>现金 ${o.cash}元 | 黄金 ${o.gold}克 | 体力 ${o.stamina + (g.name==='鬼手'?0:0)} | 规则理解 ${o.rule + e.ruleBonus + Math.floor(g.ruleBonus/2)} | 平衡 ${o.balance} | 鬼复苏 ${o.revive + Math.floor(g.reviveAdd/2)}</div>
+    <div style="margin-top:4px;"><strong>出身特质：</strong>${o.trait}</div>
+    <div style="margin-top:4px;"><strong>鬼能力特性：</strong>${g.special}</div>
+    <div style="margin-top:4px;"><strong>年代世界线：</strong>${e.desc} ${e.yangJianStage}</div>
+  `;
+}
+
+function enterSandbox() {
+  const name = document.getElementById("inpName").value.trim() || "无名者";
+  const title = document.getElementById("inpTitle").value.trim() || "无代号";
+  const gender = document.getElementById("inpGender").value;
+  const age = parseInt(document.getElementById("inpAge").value) || 18;
+  const era = document.getElementById("inpEra").value;
+  const origin = document.getElementById("inpOrigin").value;
+  const ghostKey = document.getElementById("inpGhost").value;
+  const look = document.getElementById("inpLook").value.trim() || "无显著特征";
+  const habit = document.getElementById("inpHabit").value.trim() || "无特殊习惯";
+  const room = document.getElementById("inpRoom").value.trim();
+  const nick = document.getElementById("inpNick").value.trim() || name;
+
+  const o = ORIGINS_DATA[origin];
+  const g = MY_GHOSTS[ghostKey];
+  const e = ERAS_DATA[era];
+
+  state = {
+    created: true,
+    gen: 1,
+    name, title, gender, age, look, habit, room, nick, era, origin, ghostKey,
+    rank: "普通人",
+    turn: 0,
+    captured: 0,
+    stamina: Math.min(100, o.stamina),
+    maxStamina: 100,
+    rule: Math.max(10, o.rule + e.ruleBonus + Math.floor(g.ruleBonus / 2)),
+    balance: o.balance,
+    gold: o.gold,
+    revive: Math.min(60, o.revive + Math.floor(g.reviveAdd / 2)),
+    cash: o.cash,
+    vaultGold: 0,
+    loan: 0,
+    containers: o.items["容器"] || 0,
+    paperMen: o.items["纸人"] || 0,
+    redRopes: o.items["红绳"] || 0,
+    copperCoins: o.items["铜钱"] || 0,
+    talismans: o.items["平安符"] || 0,
+    suppressants: o.items["压制剂"] || 0,
+    firstAid: o.items["急救包"] || 0,
+    credit: o.credit,
+    currentLocIndex: 0,
+    currentScene: null,
+    encounter: null,
+    exposure: null,
+    notes: [],
+    bestiary: {},
+    metGhosts: 0,
+    alive: true,
+    deathCount: state.deathCount || 0,
+    afterlifeInsight: state.afterlifeInsight || 1,
+    lastDeath: null,
+    logs: [],
+    world: {
+      yangJianDivinity: era === "复苏初期" ? 25 : (era === "复苏高峰" ? 50 : 75),
+      yangJianHumanity: 55,
+      oldAccounts: era === "复苏初期" ? 8 : (era === "复苏高峰" ? 20 : 35),
+      kingOrgThreat: era === "复苏初期" ? 20 : (era === "复苏高峰" ? 45 : 60),
+      godOutcome: "未定",
+      playerInfluence: 0
     }
   };
 
-  function $(id) {
-    return document.getElementById(id);
+  if (o.items["黄金容器"]) state.containers += 1;
+  if (o.items["规则残页"]) {
+    state.notes.push("规则残页：鬼的杀人规律一定绑定固定动作或感知，切忌在暴露时盲目硬拼。");
   }
 
-  function clamp(n, a, b) {
-    return Math.max(a, Math.min(b, n));
+  document.getElementById("createScreen").classList.add("hidden");
+  document.getElementById("mainLayout").classList.remove("hidden");
+
+  initLocationSelect();
+  addLog(`【开局】${name}（代号：${title}）踏入${era}，出身【${origin}】，本命【${g.name}·${g.domain}】。`);
+  addLog(`【世界线】当前杨间状态：${e.yangJianStage}。神性初值：${state.world.yangJianDivinity}。`);
+  renderAll();
+  enterLocation(0);
+}
+
+function resetGame() {
+  if (!confirm("确定重新开始？当前进度会保留死后洞察与图鉴成就。")) return;
+  document.getElementById("mainLayout").classList.add("hidden");
+  document.getElementById("createScreen").classList.remove("hidden");
+  updateComboPreview();
+}// =========================================================
+// 段6：渲染、地点选择、探索、潜伏思考与暴露判定
+// =========================================================
+function initLocationSelect() {
+  const sel = document.getElementById("selLocation");
+  sel.innerHTML = "";
+  LOCATIONS_100.forEach((loc, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = `${idx + 1}. ${loc}`;
+    sel.appendChild(opt);
+  });
+}
+
+function addLog(text) {
+  const t = state.turn;
+  state.logs.unshift(`[回合${t}] ${text}`);
+  if (state.logs.length > 60) state.logs.pop();
+}
+
+function getGhostPoolForLoc(locIdx) {
+  // 每个地点映射对应鬼，100场景对应100鬼，形成组合探索
+  return GHOSTS_100[locIdx % GHOSTS_100.length];
+}
+
+function enterLocation(idx) {
+  if (!state.alive) return;
+  state.currentLocIndex = idx;
+  state.encounter = null;
+  state.exposure = null;
+  const locName = LOCATIONS_100[idx];
+  const era = ERAS_DATA[state.era];
+  state.currentScene = {
+    idx,
+    name: locName,
+    text: `你抵达【${locName}】。四周空气带着潮湿与纸灰味，灵异感知度：${Math.round(era.ghostPower * 100)}%。先在现场调查，再触发遭遇。`,
+    investigated: false,
+    clues: []
+  };
+  document.getElementById("selLocation").value = idx;
+  addLog(`前往地点：${locName}。`);
+  renderAll();
+}
+
+function exploreSelected() {
+  if (!state.alive) return;
+  const idx = parseInt(document.getElementById("selLocation").value) || 0;
+  enterLocation(idx);
+}
+
+function randomExplore() {
+  if (!state.alive) return;
+  const idx = Math.floor(Math.random() * LOCATIONS_100.length);
+  enterLocation(idx);
+}
+
+function restAction() {
+  if (!state.alive) return;
+  state.turn += 1;
+  state.stamina = Math.min(state.maxStamina, state.stamina + 10 + (state.origin === "上班族" ? 5 : 0));
+  state.revive = Math.min(100, state.revive + 2);
+  addLog("你短暂休整：体力+10，鬼复苏+2。");
+  if (state.revive >= 100) {
+    triggerDeath("鬼复苏达到100%，体内厉鬼彻底复苏，你变成了新的鬼。", null);
+    return;
+  }
+  renderAll();
+}
+
+function investigateScene() {
+  if (!state.alive || !state.currentScene) return;
+  if (state.currentScene.investigated) return;
+  state.currentScene.investigated = true;
+  state.stamina = Math.max(0, state.stamina - (state.origin === "快递骑手" ? 2 : 4));
+  state.rule = Math.min(100, state.rule + 2);
+
+  const ghost = getGhostPoolForLoc(state.currentScene.idx);
+  const myGhost = MY_GHOSTS[state.ghostKey];
+  const clues = [
+    `线索1：现场残留【${ghost.abilities[0]}】痕迹，触发条件疑似与「${ghost.trigger}」有关。`,
+    `线索2：规律指向——「${ghost.law}」。`
+  ];
+  if (state.rule >= 55 || state.ghostKey.includes("鬼眼") || state.ghostKey.includes("鬼报纸") || state.ghostKey.includes("鬼邮局") || state.origin === "规则学徒") {
+    clues.push(`深度洞察：此鬼可被【${ghost.weak}】克制，黄金可切断其灵异感知。`);
+    state.rule = Math.min(100, state.rule + 3);
+  }
+  state.currentScene.clues = clues;
+  addLog(`在【${state.currentScene.name}】调查完毕，获得线索。`);
+  renderAll();
+}
+
+function triggerEncounter() {
+  if (!state.alive || !state.currentScene) return;
+  if (!state.currentScene.investigated) {
+    alert("进入后先调查现场，再遭遇鬼魂（否则线索不足极易选错规律）。");
+    return;
+  }
+  const ghostTemplate = getGhostPoolForLoc(state.currentScene.idx);
+  const eraMod = ERAS_DATA[state.era].ghostPower;
+  const myGhost = MY_GHOSTS[state.ghostKey];
+
+  // 生成三条候选杀人规律（1真2假）
+  const trueLaw = ghostTemplate.law;
+  const fakeLaws = [
+    "只要屏住呼吸并闭眼即可完全无视该鬼",
+    "鬼害怕普通火焰与桃木剑，可用物理攻击消灭",
+    "必须主动大声念出经文超度它才能活命"
+  ];
+  const options = [
+    { text: trueLaw, correct: true },
+    { text: fakeLaws[0], correct: false },
+    { text: fakeLaws[1], correct: false },
+    { text: fakeLaws[2], correct: false }
+  ].sort(() => Math.random() - 0.5);
+
+  // 思考时间计算
+  let thinkTime = 6 + Math.floor(state.rule / 12);
+  if (state.ghostKey.includes("鬼眼") || state.ghostKey.includes("鬼敲门")) thinkTime += 3;
+  if (state.origin === "普通学生") thinkTime += 2;
+  if (state.origin === "规则学徒") thinkTime += 3;
+  if (state.era === "复苏高峰") thinkTime = Math.max(4, thinkTime - 1);
+
+  const abilities = [...ghostTemplate.abilities];
+  if (Math.random() < 0.35 * eraMod) {
+    const extra = ENEMY_GHOST_ABILITIES[Math.floor(Math.random() * ENEMY_GHOST_ABILITIES.length)];
+    if (!abilities.includes(extra)) abilities.push(extra);
   }
 
-  function rnd(n) {
-    return Math.floor(Math.random() * n) + 1;
+  state.encounter = {
+    ghost: { ...ghostTemplate, abilities },
+    options,
+    thinkTime,
+    thinkLeft: thinkTime,
+    chosenIndex: null,
+    resolved: false,
+    usedSkill: false
+  };
+  state.exposure = null;
+  state.metGhosts += 1;
+  state.bestiary[ghostTemplate.name] = (state.bestiary[ghostTemplate.name] || 0) + 1;
+  if (!state.notes.includes(trueLaw)) state.notes.push(`${ghostTemplate.name}：${trueLaw}`);
+
+  addLog(`遭遇【${ghostTemplate.name}】！进入潜伏思考时间（${thinkTime}秒），附带灵异能力：${abilities.join("、")}。`);
+  renderAll();
+}
+
+function chooseLaw(optIdx) {
+  if (!state.alive || !state.encounter || state.encounter.resolved) return;
+  state.encounter.chosenIndex = optIdx;
+  const opt = state.encounter.options[optIdx];
+  const ghost = state.encounter.ghost;
+
+  if (opt.correct) {
+    state.encounter.resolved = true;
+    addLog(`【洞察成功】选对【${ghost.name}】杀人规律：未触发杀人条件！`);
+    renderAll();
+  } else {
+    // 选错立刻被发现，进入额外暴露应变时间
+    let exposeTime = 3;
+    if (state.era === "复苏高峰") exposeTime = 2;
+    if (state.origin === "规则学徒") exposeTime = 4;
+    if (state.ghostKey.includes("鬼发")) exposeTime += 2;
+    if (state.ghostKey.includes("鬼戏台")) exposeTime += 2;
+
+    state.exposure = {
+      total: exposeTime,
+      left: exposeTime,
+      ghostName: ghost.name,
+      wrongOption: opt.text,
+      trueLaw: ghost.law,
+      abilities: ghost.abilities
+    };
+    addLog(`【选错规律】你误判为“${opt.text}”，立刻被【${ghost.name}】发现！进入额外暴露应变时间（${exposeTime}秒），鬼将按杀人规律出手！`);
+    renderAll();
   }
+}
 
-  var SAVE_KEY = 'guiyu_sandbox_v13';
+function useActiveGhostSkill() {
+  if (!state.alive || !state.encounter || state.encounter.usedSkill) return;
+  const g = MY_GHOSTS[state.ghostKey];
+  state.encounter.usedSkill = true;
+  const cost = Math.max(4, Math.floor(g.reviveAdd * 0.8));
+  state.revive = Math.min(100, state.revive + cost);
+  state.rule = Math.min(100, state.rule + 4);
+  addLog(`主动发动【${g.name}·${g.domain}】：${g.special}（鬼复苏+${cost}）`);
+  if (state.exposure) {
+    state.exposure.left += 2;
+    addLog(`鬼能力延缓了暴露时间2秒！`);
+  }
+  if (state.revive >= 100) {
+    triggerDeath(`过度使用【${g.name}】导致鬼复苏达到100%，当场厉鬼复苏死亡。`, state.encounter.ghost);
+    return;
+  }
+  renderAll();
+}
 
-  /* ========== 合成背景音乐 ========== */
-  var audioCtx = null;
-  var bgmNodes = [];
-  var bgmOn = false;
+function resolveEncounterAction(actionType) {
+  if (!state.alive || !state.encounter) return;
+  const ghost = state.encounter.ghost;
+  const g = MY_GHOSTS[state.ghostKey];
 
-  function toggleBGM() {
-    try {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-
-      if (!bgmOn) {
-        audioCtx.resume();
-
-        var gain = audioCtx.createGain();
-        gain.gain.value = 0.055;
-        gain.connect(audioCtx.destination);
-
-        var osc1 = audioCtx.createOscillator();
-        osc1.type = 'sine';
-        osc1.frequency.value = 55;
-
-        var osc2 = audioCtx.createOscillator();
-        osc2.type = 'triangle';
-        osc2.frequency.value = 82.4;
-
-        var lfo = audioCtx.createOscillator();
-        lfo.frequency.value = 0.12;
-
-        var lfoGain = audioCtx.createGain();
-        lfoGain.gain.value = 16;
-        lfo.connect(lfoGain);
-        lfoGain.connect(osc1.frequency);
-
-        osc1.connect(gain);
-        osc2.connect(gain);
-
-        osc1.start();
-        osc2.start();
-        lfo.start();
-
-        bgmNodes = [osc1, osc2, lfo, gain];
-        bgmOn = true;
-        $('bgmBtn').textContent = '🔇 静音';
+  // 如果还在暴露且未选对规律，必须先处理现场
+  if (state.exposure && state.exposure.left > 0) {
+    if (actionType === "gold" && (state.gold >= 5 || state.containers > 0)) {
+      const costGold = state.origin === "黄金家庭" ? 3 : 5;
+      if (state.gold >= costGold) state.gold -= costGold;
+      else if (state.containers > 0) state.containers -= 1;
+      state.exposure.left = 0;
+      state.encounter.resolved = true;
+      state.captured += 1;
+      state.world.oldAccounts += 1;
+      state.world.playerInfluence += 1;
+      addLog(`在暴露倒计时内，你用黄金切断灵异感知，强行封锁【${ghost.name}】现场！关押+1。`);
+      renderAll();
+      return;
+    }
+    if (actionType === "flee") {
+      let fleeRate = 0.55 + state.rule / 250;
+      if (state.ghostKey.includes("鬼发") || state.ghostKey.includes("鬼打墙") || state.ghostKey.includes("鬼影子") || state.ghostKey.includes("鬼火")) fleeRate += 0.22;
+      if (state.origin === "快递骑手") fleeRate += 0.12;
+      if (Math.random() < fleeRate) {
+        state.exposure.left = 0;
+        state.encounter.resolved = true;
+        state.stamina = Math.max(5, state.stamina - 15);
+        addLog(`你在暴露时间内强行撤离【${ghost.name}】现场，体力-15，保住性命。`);
+        renderAll();
+        return;
       } else {
-        bgmNodes.forEach(function(node) {
-          try {
-            node.stop();
-          } catch (e) {}
-        });
-        bgmNodes = [];
-        bgmOn = false;
-        $('bgmBtn').textContent = '🎵 音乐';
+        state.exposure.left -= 1;
+        addLog(`撤离被【${ghost.abilities[0]}】阻断！暴露时间减少1秒。`);
+        if (state.exposure.left <= 0) applyGhostKill();
+        else renderAll();
+        return;
       }
-    } catch (e) {}
-  }
-
-  /* ========== 设定集 ========== */
-  var WIKI = [
-    {
-      title: '核心铁律',
-      html:
-        '<h2>核心铁律</h2>' +
-        '<p>《神秘复苏》世界根基只有三条：</p>' +
-        '<p><b>① 鬼无法被杀死</b>：物理、火焰、爆炸、符咒、法事均无效。粉碎、烧灰、碾成肉泥，它也会重新出现。</p>' +
-        '<p><b>② 能对付鬼的只有鬼</b>：人类只能借用、驾驭、平衡、关押，不能根除。</p>' +
-        '<p><b>③ 每一只鬼都有固定触发条件和杀人规律</b>：洞察规律、不触发，是普通人活下来的唯一途径。</p>' +
-        '<p><b>黄金</b>：黄金可隔绝、关押鬼，但不伤害鬼，只切断灵异感知通路。</p>' +
-        '<p><b>代价</b>：使用鬼力会加速体内鬼复苏；完全复苏即死亡，变成新的鬼。</p>'
-    },
-    {
-      title: '思考与暴露',
-      html:
-        '<h2>思考时间与暴露</h2>' +
-        '<p>遭遇鬼后进入<b>潜伏思考时间</b>：规则理解越高，安全思考时间越长。</p>' +
-        '<p>选错杀人规律，会立刻<b>被鬼发现</b>：除反噬外，还会进入额外<b>暴露应变时间</b>。</p>' +
-        '<p>暴露时间内若仍未处理现场，鬼会直接按杀人规律出手，造成重创甚至死亡。</p>'
-    },
-    {
-      title: '我的鬼能力',
-      html:
-        '<h2>本命鬼能力</h2>' +
-        '<p><b>鬼眼</b>：看破规律，洞察/探测加成，主动可强看弱点。</p>' +
-        '<p><b>无头鬼影</b>：压制其他鬼，增强封锁与以鬼制鬼。</p>' +
-        '<p><b>鬼手</b>：灵异抓取，强化关押与容器封锁。</p>' +
-        '<p><b>鬼发</b>：缠绕拖延，强化撤离/救援/诱饵。</p>' +
-        '<p><b>鬼哭</b>：哭声干扰，强化祸水东引，削弱对面鬼。</p>'
-    },
-    {
-      title: '对面鬼能力',
-      html:
-        '<h2>对面鬼灵异能力</h2>' +
-        '<p>鬼除了杀人规律，还带有具体能力：鬼域扩张、规则抹除、镜像同步、无脸置换、影子剥离、无限循环、声音锁定、黄金侵蚀、纸钱买命、锁链拖行。</p>' +
-        '<p>这些能力会直接影响洞察、黄金封锁、平衡、撤退、救援和诱饵成功率。</p>'
-    },
-    {
-      title: 'NPC 交易',
-      html:
-        '<h2>NPC 交易系统</h2>' +
-        '<p>老陈：杂货补给、急救包、平安符。</p>' +
-        '<p>刀疤：黄金兑换、黄金容器、压制剂。</p>' +
-        '<p>林馆长：情报、旧档案、回收规则笔记。</p>' +
-        '<p>赵半仙：纸人、红绳、回收拼图。</p>' +
-        '<p>周干事：组织特供、高信誉折扣。</p>' +
-        '<p>钱庄：金库存取、贷款还款。</p>'
-    },
-    {
-      title: '年代与五层',
-      html:
-        '<h2>年代与五层</h2>' +
-        '<p>复苏初期 / 复苏高峰 / 规则常态。</p>' +
-        '<p>世界五层：街面 / 规则边缘 / 驭鬼者与组织 / 关押与暗域 / 源头与旧账。</p>'
     }
-  ];
-
-  function renderWiki() {
-    $('wikiNav').innerHTML = WIKI.map(function(w, i) {
-      return '<a class="' + (i === 0 ? 'on' : '') + '" onclick="pickWiki(' + i + ')">' + w.title + '</a>';
-    }).join('');
-    pickWiki(0);
-  }
-
-  function pickWiki(i) {
-    document.querySelectorAll('#wikiNav a').forEach(function(a, j) {
-      a.classList.toggle('on', j === i);
-    });
-    $('wikiBody').innerHTML = WIKI[i].html;
-  }
-
-  /* ========== 我的本命鬼能力 ========== */
-  var MY_GHOSTS = {
-    none: {
-      name: '尚未驾驭',
-      power: '无',
-      desc: '普通人，靠观察、黄金与道具活命。',
-      passive: ''
-    },
-    eye: {
-      name: '鬼眼',
-      power: '鬼域窥视',
-      desc: '看破灵异，洞察/探测加成；主动强看弱点或规律，但鬼复苏上升。',
-      passive: 'insight'
-    },
-    shadow: {
-      name: '无头鬼影',
-      power: '鬼影压制',
-      desc: '压制其他鬼，封锁/以鬼制鬼加成；主动压制当前鬼，降低危险。',
-      passive: 'balance'
-    },
-    hand: {
-      name: '鬼手',
-      power: '灵异抓取',
-      desc: '灵异手掌抓取关押，黄金封锁少耗金；主动强行抓鬼。',
-      passive: 'seal'
-    },
-    hair: {
-      name: '鬼发',
-      power: '鬼发缠绕',
-      desc: '黑发缠绕拖延，撤退/救援/诱饵加成；主动缠住鬼安全撤离。',
-      passive: 'escape'
-    },
-    cry: {
-      name: '鬼哭',
-      power: '灵异哭声',
-      desc: '哭声干扰鬼魂，祸水东引加成；主动让鬼短暂内斗混乱。',
-      passive: 'trick'
-    }
-  };
-
-  /* ========== 对面鬼能力池 ========== */
-  var GHOST_POWERS = [
-    {
-      name: '鬼域扩张',
-      desc: '灵异空间覆盖整栋楼，退路模糊，撤退消耗更大。',
-      effect: 'retreat_penalty'
-    },
-    {
-      name: '规则抹除',
-      desc: '触发禁忌后抹除痕迹，选错规律反噬更重。',
-      effect: 'fail_heavy'
-    },
-    {
-      name: '镜像同步',
-      desc: '复制你的动作并在镜面延迟杀人，洞察/观察更危险。',
-      effect: 'insight_penalty'
-    },
-    {
-      name: '无脸置换',
-      desc: '剥夺面孔与身份，救援与交涉变难。',
-      effect: 'rescue_penalty'
-    },
-    {
-      name: '影子剥离',
-      desc: '将影子从脚下剥离，平衡更难维持。',
-      effect: 'balance_penalty'
-    },
-    {
-      name: '无限循环',
-      desc: '走廊/电梯无限重复，持续消耗体力。',
-      effect: 'stamina_drain'
-    },
-    {
-      name: '声音锁定',
-      desc: '通过名字、电话或广播锁定目标，观察易惊动。',
-      effect: 'insight_risk'
-    },
-    {
-      name: '黄金侵蚀',
-      desc: '腐蚀容器缝隙，黄金封锁成功率下降。',
-      effect: 'gold_penalty'
-    },
-    {
-      name: '纸钱买命',
-      desc: '收下纸钱就会被标记，诱饵效果减半。',
-      effect: 'bait_penalty'
-    },
-    {
-      name: '锁链拖行',
-      desc: '锁链声锁定活人，撤退会额外掉体力。',
-      effect: 'retreat_drain'
-    }
-  ];
-
-  /* ========== 100场景 + 100鬼 ========== */
-  var locBase = [
-    '老街巷口', '第三医院', '旧教学楼', '地下黑市', '组织外勤',
-    '末班地铁', '黄金关押所', '幸福里小区', '废弃疗养院', '钟楼旧楼',
-    '纺织厂宿舍', '殡仪馆后巷', '旧火车站', '老图书馆', '地下车库',
-    '纸扎铺', '老邮局', '旧防空洞', '化工厂仓库', '老电影院',
-    '老澡堂', '夜班便利店', '居民楼天台', '河边旧渡口', '烈士陵园',
-    '老照相馆', '修车铺后院', '夜班车库', '老菜市场', '旧派出所档案室',
-    '烂尾楼', '老茶馆', '地下台球厅', '老理发店', '城隍庙旧殿',
-    '废弃游乐场', '纺织厂办公室', '旧水塔', '老宿舍楼', '旧码头仓库'
-  ];
-
-  var locIcons = [
-    '🏮', '🏥', '🏫', '🪙', '📁',
-    '🚇', '🔒', '🏢', '🏚️', '🕰️',
-    '🏭', '⚰️', '🚉', '📚', '🅿️',
-    '🕯️', '✉️', '🛡️', '🧪', '🎬',
-    '🛁', '🏪', '🏙️', '⛴️', '🪦',
-    '📷', '🔧', '🚕', '🥬', '🗄️',
-    '🏗️', '🍵', '🎱', '💈', '⛩️',
-    '🎡', '🏭', '🗼', '🏬', '📦'
-  ];
-
-  var ghostBase = [
-    '镜中人', '敲门鬼', '无脸住户', '夜班脚步声', '吊灯影',
-    '十三层电梯', '失控平衡者', '广播鬼', '末班车空座', '红衣喜鬼',
-    '传声电话鬼', '无面病人', '黑板粉笔鬼', '压金鬼', '车窗倒影',
-    '盒中鬼', '守梯人', '无头民国尸', '钟楼敲钟鬼', '走廊回头鬼',
-    '井边照影鬼', '纸扎眼鬼', '旧照片鬼', '红绳树鬼', '空屋点灯鬼',
-    '雨夜应声鬼', '菜摊砍价鬼', '天台叫名鬼', '旧渡船鬼', '陵园碑文鬼',
-    '闪光灯鬼', '地沟躺尸鬼', '夜班司机鬼', '档案铁柜鬼', '烂尾电梯鬼',
-    '残茶鬼', '错邮包鬼', '三杆球鬼', '旧剃刀鬼', '庙愿鬼',
-    '坏木马鬼', '停转机器鬼', '水塔数圈鬼', '化工厂面具鬼', '散场原位鬼',
-    '澡堂镜鬼', '供桌吃食鬼', '停尸间冷鬼', '书库点灯鬼', '车库停车鬼'
-  ];
-
-  var lawsPool = [
-    '不可回头看', '不可应答名字', '不可在镜前闭眼', '不可数台阶', '不可穿红衣',
-    '不可接无源电话', '不可按多余楼层', '不可直视脸部空白', '不可捡地上的纸钱', '不可熄灯后数脚步',
-    '不可让影子脱离脚下', '不可读黑板上的名字', '不可坐最后一个空座', '不可碰地上的红绳', '不可夜里回应呼叫铃',
-    '不可打开未登记容器', '不可擦掉粉笔字', '不可背对柜台', '不可在隧道看倒影', '不可用打火机照明',
-    '不可穿红鞋过走廊', '不可站在讲台正下方', '不可在电话说真名', '不可看倒影里的招手', '不可翻看病历名字',
-    '不可碰地上的旧锁链', '不可与无头身影对视', '不可把容器放镜子对面', '不可用体温捂热容器', '不可捡无主金币',
-    '不可独自坐夜班电梯', '不可按四楼按钮', '不可在喜乐声里转身', '不可回应广播点名', '不可在钟响时回头',
-    '不可走进熄灯房间', '不可在分拣室念收件人', '不可进入封存病房', '不可碰旧信上的邮戳', '不可沿水塔数圈',
-    '不可在化工厂摘面具', '不可在散场后坐原位', '不可用澡堂的镜子', '不可在凌晨三点照镜', '不可在天台边叫名字',
-    '不可上旧渡船', '不可在陵园读碑文', '不可连拍三张', '不可躺修车地沟', '不可跟夜班司机说话',
-    '不可在菜摊砍价', '不可翻档案室铁柜', '不可进烂尾楼电梯', '不可喝老茶馆残茶', '不可碰纸扎眼睛',
-    '不可拆错邮包', '不可连打三杆', '不可用旧剃刀', '不可在庙里许愿', '不可坐坏掉的木马',
-    '不可摸停转的机器', '不可在钟楼敲钟', '不可在床上翻身', '不可让水一直滴', '不可碰红色封条',
-    '不可在停电时点蜡', '不可回应门外的脚步声', '不可把钥匙交给陌生人', '不可看旧照片多出的人', '不可替无脸邻居开门',
-    '不可在殡仪馆回头', '不可在火车站坐末班', '不可在书库点灯', '不可在车库停车', '不可在停尸间说冷',
-    '不可踩纸钱灰', '不可在旧楼喊人', '不可在车床旁说话', '不可在木马前闭眼', '不可在庙门下过夜',
-    '不可吃供桌上的东西', '不可在井边照影', '不可在巷口叫魂', '不可在雨夜应声', '不可在空屋点灯',
-    '不可在夜里数灯', '不可在电梯看镜子', '不可在走廊回头', '不可在病房换床', '不可在教室擦黑板',
-    '不可在车站说过站', '不可在河边洗脚', '不可在树下绑红绳', '不可在旧楼拍肩', '不可在夜里听钟',
-    '不可在镜子里数人', '不可在黑市露富', '不可在组织撒谎', '不可在关押所开门', '不可在疗养院唱歌'
-  ];
-
-  var GHOSTS = {};
-  var LOCS = [];
-
-  function buildWorldData() {
-    for (var i = 0; i < 100; i++) {
-      var ghostName = ghostBase[i % ghostBase.length];
-
-      if (i >= ghostBase.length) {
-        ghostName += '·' + (Math.floor(i / ghostBase.length) + 1);
-      }
-
-      var law1 = lawsPool[i % lawsPool.length];
-      var law2 = lawsPool[(i * 7 + 11) % lawsPool.length];
-      var law3 = lawsPool[(i * 13 + 23) % lawsPool.length];
-      var gp = GHOST_POWERS[i % GHOST_POWERS.length];
-      var gid = 'g' + i;
-
-      GHOSTS[gid] = {
-        name: ghostName,
-        clues: [
-          '现场线索与「' + locBase[i % locBase.length] + '」异常痕迹有关。',
-          '与「' + law1.replace('不可', '') + '」相关的迹象反复出现。'
-        ],
-        laws: [law1, law2, law3],
-        power: gp
-      };
-
-      var locName = locBase[i % locBase.length];
-
-      if (i >= locBase.length) {
-        locName += '·' + (Math.floor(i / locBase.length) + 1);
-      }
-
-      LOCS.push({
-        id: 'l' + i,
-        name: locName,
-        icon: locIcons[i % locIcons.length],
-        risk: clamp(Math.ceil((i + 1) / 17), 1, 6),
-        tip: '规则现场',
-        ghosts: [gid, 'g' + ((i * 3 + 7) % 100)]
-      });
-    }
-  }
-
-  buildWorldData();
-
-  var ORIGINS = {
-    '普通学生': {
-      stats: [30, 10, 15, 85, 5],
-      cash: 800
-    },
-    '上班族': {
-      stats: [22, 10, 25, 75, 5],
-      cash: 1500
-    },
-    '医生护士': {
-      stats: [32, 10, 20, 75, 8],
-      cash: 1800
-    },
-    '黄金家庭': {
-      stats: [18, 12, 55, 75, 10],
-      cash: 3000
-    },
-    '幸存者旁支': {
-      stats: [28, 18, 20, 80, 15],
-      cash: 1200
-    },
-    '组织相关': {
-      stats: [30, 15, 30, 80, 10],
-      cash: 2000
-    },
-    '孤儿/善堂': {
-      stats: [20, 12, 10, 90, 5],
-      cash: 300
-    },
-    '规则学徒': {
-      stats: [42, 12, 20, 70, 8],
-      cash: 1000
-    },
-    '快递骑手': {
-      stats: [20, 10, 18, 95, 5],
-      cash: 900
-    },
-    '正行商家': {
-      stats: [22, 10, 40, 80, 8],
-      cash: 2500
-    }
-  };
-
-  /* ========== NPC 交易数据 ========== */
-  var NPCS = {
-    chen: {
-      id: 'chen',
-      name: '老陈 · 黑市杂货',
-      desc: '街面老油条，什么都能倒腾一点，只认现金和黄金，不掺和规矩。',
-      buy: [
-        {
-          id: 'energy',
-          name: '压缩干粮与功能饮料',
-          currency: 'cash',
-          base: 100,
-          desc: '立即恢复体力 +12。'
-        },
-        {
-          id: 'medkit',
-          name: '急救包',
-          currency: 'cash',
-          base: 280,
-          desc: '立即恢复体力 +25，鬼复苏 -2。'
-        },
-        {
-          id: 'talisman',
-          name: '平安符（真假未知）',
-          currency: 'cash',
-          base: 160,
-          desc: '50% 规则理解 +2；50% 假货，鬼复苏 +2。'
-        },
-        {
-          id: 'intel',
-          name: '街面残缺情报',
-          currency: 'cash',
-          base: 320,
-          desc: '随机获得一条未记录规律，或确认当前鬼规律。'
-        },
-        {
-          id: 'coin',
-          name: '古铜钱',
-          currency: 'cash',
-          base: 460,
-          desc: '获得 1 枚铜钱，用于灵异探测。'
-        },
-        {
-          id: 'rope',
-          name: '浸血红绳',
-          currency: 'gold',
-          base: 12,
-          desc: '获得 1 根红绳，用于布置陷阱。'
-        },
-        {
-          id: 'paper',
-          name: '替死纸人',
-          currency: 'gold',
-          base: 18,
-          desc: '获得 1 个替死纸人，用于诱饵撤退。'
-        }
-      ],
-      sell: [
-        {
-          id: 'rope',
-          name: '红绳',
-          currency: 'gold',
-          base: 6,
-          desc: '回收红绳。'
-        },
-        {
-          id: 'coin',
-          name: '古铜钱',
-          currency: 'cash',
-          base: 300,
-          desc: '回收古铜钱。'
-        },
-        {
-          id: 'paper',
-          name: '替死纸人',
-          currency: 'gold',
-          base: 9,
-          desc: '回收纸人。'
-        }
-      ]
-    },
-    scar: {
-      id: 'scar',
-      name: '刀疤 · 黄金掮客',
-      desc: '只谈黄金与容器，价格随行就市，不赊账，也不乱压价。',
-      buy: [
-        {
-          id: 'gold1',
-          name: '1 克黄金',
-          currency: 'cash',
-          dynamic: 'buyGold',
-          desc: '按当前汇率上浮 15% 买入 1 克黄金。'
-        },
-        {
-          id: 'container',
-          name: '黄金容器',
-          currency: 'gold',
-          base: 20,
-          desc: '获得 1 个黄金容器，提高封锁成功率。'
-        },
-        {
-          id: 'suppress',
-          name: '黑市压制剂',
-          currency: 'gold',
-          base: 25,
-          desc: '立即使用，鬼复苏 -15。'
-        }
-      ],
-      sell: [
-        {
-          id: 'gold1',
-          name: '1 克黄金',
-          currency: 'cash',
-          dynamic: 'sellGold',
-          desc: '按当前汇率下浮 15% 卖出 1 克黄金。'
-        },
-        {
-          id: 'container',
-          name: '黄金容器',
-          currency: 'gold',
-          base: 12,
-          desc: '回收黄金容器。'
-        }
-      ]
-    },
-    lin: {
-      id: 'lin',
-      name: '林馆长 · 旧档案室',
-      desc: '管着一屋子旧卷宗，卖情报，也收规则笔记。',
-      buy: [
-        {
-          id: 'archive',
-          name: '旧档案复印件',
-          currency: 'cash',
-          base: 360,
-          desc: '规则理解 +3。'
-        },
-        {
-          id: 'intel',
-          name: '规则情报',
-          currency: 'cash',
-          base: 320,
-          desc: '随机未记录规律，或确认当前鬼规律。'
-        }
-      ],
-      sell: [
-        {
-          id: 'note',
-          name: '出售规则笔记',
-          currency: 'cash',
-          dynamic: 'sellNote',
-          desc: '从笔记中选一条卖掉，约得 700—1500 元，并增加信誉。'
-        }
-      ]
-    },
-    zhao: {
-      id: 'zhao',
-      name: '赵半仙 · 纸扎铺',
-      desc: '纸人、红绳、香烛纸钱，专做活人不敢碰的买卖。',
-      buy: [
-        {
-          id: 'paper',
-          name: '替死纸人',
-          currency: 'gold',
-          base: 18,
-          desc: '获得 1 个替死纸人。'
-        },
-        {
-          id: 'rope',
-          name: '浸血红绳',
-          currency: 'gold',
-          base: 12,
-          desc: '获得 1 根红绳。'
-        },
-        {
-          id: 'paperCash',
-          name: '纸人（现金价）',
-          currency: 'cash',
-          base: 6500,
-          desc: '用现金买 1 个替死纸人。'
-        }
-      ],
-      sell: [
-        {
-          id: 'fragment',
-          name: '残缺拼图',
-          currency: 'gold',
-          base: 50,
-          desc: '高价回收残缺拼图。'
-        },
-        {
-          id: 'paper',
-          name: '替死纸人',
-          currency: 'gold',
-          base: 9,
-          desc: '回收纸人。'
-        }
-      ]
-    },
-    zhou: {
-      id: 'zhou',
-      name: '周干事 · 组织后勤',
-      desc: '组织外勤后勤，信誉 ≥20 才接待；特供容器与急救包。',
-      repReq: 20,
-      buy: [
-        {
-          id: 'containerOrg',
-          name: '组织特供容器',
-          currency: 'gold',
-          base: 16,
-          desc: '获得 1 个黄金容器（信誉 ≥20 优惠价）。'
-        },
-        {
-          id: 'medkitOrg',
-          name: '组织急救包',
-          currency: 'cash',
-          base: 450,
-          desc: '体力 +35，鬼复苏 -5。'
-        },
-        {
-          id: 'suppressOrg',
-          name: '组织压制剂',
-          currency: 'gold',
-          base: 22,
-          desc: '鬼复苏 -15。'
-        }
-      ],
-      sell: [
-        {
-          id: 'fragmentOrg',
-          name: '残缺拼图',
-          currency: 'gold',
-          base: 60,
-          desc: '组织高价回收拼图，并增加信誉 +3。'
-        }
-      ]
-    },
-    bank: {
-      id: 'bank',
-      name: '钱庄 · 金库与借贷',
-      desc: '存取黄金、兑换现金、借贷周转。逾期会被催债并增加鬼复苏。',
-      special: 'bank'
-    }
-  };
-
-  /* 联机框架（留空单机） */
-  var SUPABASE_URL = '';
-  var SUPABASE_ANON = '';
-  var onlineChannel = null;
-  var onlineNick = '';
-
-  async function initOnline(room, nick) {
-    onlineNick = nick;
-
-    if (!room) {
-      $('onlineTag').textContent = '单机';
+    if (actionType === "counter" && (state.ghostKey.includes("无头鬼影") || state.ghostKey.includes("鬼手") || state.ghostKey.includes("柴刀") || state.ghostKey.includes("棺材钉") || state.ghostKey.includes("鬼脸") || state.ghostKey.includes("鬼木偶"))) {
+      state.revive = Math.min(100, state.revive + 10);
+      state.exposure.left = 0;
+      state.encounter.resolved = true;
+      state.captured += 1;
+      state.world.oldAccounts += 1;
+      state.world.playerInfluence += 2;
+      addLog(`以鬼制鬼！动用【${g.name}】反压【${ghost.name}】，强行关押成功（鬼复苏+10）。`);
+      if (state.revive >= 100) {
+        triggerDeath("以鬼制鬼时鬼复苏冲破临界，变成新的鬼。", ghost);
+      } else renderAll();
       return;
     }
+    // 普通应变失败
+    state.exposure.left -= 1;
+    addLog(`暴露时间内处理失败，【${ghost.name}】逼近一步！剩余暴露时间：${state.exposure.left}秒。`);
+    if (state.exposure.left <= 0) applyGhostKill();
+    else renderAll();
+    return;
+  }
 
-    if (!SUPABASE_URL || !SUPABASE_ANON) {
-      $('onlineTag').textContent = '房间 ' + room + '（未配后端）';
+  // 正常已选对规律后的处理
+  if (actionType === "capture") {
+    let rate = 0.65 + state.rule / 220 + state.balance / 180;
+    if (state.ghostKey.includes("无头鬼影") || state.ghostKey.includes("鬼手") || state.ghostKey.includes("棺材钉")) rate += 0.2;
+    if (state.ghostKey.includes("鬼算盘")) rate += 0.1;
+    if (state.gold >= 8 || state.containers > 0) rate += 0.15;
+    if (state.era === "复苏初期") rate += 0.08;
+
+    if (Math.random() < rate) {
+      if (state.gold >= 5) state.gold -= 5;
+      else if (state.containers > 0) state.containers -= 1;
+      state.captured += 1;
+      state.revive = Math.min(100, state.revive + (state.ghostKey.includes("鬼算盘") ? 3 : 6));
+      state.rule = Math.min(100, state.rule + 5);
+      state.world.oldAccounts += 2;
+      state.world.playerInfluence += 2;
+      if (state.captured >= 3) state.rank = "驭鬼者";
+      if (state.captured >= 10) state.rank = "异类/队长级";
+      state.encounter.resolved = true;
+      addLog(`成功关押【${ghost.name}】！规则理解+5，关押+1，旧账清理+2。`);
+      if (state.revive >= 100) triggerDeath("关押成功后鬼复苏彻底失控，死亡。", ghost);
+      else renderAll();
+    } else {
+      state.stamina -= 25;
+      addLog(`关押【${ghost.name}】失败，体力-25，鬼复苏+4。`);
+      state.revive += 4;
+      if (state.stamina <= 0 || state.revive >= 100) {
+        triggerDeath(`关押【${ghost.name}】失败导致重创/复苏失控死亡。`, ghost);
+      } else renderAll();
+    }
+  } else if (actionType === "leave") {
+    state.encounter.resolved = true;
+    state.turn += 1;
+    addLog(`规避规律后安全离开【${ghost.name}】现场，规则理解+3。`);
+    state.rule = Math.min(100, state.rule + 3);
+    renderAll();
+  }
+}
+
+function applyGhostKill() {
+  const ex = state.exposure;
+  if (!ex) return;
+  const ghost = state.encounter ? state.encounter.ghost : { name: ex.ghostName };
+  // 检查保命道具
+  if (state.talismans > 0 || state.paperMen > 0) {
+    if (state.talismans > 0) {
+      state.talismans -= 1;
+      state.exposure.left = 1;
+      state.stamina -= 30;
+      addLog(`触发【平安符】替死，抵挡【${ex.ghostName}】致命一击！体力-30。`);
+      if (state.stamina <= 0) triggerDeath(`平安符挡下第一击后仍因体力耗尽死亡。`, ghost);
+      else renderAll();
       return;
     }
+    if (state.paperMen > 0) {
+      state.paperMen -= 1;
+      state.exposure.left = 1;
+      state.stamina -= 25;
+      state.revive += 8;
+      addLog(`纸人替位抵挡【${ex.ghostName}】杀人规律！纸人-1，鬼复苏+8。`);
+      if (state.revive >= 100) triggerDeath("纸人替死后鬼复苏失控死亡。", ghost);
+      else renderAll();
+      return;
+    }
+  }
+  triggerDeath(`在暴露应变时间内未能处理现场，被【${ex.ghostName}】按杀人规律（${ex.trueLaw}）直接抹杀。`, ghost);
+}// =========================================================
+// 段7：界面渲染与主舞台逻辑
+// =========================================================
+function renderAll() {
+  if (!state.created) return;
+  const g = MY_GHOSTS[state.ghostKey];
+  const e = ERAS_DATA[state.era];
 
+  document.getElementById("charHeaderName").textContent = `${state.name} · 第${state.gen}代`;
+  document.getElementById("charHeaderSub").textContent = `${state.origin} · ${state.era} · ${state.rank} · 本命：${g.name}`;
+  document.getElementById("charBioLine").textContent = `${state.gender} · ${state.age}岁 · 外貌：${state.look} · 习惯：${state.habit}`;
+  document.getElementById("charSkillDesc").textContent = `我的鬼能力：${g.name}·${g.domain} — ${g.desc}（${g.special}）`;
+
+  document.getElementById("charResources").innerHTML = `
+    <span>回合:<b>${state.turn}</b></span>
+    <span>关押:<b>${state.captured}</b></span>
+    <span>现金:<b>${state.cash}元</b></span>
+    <span>金库:<b>${state.vaultGold.toFixed(1)}克</b></span>
+    <span>容器:<b>${state.containers}</b></span>
+    <span>纸人:<b>${state.paperMen}</b></span>
+    <span>红绳:<b>${state.redRopes}</b></span>
+    <span>铜钱:<b>${state.copperCoins}</b></span>
+    <span>平安符:<b>${state.talismans}</b></span>
+    <span>压制剂:<b>${state.suppressants}</b></span>
+    <span>急救包:<b>${state.firstAid}</b></span>
+    <span>信誉:<b>${state.credit}</b></span>
+    <span>彼岸洞察:<b>Lv.${state.afterlifeInsight}</b></span>
+    <span>成神线:<b>${state.world.godOutcome}</b></span>
+    <span>杨间神性:<b>${state.world.yangJianDivinity}</b></span>
+  `;
+
+  document.getElementById("valStamina").textContent = state.stamina;
+  document.getElementById("barStamina").style.width = Math.max(0, Math.min(100, state.stamina)) + "%";
+  document.getElementById("valRule").textContent = state.rule;
+  document.getElementById("barRule").style.width = Math.max(0, Math.min(100, state.rule)) + "%";
+  document.getElementById("valBalance").textContent = state.balance;
+  document.getElementById("barBalance").style.width = Math.max(0, Math.min(100, state.balance)) + "%";
+  document.getElementById("valGold").textContent = state.gold;
+  document.getElementById("barGold").style.width = Math.max(0, Math.min(100, state.gold)) + "%";
+  document.getElementById("valRevive").textContent = state.revive;
+  document.getElementById("barRevive").style.width = Math.max(0, Math.min(100, state.revive)) + "%";
+
+  renderStage();
+  renderNotesPreview();
+  renderLogs();
+}
+
+function renderStage() {
+  const stage = document.getElementById("sceneStage");
+  if (!state.alive) {
+    stage.innerHTML = `<div class="death-title">当前角色已死亡。</div>`;
+    return;
+  }
+  if (!state.currentScene) {
+    stage.innerHTML = `<div class="scene-title">街区入口</div><div class="scene-text">点击「选择地点」打开完整列表，或随机探索。进入后先调查，再遭遇鬼魂。</div>`;
+    return;
+  }
+  const sc = state.currentScene;
+  const ghost = getGhostPoolForLoc(sc.idx);
+  let html = `
+    <div class="scene-title">${sc.name}</div>
+    <div class="scene-text">${sc.text}</div>
+    <div class="scene-hint">我的鬼：${MY_GHOSTS[state.ghostKey].name} · ${MY_GHOSTS[state.ghostKey].domain}</div>
+    <div class="scene-hint">提示：地下黑市可找老陈/刀疤/林馆长/赵半仙交易；组织外勤找周干事；顶部「交易」可打开钱庄。</div>
+    <div class="action-bar">
+      <button class="btn btn-blue" onclick="investigateScene()" ${sc.investigated ? "disabled" : ""}>🔍 调查现场（获得规律线索）</button>
+      <button class="btn btn-gold" onclick="triggerEncounter()">👁 遭遇鬼魂（进入思考时间）</button>
+    </div>
+  `;
+  if (sc.investigated && sc.clues.length) {
+    html += `<div style="background:#121b28;padding:8px 10px;border-radius:5px;font-size:12.5px;color:#a8c7ee;margin-top:6px;">
+      ${sc.clues.map(c => `<div>• ${c}</div>`).join("")}
+      <div style="color:#d4a84f;margin-top:4px;">（提前知道规律线索，可大幅提高选对概率；也可花黄金/鬼能力强行处理）</div>
+    </div>`;
+  }
+
+  // 遭遇面板
+  if (state.encounter) {
+    const enc = state.encounter;
+    html += `
+      <div class="encounter-box">
+        <div class="encounter-title">☠ 遭遇鬼魂：【${enc.ghost.name}】</div>
+        <div style="font-size:12.5px;color:#e2c6c6;">灵异能力：${enc.ghost.abilities.map(a => `<span class="tag">${a}</span>`).join("")}</div>
+        <div style="font-size:12.5px;color:#ffd27d;margin-top:6px;">
+          潜伏思考时间：${enc.thinkLeft} / ${enc.thinkTime} 秒（规则理解越高，安全思考时间越长）
+        </div>
+        <div style="font-size:12.5px;color:#a8c7ee;margin-top:4px;">请选择你认为正确的固定触发条件/杀人规律：</div>
+        <div>
+          ${enc.options.map((op, i) => `
+            <button class="rule-option ${enc.chosenIndex === i ? "selected" : ""}" onclick="chooseLaw(${i})" ${enc.resolved ? "disabled" : ""}>
+              ${String.fromCharCode(65 + i)}. ${op.text}
+            </button>
+          `).join("")}
+        </div>
+        <div class="action-bar" style="margin-top:10px;">
+          <button class="btn" onclick="useActiveGhostSkill()" ${enc.usedSkill ? "disabled" : ""}>⚡ 主动发动本命鬼能力（强看/拖延，鬼复苏上升）</button>
+        </div>
+        ${renderExposureHtml()}
+        ${enc.resolved ? `
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="resolveEncounterAction('capture')">🛡 黄金容器/鬼力关押</button>
+            <button class="btn" onclick="resolveEncounterAction('leave')">🚪 不触发规律，安全撤离</button>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+  stage.innerHTML = html;
+}
+
+function renderExposureHtml() {
+  if (!state.exposure) return "";
+  const ex = state.exposure;
+  return `
+    <div class="exposure-banner">
+      <div><strong>⚠ 额外暴露应变时间：${ex.left} / ${ex.total} 秒</strong></div>
+      <div>你选错了【${ex.ghostName}】的杀人规律！鬼已发现你，附带能力：${ex.abilities.join("、")}。</div>
+      <div style="margin-top:6px;">暴露时间内若未处理现场，鬼会直接按杀人规律出手造成重创甚至死亡！</div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-gold btn-sm" onclick="resolveEncounterAction('gold')">🧱 黄金封锁现场（消耗5克黄金/容器）</button>
+        <button class="btn btn-blue btn-sm" onclick="resolveEncounterAction('flee')">🏃 强行撤离（受能力与灵异干扰）</button>
+        <button class="btn btn-danger btn-sm" onclick="resolveEncounterAction('counter')">☠ 以鬼制鬼硬压（需对应鬼能力）</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderNotesPreview() {
+  const box = document.getElementById("ruleNotesPreview");
+  if (!state.notes.length) {
+    box.textContent = "尚未记录规律。看线索推断、探测，或去林馆长/老陈处买情报。";
+  } else {
+    box.innerHTML = state.notes.slice(-4).map(n => `<div>• ${n}</div>`).join("");
+  }
+}
+
+function renderLogs() {
+  const list = document.getElementById("actionLogList");
+  const e = ERAS_DATA[state.era];
+  const goldPrice = Math.round(400 * e.goldPriceMod);
+  const header = `<div class="log-item" style="color:#d4a84f;">【黑市行情】黄金汇率 ${goldPrice} 元/克 · 趋势：${state.era === "复苏初期" ? "平稳" : "黑市整顿"}</div>`;
+  list.innerHTML = header + state.logs.slice(0, 18).map(l => `<div class="log-item">${l}</div>`).join("");
+}// =========================================================
+// 段8：NPC交易、钱庄、笔记/图鉴、设定视图
+// =========================================================
+function openTradeModal() {
+  if (!state.created) return;
+  const modal = document.getElementById("tradeModal");
+  modal.classList.remove("hidden");
+  renderTradeContent();
+}
+
+function closeTradeModal() {
+  document.getElementById("tradeModal").classList.add("hidden");
+}
+
+function renderTradeContent() {
+  const goldPrice = Math.round(400 * ERAS_DATA[state.era].goldPriceMod);
+  const container = document.getElementById("tradeContent");
+  container.innerHTML = `
+    <div class="npc-card">
+      <h5>老陈：杂货补给</h5>
+      <p>杂货补给、急救包、平安符。</p>
+      <div class="trade-row"><span>急救包（体力+30/抗重创）</span><button class="btn btn-sm" onclick="buyItem('firstAid', 150)">150元</button></div>
+      <div class="trade-row"><span>平安符（挡一次规律袭击）</span><button class="btn btn-sm" onclick="buyItem('talisman', 300)">300元</button></div>
+      <div class="trade-row"><span>杂货体力剂（体力+25）</span><button class="btn btn-sm" onclick="buyItem('stamina25', 80)">80元</button></div>
+    </div>
+    <div class="npc-card">
+      <h5>刀疤：黄金兑换/容器</h5>
+      <p>黄金兑换、黄金容器、压制剂。</p>
+      <div class="trade-row"><span>买黄金 5克</span><button class="btn btn-sm" onclick="buyGold(5, ${goldPrice})">${goldPrice * 5}元</button></div>
+      <div class="trade-row"><span>卖黄金 5克</span><button class="btn btn-sm" onclick="sellGold(5, ${goldPrice})">+${Math.floor(goldPrice * 5 * 0.92)}元</button></div>
+      <div class="trade-row"><span>黄金容器</span><button class="btn btn-sm" onclick="buyItem('container', 1200)">1200元</button></div>
+      <div class="trade-row"><span>压制剂（鬼复苏-15）</span><button class="btn btn-sm" onclick="buyItem('suppressant', 800)">800元</button></div>
+    </div>
+    <div class="npc-card">
+      <h5>林馆长：情报/旧档案</h5>
+      <p>情报、旧档案、回收规则笔记。</p>
+      <div class="trade-row"><span>买一条规则情报（规则+8，记录笔记）</span><button class="btn btn-sm" onclick="buyIntel()">400元</button></div>
+      <div class="trade-row"><span>旧档案（旧账+3，神性线索）</span><button class="btn btn-sm" onclick="buyArchive()">600元</button></div>
+    </div>
+    <div class="npc-card">
+      <h5>赵半仙：纸人/红绳</h5>
+      <p>纸人、红绳、回收拼图。</p>
+      <div class="trade-row"><span>纸人（替死一次）</span><button class="btn btn-sm" onclick="buyItem('paperMan', 220)">220元</button></div>
+      <div class="trade-row"><span>红绳（撤离/系尸/破循环）</span><button class="btn btn-sm" onclick="buyItem('redRope', 120)">120元</button></div>
+      <div class="trade-row"><span>铜钱（结阴债/破纸钱买命）</span><button class="btn btn-sm" onclick="buyItem('coin', 180)">180元</button></div>
+    </div>
+    <div class="npc-card">
+      <h5>周干事：组织特供</h5>
+      <p>组织特供、高信誉折扣。</p>
+      <div class="trade-row"><span>组织特供容器</span><button class="btn btn-sm" onclick="buyItem('container', ${state.credit >= 15 ? 900 : 1300})">${state.credit >= 15 ? 900 : 1300}元</button></div>
+      <div class="trade-row"><span>提升组织信誉（+3）</span><button class="btn btn-sm" onclick="boostCredit()">500元</button></div>
+    </div>
+    <div class="npc-card">
+      <h5>当前状态</h5>
+      <p>现金：${state.cash}元 | 黄金：${state.gold}克 | 金库：${state.vaultGold.toFixed(1)}克</p>
+      <p>容器：${state.containers} | 纸人：${state.paperMen} | 红绳：${state.redRopes} | 铜钱：${state.copperCoins}</p>
+      <p>平安符：${state.talismans} | 压制剂：${state.suppressants} | 信誉：${state.credit}</p>
+    </div>
+  `;
+
+  document.getElementById("bankContent").innerHTML = `
+    <button class="btn btn-sm" onclick="depositGold(10)">存入黄金10克</button>
+    <button class="btn btn-sm" onclick="withdrawGold(10)">取出黄金10克</button>
+    <button class="btn btn-sm" onclick="takeLoan(2000)">贷款2000元</button>
+    <button class="btn btn-sm" onclick="repayLoan(2000)">还款2000元</button>
+    <span style="font-size:12px;color:#8b9bb4;align-self:center;">当前贷款：${state.loan}元</span>
+  `;
+}
+
+function buyItem(type, price) {
+  if (state.cash < price) { alert("现金不足！"); return; }
+  state.cash -= price;
+  if (type === "firstAid") state.firstAid += 1;
+  if (type === "talisman") state.talismans += 1;
+  if (type === "container") state.containers += 1;
+  if (type === "suppressant") state.suppressants += 1;
+  if (type === "paperMan") state.paperMen += 1;
+  if (type === "redRope") state.redRopes += 1;
+  if (type === "coin") state.copperCoins += 1;
+  if (type === "stamina25") state.stamina = Math.min(state.maxStamina, state.stamina + 25);
+  addLog(`交易：花费${price}元购买 ${type}。`);
+  renderAll();
+  renderTradeContent();
+}
+
+function buyGold(grams, price) {
+  if (state.cash < price) { alert("现金不足！"); return; }
+  state.cash -= price;
+  state.gold += grams;
+  addLog(`从刀疤处购入黄金 ${grams}克，花费${price}元。`);
+  renderAll();
+  renderTradeContent();
+}
+
+function sellGold(grams, price) {
+  if (state.gold < grams) { alert("黄金不足！"); return; }
+  const gain = Math.floor(price * grams * 0.92);
+  state.gold -= grams;
+  state.cash += gain;
+  addLog(`卖出黄金 ${grams}克，获得${gain}元。`);
+  renderAll();
+  renderTradeContent();
+}
+
+function buyIntel() {
+  if (state.cash < 400) { alert("现金不足！"); return; }
+  state.cash -= 400;
+  state.rule = Math.min(100, state.rule + 8);
+  const g = GHOSTS_100[Math.floor(Math.random() * GHOSTS_100.length)];
+  state.notes.push(`${g.name}：${g.law}`);
+  addLog(`林馆长情报：获得【${g.name}】规则记录，规则理解+8。`);
+  renderAll();
+  renderTradeContent();
+}
+
+function buyArchive() {
+  if (state.cash < 600) { alert("现金不足！"); return; }
+  state.cash -= 600;
+  state.world.oldAccounts += 3;
+  state.world.yangJianDivinity += 2;
+  state.rule = Math.min(100, state.rule + 5);
+  addLog(`查阅旧档案：旧账清理+3，杨间神性+2，规则理解+5。`);
+  renderAll();
+  renderTradeContent();
+}
+
+function boostCredit() {
+  if (state.cash < 500) { alert("现金不足！"); return; }
+  state.cash -= 500;
+  state.credit += 3;
+  addLog("周干事处提升组织信誉+3。");
+  renderAll();
+  renderTradeContent();
+}
+
+function depositGold(g) {
+  if (state.gold < g) { alert("黄金不足"); return; }
+  state.gold -= g;
+  state.vaultGold += g;
+  addLog(`钱庄存入黄金${g}克。`);
+  renderAll();
+  renderTradeContent();
+}
+
+function withdrawGold(g) {
+  if (state.vaultGold < g) { alert("金库黄金不足"); return; }
+  state.vaultGold -= g;
+  state.gold += g;
+  addLog(`钱庄取出黄金${g}克。`);
+  renderAll();
+  renderTradeContent();
+}
+
+function takeLoan(amount) {
+  state.cash += amount;
+  state.loan += amount;
+  addLog(`钱庄贷款${amount}元。`);
+  renderAll();
+  renderTradeContent();
+}
+
+function repayLoan(amount) {
+  if (state.cash < amount || state.loan < amount) { alert("现金或贷款额度不足"); return; }
+  state.cash -= amount;
+  state.loan -= amount;
+  addLog(`钱庄还款${amount}元。`);
+  renderAll();
+  renderTradeContent();
+}
+
+function openNotesModal() {
+  document.getElementById("infoModalTitle").textContent = "规则笔记";
+  document.getElementById("infoModalBody").innerHTML = state.notes.length
+    ? state.notes.map(n => `<div style="padding:6px 0;border-bottom:1px dashed #263247;font-size:13px;">• ${n}</div>`).join("")
+    : "暂无记录。";
+  document.getElementById("infoModal").classList.remove("hidden");
+}
+
+function openBestiaryModal() {
+  document.getElementById("infoModalTitle").textContent = `图鉴与成就（已遇鬼 ${state.metGhosts}/100 · 关押 ${state.captured}）`;
+  const keys = Object.keys(state.bestiary);
+  document.getElementById("infoModalBody").innerHTML = keys.length
+    ? keys.map(k => `<div style="padding:5px 0;font-size:13px;">• ${k} × ${state.bestiary[k]}</div>`).join("")
+    : "尚未遭遇任何鬼。";
+  document.getElementById("infoModal").classList.remove("hidden");
+}
+
+function closeInfoModal() {
+  document.getElementById("infoModal").classList.add("hidden");
+}
+
+function showView(view) {
+  if (view === "sandbox") {
+    document.getElementById("viewCodex").classList.add("hidden");
+    document.getElementById("viewSandbox").classList.remove("hidden");
+    document.querySelectorAll(".side-item").forEach(el => el.classList.toggle("active", el.dataset.view === "sandbox"));
+    return;
+  }
+  if (view === "trade") {
+    openTradeModal();
+    return;
+  }
+  const box = document.getElementById("viewCodex");
+  document.getElementById("viewSandbox").classList.add("hidden");
+  box.classList.remove("hidden");
+  document.querySelectorAll(".side-item").forEach(el => el.classList.toggle("active", el.dataset.view === view));
+
+  if (view === "law") {
+    box.innerHTML = `<h3>核心铁律</h3>${CORE_LAWS.map(l => `<p>${l}</p>`).join("")}`;
+  } else if (view === "expose") {
+    box.innerHTML = `<h3>思考时间与暴露</h3>
+      <p>遭遇鬼后进入潜伏思考时间：规则理解越高，安全思考时间越长。</p>
+      <p>选错杀人规律，会立刻被鬼发现：除反噬外，还会进入额外暴露应变时间。</p>
+      <p>暴露时间内若仍未处理现场，鬼会直接按杀人规律出手，造成重创甚至死亡。</p>`;
+  } else if (view === "myghost") {
+    box.innerHTML = `<h3>我的鬼能力</h3>` + Object.values(MY_GHOSTS).map(g =>
+      `<p><strong>${g.name}（${g.domain}）：</strong>${g.desc} <span style="color:#8ec5fc;">${g.special}</span></p>`
+    ).join("");
+  } else if (view === "enemyghost") {
+    box.innerHTML = `<h3>对面鬼灵异能力</h3>
+      <p>鬼除了杀人规律，还带有具体能力：${ENEMY_GHOST_ABILITIES.join("、")}。</p>
+      <p>这些能力会直接影响洞察、黄金封锁、平衡、撤退、救援和诱饵成功率。</p>`;
+  } else if (view === "trade") {
+    box.innerHTML = `<h3>NPC 交易系统</h3>
+      <p>老陈：杂货补给、急救包、平安符。</p>
+      <p>刀疤：黄金兑换、黄金容器、压制剂。</p>
+      <p>林馆长：情报、旧档案、回收规则笔记。</p>
+      <p>赵半仙：纸人、红绳、回收拼图。</p>
+      <p>周干事：组织特供、高信誉折扣。</p>
+      <p>钱庄：金库存取、贷款还款。</p>`;
+  } else if (view === "era") {
+    box.innerHTML = `<h3>年代与五层</h3>
+      <p>复苏初期 / 复苏高峰 / 规则常态。</p>
+      <p>世界五层：街面 / 规则边缘 / 驱鬼者与组织 / 关押与暗域 / 源头与旧账。</p>
+      <p>不同出身、年代、本命鬼组合会改变初始属性、暴露时间、杨间成神线及最终结局。</p>`;
+  }
+}// =========================================================
+// 段9：杨间成神判定、死亡机制、死因解析、无我未来
+// =========================================================
+function advanceYangJianPlot() {
+  if (!state.alive) return;
+  state.turn += 1;
+  state.world.oldAccounts += 1;
+  state.world.yangJianDivinity += 3;
+  state.world.yangJianHumanity += 1;
+  state.world.playerInfluence += 1;
+  evaluateGodOutcome();
+  addLog(`推演杨间/旧账脉络：神性+3，旧账清理+1，当前杨间线【${state.world.godOutcome}】。`);
+  renderAll();
+}
+
+function evaluateGodOutcome() {
+  const w = state.world;
+  if (w.yangJianDivinity >= 110 && w.yangJianHumanity >= 35 && w.oldAccounts >= 45) {
+    w.godOutcome = "杨间成神（人间之神/镇压炼狱）";
+  } else if (w.yangJianDivinity >= 85 && w.yangJianHumanity >= 20) {
+    w.godOutcome = "杨间半神/异类巅峰（未完全登神）";
+  } else if (w.oldAccounts >= 60 && w.yangJianDivinity < 70) {
+    w.godOutcome = "杨间未成神（旧账清算/规则常态停滞）";
+  } else if (w.kingOrgThreat >= 80 && w.yangJianDivinity < 50) {
+    w.godOutcome = "杨间陨落/源头反噬（炼狱失控）";
+  } else {
+    w.godOutcome = "未定（世界线仍在变动）";
+  }
+  return w.godOutcome;
+}
+
+function triggerDeath(cause, ghost) {
+  state.alive = false;
+  state.deathCount += 1;
+  const g = MY_GHOSTS[state.ghostKey];
+  const outcome = evaluateGodOutcome();
+
+  const record = {
+    turn: state.turn,
+    cause,
+    ghostName: ghost ? ghost.name : "无（自身厉鬼复苏）",
+    wrongLaw: state.exposure ? state.exposure.wrongOption : "未进入暴露或已选对但仍失手",
+    trueLaw: state.exposure ? state.exposure.trueLaw : (ghost ? ghost.law : "无"),
+    abilities: state.exposure ? state.exposure.abilities : (ghost ? ghost.abilities : ["自身复苏"]),
+    revive: state.revive,
+    stamina: state.stamina,
+    captured: state.captured,
+    era: state.era,
+    origin: state.origin,
+    myGhost: `${g.name}·${g.domain}`,
+    godOutcome: outcome
+  };
+  state.lastDeath = record;
+  state.afterlifeInsight = Math.min(5, state.afterlifeInsight + 1);
+  addLog(`【死亡】第${state.gen}代${state.name}死亡：${cause}`);
+  renderAll();
+  renderDeathScreen(record);
+}
+
+function renderDeathScreen(record) {
+  const box = document.getElementById("deathContainer");
+  const canSeeFuture = state.afterlifeInsight >= 2 || state.origin === "幸存者旁支";
+  const futureHtml = canSeeFuture ? buildNoYouFuture(record) : `
+    <div class="future-box">
+      <div class="future-title">🌌 彼岸视界未完全开启（当前洞察 Lv.${state.afterlifeInsight}）</div>
+      <div style="font-size:13px;color:#a9c3e6;">
+        你目前能清晰知道自己怎么死的，但还无法完整观测“没有你的未来”。<br>
+        继续提高彼岸洞察（死亡次数/幸存者旁支/旧账清理）即可解锁“没有你的未来”完整推演。
+      </div>
+    </div>
+  `;
+
+  box.innerHTML = `
+    <div class="death-box">
+      <div class="death-title">☠ 死亡结算 · 你知道自己是怎么死的</div>
+      <div style="font-size:13px;color:#f0c7c7;line-height:1.7;">
+        <div><strong>死因总览：</strong>${record.cause}</div>
+        <div><strong>致死鬼灵：</strong>${record.ghostName}</div>
+        <div><strong>错误判断的规律：</strong>${record.wrongLaw}</div>
+        <div><strong>真实杀人规律：</strong>${record.trueLaw}</div>
+        <div><strong>对面鬼灵异能力：</strong>${record.abilities.join("、")}</div>
+        <div><strong>临终状态：</strong>第${record.turn}回合 · 鬼复苏 ${record.revive}% · 体力 ${record.stamina} · 关押 ${record.captured} · 本命【${record.myGhost}】</div>
+        <div><strong>出身/年代：</strong>${record.origin} · ${record.era}</div>
+        <div><strong>当前杨间世界线：</strong>${record.godOutcome}</div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="rebirthNextGen()">进入第${state.gen + 1}代（保留彼岸洞察Lv.${state.afterlifeInsight}）</button>
+        <button class="btn btn-blue" onclick="openNoYouFutureModal()">🔮 查看「没有你的未来」</button>
+      </div>
+    </div>
+    ${futureHtml}
+  `;
+}
+
+function buildNoYouFuture(record) {
+  const outcome = evaluateGodOutcome();
+  const yj = state.world.yangJianDivinity;
+  const human = state.world.yangJianHumanity;
+  const old = state.world.oldAccounts;
+  const threat = state.world.kingOrgThreat;
+
+  let futureDesc = "";
+  if (outcome.includes("成神")) {
+    futureDesc = `没有你的存在，杨间依然在旧账清算与源头决战中彻底登神。他以鬼眼与无头鬼影为神基，将万鬼关押进新鬼域，人间进入“神治规则常态”。街面灵异事故下降72%，但所有驭鬼者都必须接受神性规则约束。你留下的关押记录（${record.captured}）被写入旧档，成为无名尘埃。`;
+  } else if (outcome.includes("半神")) {
+    futureDesc = `没有你之后，杨间虽压制了国王组织与大部分S级鬼域，却在源头旧账中出现分歧，未能真正成神，只停留在半神/异类巅峰。世界五层界限更加模糊，复苏高峰期延迟了二十年，人间仍在炼狱边缘徘徊。`;
+  } else if (outcome.includes("未成神")) {
+    futureDesc = `没有你的未来里，旧账清理度虽达${old}，但杨间神性被因果反噬压制，最终未成神。灵异复苏进入“规则常态”后无人镇压全局，各组织割据，黄金成为唯一硬通货，普通人依靠死守杀人规律苟活。`;
+  } else {
+    futureDesc = `由于你提前死亡，旧账与源头裂隙失控，杨间在神性不足（${yj}）的情况下遭遇反噬，未成神甚至可能陨落。灰雾覆盖城市，鬼域扩张成为日常，没有你的未来是一片彻底的灵异炼狱。`;
+  }
+
+  return `
+    <div class="future-box">
+      <div class="future-title">🔮 没有你的未来 · 世界线推演（彼岸洞察 Lv.${state.afterlifeInsight}）</div>
+      <div style="font-size:13px;color:#cfe0f7;line-height:1.75;">
+        <div><strong>杨间最终结局：</strong>${outcome}（神性 ${yj} / 人性 ${human} / 旧账 ${old} / 源头威胁 ${threat}）</div>
+        <div style="margin-top:6px;"><strong>世界推演：</strong>${futureDesc}</div>
+        <div style="margin-top:8px;color:#8ec5fc;"><strong>你的死因回响：</strong>你因【${record.wrongLaw}】误判被【${record.ghostName}】以【${record.abilities.join("、")}】抹杀；虽身死，但你的图鉴与规则笔记成为后来者参照的残页。</div>
+      </div>
+    </div>
+  `;
+}
+
+function openNoYouFutureModal() {
+  if (!state.lastDeath) { alert("尚未死亡，无法观测。"); return; }
+  document.getElementById("infoModalTitle").textContent = "没有你的未来";
+  document.getElementById("infoModalBody").innerHTML = buildNoYouFuture(state.lastDeath);
+  document.getElementById("infoModal").classList.remove("hidden");
+}
+
+function rebirthNextGen() {
+  const nextGen = state.gen + 1;
+  const keepInsight = state.afterlifeInsight;
+  const keepDeath = state.deathCount;
+  const keepBestiary = state.bestiary;
+  const keepLogs = state.logs;
+  document.getElementById("deathContainer").innerHTML = "";
+  document.getElementById("createScreen").classList.remove("hidden");
+  document.getElementById("mainLayout").classList.add("hidden");
+  document.getElementById("inpName").value = state.name + "·后裔";
+  updateComboPreview();
+
+  // 暂存跨代数据
+  window.__crossGen = { nextGen, keepInsight, keepDeath, keepBestiary, keepLogs };
+  alert(`进入第${nextGen}代：保留彼岸洞察 Lv.${keepInsight} 与图鉴成就。请在创建界面选择新的出身、年代与本命鬼能力，不同选择将导向不同杨间成神线与结局！`);
+}// =========================================================
+// 段10：音乐占位、初始化、跨代数据挂载
+// =========================================================
+let musicPlaying = false;
+let audioCtx = null;
+let droneOsc = null;
+
+function toggleMusic() {
+  const btn = document.getElementById("btnMusic");
+  if (!musicPlaying) {
     try {
-      var mod = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-      var client = mod.createClient(SUPABASE_URL, SUPABASE_ANON);
-      onlineChannel = client.channel('room-' + room);
-
-      onlineChannel.on('broadcast', { event: 'action' }, function(payload) {
-        var m = payload.payload;
-        if (m && m.nick !== onlineNick) {
-          addLog('【联机】' + m.nick + '：' + m.text, 'good');
-        }
-      });
-
-      onlineChannel.subscribe(function(status) {
-        $('onlineTag').textContent =
-          status === 'SUBSCRIBED' ? '房间 ' + room + ' 已连接' : '连接中';
-      });
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      droneOsc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      droneOsc.type = "sine";
+      droneOsc.frequency.value = 68;
+      gain.gain.value = 0.025;
+      droneOsc.connect(gain);
+      gain.connect(audioCtx.destination);
+      droneOsc.start();
+      musicPlaying = true;
+      btn.textContent = "🎵 音乐：开";
     } catch (e) {
-      $('onlineTag').textContent = '联机失败';
+      btn.textContent = "🎵 音乐不可用";
     }
-  }
-
-  function broadcastAction(text) {
-    if (!onlineChannel) return;
-    onlineChannel.send({
-      type: 'broadcast',
-      event: 'action',
-      payload: {
-        nick: onlineNick,
-        text: text
-      }
-    }).catch(function() {});
-  }
-  </script><script>
-  var G = null;
-  var scene = null;
-  var sideMode = 'notes';
-  var gameTimer = null;
-
-  function eraMod() {
-    if (!G) return 0;
-    return G.era === '复苏初期' ? -1 : (G.era === '规则常态' ? 1 : 0);
-  }
-
-  function addLog(msg, type) {
-    if (!G) return;
-    G.log.unshift({
-      msg: msg,
-      type: type || ''
-    });
-    if (G.log.length > 80) G.log.pop();
-  }
-
-  function clampStats() {
-    if (!G) return;
-
-    ['规则理解', '平衡', '体力'].forEach(function(k) {
-      G.stats[k] = clamp(Math.round(G.stats[k]), 0, 100);
-    });
-
-    G.stats.黄金 = clamp(Math.round(G.stats.黄金 * 10) / 10, 0, 99);
-    G.stats.鬼复苏 = clamp(Math.round(G.stats.鬼复苏), 0, 100);
-
-    if (G.cash == null) G.cash = 0;
-    G.cash = Math.max(0, Math.round(G.cash));
-    if (G.containers == null) G.containers = 0;
-    if (!G.items) G.items = { 纸人: 0, 红绳: 0, 铜钱: 0, 拼图: 0 };
-    ['纸人', '红绳', '铜钱', '拼图'].forEach(function(k) {
-      if (G.items[k] == null) G.items[k] = 0;
-      G.items[k] = Math.max(0, Math.round(G.items[k]));
-    });
-
-    if (!G.myGhost) G.myGhost = 'none';
-    ensureEcon(false);
-  }
-
-  function addNote(ghostName, law) {
-    if (!G) return;
-    var key = ghostName + '｜' + law;
-    if (G.notes.indexOf(key) === -1) {
-      G.notes.push(key);
+  } else {
+    if (droneOsc) {
+      try { droneOsc.stop(); } catch (e) {}
+      droneOsc = null;
     }
+    musicPlaying = false;
+    btn.textContent = "🎵 音乐";
   }
+}
 
-  function rankName() {
-    if (!G) return '普通人';
-    if (G.sealed >= 20) return '顶级平衡者';
-    if (G.sealed >= 12) return '高级平衡者';
-    if (G.sealed >= 7) return '中级平衡者';
-    if (G.sealed >= 3) return '初级平衡者';
-    if (G.sealed >= 1 || G.notes.length >= 1) return '接触者';
-    return '普通人';
-  }
-
-  function myGhost() {
-    if (!G) return MY_GHOSTS.none;
-    return MY_GHOSTS[G.myGhost] || MY_GHOSTS.none;
-  }
-
-  /* ========== 思考时间与暴露计时 ========== */
-  function stopGameTimer() {
-    if (gameTimer) {
-      clearInterval(gameTimer);
-      gameTimer = null;
-    }
-  }
-
-  function isAnyModalOpen() {
-    return (
-      $('deathModal').classList.contains('on') ||
-      $('locModal').classList.contains('on') ||
-      $('econModal').classList.contains('on')
-    );
-  }
-
-  function startGameTimer() {
-    stopGameTimer();
-
-    gameTimer = setInterval(function() {
-      if (!G || !G.alive || !scene) return;
-      if (document.hidden || isAnyModalOpen()) return;
-      if (scene.resolved) return;
-      if (scene.stage !== 'encounter') return;
-
-      if (scene.exposed) {
-        scene.exposeLeft = Math.max(0, scene.exposeLeft - 1);
-
-        if (scene.exposeLeft <= 0) {
-          triggerGhostAmbush();
-          return;
-        }
-      } else {
-        scene.thinkLeft = Math.max(0, scene.thinkLeft - 1);
-
-        if (scene.thinkLeft <= 0) {
-          triggerExposed('思考过久，鬼已察觉你的存在！');
-          return;
-        }
-      }
-
-      updateTimerUI();
-    }, 1000);
-  }
-
-  function thinkTimeForScene() {
-    var base = 40 + (G ? G.stats.规则理解 * 0.5 : 0) - (scene ? scene.danger * 2 : 0);
-    if (myGhost().passive === 'insight') base += 10;
-    return Math.round(clamp(base, 25, 90));
-  }
-
-  function triggerExposed(text) {
-    if (!scene || scene.resolved) return;
-
-    scene.exposed = true;
-    scene.exposeLeft = Math.round(clamp(18 - scene.danger * 1.5, 8, 18));
-    scene.danger = clamp(scene.danger + 1, 1, 6);
-
-    G.stats.鬼复苏 += 6;
-
-    addLog(
-      '【被鬼发现】' +
-      text +
-      ' 进入暴露应变时间 ' +
-      scene.exposeLeft +
-      ' 秒，危险+1。',
-      'warn'
-    );
-
-    clampStats();
+// 补丁：覆盖 enterSandbox 以支持跨代继承与更多组合差异结局
+const _baseEnterSandbox = enterSandbox;
+enterSandbox = function() {
+  _baseEnterSandbox();
+  if (window.__crossGen) {
+    state.gen = window.__crossGen.nextGen;
+    state.afterlifeInsight = window.__crossGen.keepInsight;
+    state.deathCount = window.__crossGen.keepDeath;
+    state.bestiary = window.__crossGen.keepBestiary;
+    state.logs = window.__crossGen.keepLogs;
+    addLog(`【转生】进入第${state.gen}代，继承彼岸洞察Lv.${state.afterlifeInsight}。`);
     renderAll();
   }
-
-  function triggerGhostAmbush() {
-    if (!scene || scene.resolved) return;
-
-    var dmg = 22 + scene.danger * 4;
-    if (scene.ghost.power.effect === 'fail_heavy') dmg += 8;
-
-    G.stats.体力 -= dmg;
-    G.stats.鬼复苏 += 14 + scene.danger * 3;
-
-    addLog(
-      '【暴露超时】鬼直接按杀人规律出手！体力-' +
-      dmg +
-      '，鬼复苏大幅上升。',
-      'warn'
-    );
-
-    scene.exposed = false;
-    scene.exposeLeft = 0;
-    scene.thinkLeft = Math.max(10, Math.round(scene.thinkLeft * 0.5));
-
-    clampStats();
-
-    if (checkDeath()) return;
-
-    renderAll();
+  // 根据出身/年代/本命鬼给予专属世界线微调
+  if (state.era === "规则常态" && state.origin === "幸存者旁支") {
+    state.world.oldAccounts += 8;
+    state.world.yangJianDivinity += 5;
+    addLog("【特殊因果】幸存者旁支在规则常态下提前接触旧账，杨间成神线大幅推进！");
   }
-
-  function updateTimerUI() {
-    if (!scene || scene.stage !== 'encounter' || scene.resolved) return;
-
-    var box = $('timerBox');
-    var fill = $('timerFill');
-    var label = $('timerLabel');
-    var val = $('timerVal');
-
-    if (!box || !fill || !label || !val) return;
-
-    if (scene.exposed) {
-      box.classList.add('exposed');
-      var maxEx = Math.max(1, scene.exposeMax || 18);
-      var pctEx = clamp((scene.exposeLeft / maxEx) * 100, 0, 100);
-
-      label.textContent = '⚠ 已被发现 · 暴露应变剩余';
-      val.textContent = scene.exposeLeft + ' 秒';
-      fill.className = 'timer-fill danger';
-      fill.style.width = pctEx + '%';
-    } else {
-      box.classList.remove('exposed');
-      var maxTh = Math.max(1, scene.thinkMax || 45);
-      var pctTh = clamp((scene.thinkLeft / maxTh) * 100, 0, 100);
-
-      label.textContent = '潜伏思考剩余时间';
-      val.textContent = scene.thinkLeft + ' 秒';
-      fill.className = 'timer-fill';
-      fill.style.width = pctTh + '%';
-    }
+  if (state.ghostKey.includes("棺材钉") || state.ghostKey.includes("鬼邮局") || state.ghostKey.includes("柴刀")) {
+    state.world.yangJianDivinity += 6;
+    state.world.kingOrgThreat = Math.max(0, state.world.kingOrgThreat - 8);
+    addLog("【高阶本命因果】你的本命鬼与旧账/源头高度契合，对杨间成神线产生直接影响。");
   }
-
-  /* ========== 开始与重置 ========== */
-  function startGame() {
-    var name = $('nameInput').value.trim() || '无名者';
-    var title = $('titleInput').value.trim();
-    var gender = $('genderSelect').value;
-    var age = parseInt($('ageInput').value || '24', 10) || 24;
-    var origin = $('originSelect').value;
-    var era = $('eraSelect').value;
-    var myGhostId = $('myGhostSelect').value;
-    var look = $('lookInput').value.trim();
-    var habit = $('habitInput').value.trim();
-    var room = $('roomInput').value.trim();
-    var nick = $('nickInput').value.trim() || name;
-    var o = ORIGINS[origin] || ORIGINS['普通学生'];
-
-    G = {
-      name: name,
-      origin: origin,
-      era: era,
-      gen: 1,
-      turn: 0,
-      sealed: 0,
-      alive: true,
-      containers: 0,
-      quest: null,
-      questDone: 0,
-      blackBuys: 0,
-      seen: [],
-      ach: [],
-      cash: o.cash,
-      items: {
-        纸人: origin === '孤儿/善堂' ? 1 : 0,
-        红绳: origin === '规则学徒' ? 1 : 0,
-        铜钱: origin === '黄金家庭' ? 2 : 0,
-        拼图: 0
-      },
-      myGhost: myGhostId,
-      stats: {
-        规则理解: o.stats[0],
-        平衡: o.stats[1],
-        黄金: o.stats[2],
-        体力: o.stats[3],
-        鬼复苏: o.stats[4]
-      },
-      notes: [],
-      log: [],
-      profile: {
-        gender: gender,
-        age: age,
-        title: title,
-        look: look,
-        habit: habit
-      },
-      econ: {
-        bankGold: 0,
-        rep: origin === '组织相关' ? 20 :
-             origin === '黄金家庭' ? 25 :
-             origin === '正行商家' ? 30 :
-             origin === '孤儿/善堂' ? 5 : 10,
-        debt: 0,
-        debtDue: 0,
-        marketMult: 1,
-        goldRate: 360,
-        trend: '平稳',
-        lastTurn: -1
-      }
-    };
-
-    if (myGhostId === 'eye') G.stats.规则理解 += 10;
-    if (myGhostId === 'shadow' || myGhostId === 'hand') G.stats.平衡 += 8;
-    if (myGhostId === 'hair') G.stats.体力 = clamp(G.stats.体力 + 5, 0, 100);
-    if (myGhostId === 'cry') G.stats.规则理解 += 5;
-
-    scene = null;
-
-    $('simSetup').style.display = 'none';
-    $('simGame').style.display = 'grid';
-
-    addLog(
-      '【第1代】' +
-      name +
-      (title ? '（' + title + '）' : '') +
-      '，' +
-      gender +
-      '，' +
-      age +
-      '岁，' +
-      origin +
-      '，踏入' +
-      era +
-      '。'
-    );
-
-    addLog('本命鬼：' + myGhost().name + ' · 能力：' + myGhost().power + '。');
-
-    if (look) addLog('外貌：' + look);
-    if (habit) addLog('习惯：' + habit);
-
-    initOnline(room, nick);
-    onTurnEconomy();
-    afterAction();
+  if (state.origin === "黄金家庭") {
+    state.world.yangJianHumanity += 4;
   }
-
-  function resetGame() {
-    if (!confirm('确定清空存档重新开始？')) return;
-
-    stopGameTimer();
-    localStorage.removeItem(SAVE_KEY);
-
-    G = null;
-    scene = null;
-
-    $('deathModal').classList.remove('on');
-    $('locModal').classList.remove('on');
-    $('econModal').classList.remove('on');
-
-    $('simGame').style.display = 'none';
-    $('simSetup').style.display = 'flex';
-  }
-
-  /* ========== 进入地点与调查 ========== */
-  function enterLoc(id) {
-    if (!G || !G.alive) return;
-
-    if (scene && !scene.resolved) {
-      G.stats.鬼复苏 += 1;
-      G.stats.体力 = Math.max(1, G.stats.体力 - 1);
-      addLog('匆忙离开【' + scene.loc.name + '】，鬼复苏+1。', 'warn');
-      clampStats();
-      if (checkDeath()) return;
-    }
-
-    var loc = null;
-    for (var i = 0; i < LOCS.length; i++) {
-      if (LOCS[i].id === id) {
-        loc = LOCS[i];
-        break;
-      }
-    }
-
-    if (!loc) return;
-
-    var gid = loc.ghosts[Math.floor(Math.random() * loc.ghosts.length)];
-    var ghost = GHOSTS[gid];
-    var trueLaw = ghost.laws[Math.floor(Math.random() * ghost.laws.length)];
-    var allLaws = [];
-
-    Object.keys(GHOSTS).forEach(function(k) {
-      GHOSTS[k].laws.forEach(function(l) {
-        allLaws.push(l);
-      });
-    });
-
-    var distract = allLaws.filter(function(l) {
-      return l !== trueLaw;
-    }).sort(function() {
-      return Math.random() - 0.5;
-    }).slice(0, 2);
-
-    var options = [
-      { t: trueLaw, correct: true },
-      { t: distract[0], correct: false },
-      { t: distract[1], correct: false }
-    ].sort(function() {
-      return Math.random() - 0.5;
-    });
-
-    var danger = clamp(loc.risk + eraMod() + Math.floor(G.turn / 20), 1, 6);
-    var known = G.notes.indexOf(ghost.name + '｜' + trueLaw) !== -1;
-    var eliminated = [];
-
-    if (!known && G.stats.规则理解 >= 35) {
-      for (var j = 0; j < options.length; j++) {
-        if (!options[j].correct) {
-          eliminated.push(j);
-          break;
-        }
-      }
-    }
-
-    if (G.seen.indexOf(ghost.name) === -1) {
-      G.seen.push(ghost.name);
-    }
-
-    G.turn++;
-
-    scene = {
-      stage: 'investigate',
-      loc: loc,
-      ghost: ghost,
-      trueLaw: trueLaw,
-      surface: ghost.clues[Math.floor(Math.random() * ghost.clues.length)],
-      deepClue: ghost.clues[1] || ghost.clues[0],
-      danger: danger,
-      options: options,
-      eliminated: eliminated,
-      known: known,
-      resolved: false,
-      claimed: false,
-      prepared: false,
-      saved: false,
-      powerUsed: false,
-      exposed: false,
-      thinkLeft: 0,
-      thinkMax: 0,
-      exposeLeft: 0,
-      exposeMax: 0
-    };
-
-    addLog(
-      '进入【' +
-      loc.name +
-      '】外围，尚未直接触发「' +
-      ghost.name +
-      '」。对面鬼能力：' +
-      ghost.power.name +
-      '。'
-    );
-
-    stopGameTimer();
-    onTurnEconomy();
-    afterAction();
-  }
-
-  function investigate(mode) {
-    if (!scene || scene.stage !== 'investigate') return;
-
-    var gp = scene.ghost.power;
-
-    if (mode === 'observe') {
-      var rate = clamp(35 + G.stats.规则理解 * 0.5 - scene.danger * 4, 15, 90);
-      if (myGhost().passive === 'insight') rate += 10;
-      if (gp.effect === 'insight_penalty') rate -= 15;
-      if (gp.effect === 'insight_risk') rate -= 10;
-
-      var r = rnd(100);
-      var ok = r <= rate;
-
-      addLog('谨慎观察现场：' + r + '/' + Math.round(rate) + ' → ' + (ok ? '成功' : '失败'), ok ? 'good' : 'warn');
-
-      if (ok) {
-        G.stats.规则理解 += 3;
-
-        if (!scene.known) {
-          for (var i = 0; i < scene.options.length; i++) {
-            if (!scene.options[i].correct && scene.eliminated.indexOf(i) === -1) {
-              scene.eliminated.push(i);
-              break;
-            }
-          }
-        }
-
-        addLog('观察有效，已排除一条错误规律。', 'good');
-      } else {
-        G.stats.体力 -= 6;
-        scene.danger = clamp(scene.danger + 1, 1, 6);
-        addLog('观察时被鬼察觉，危险+1，体力-6。', 'warn');
-      }
-    }
-
-    if (mode === 'probe') {
-      if ((G.items.铜钱 || 0) < 1 && G.stats.黄金 < 3) {
-        addLog('缺少铜钱或黄金，无法探测。', 'warn');
-        renderAll();
-        return;
-      }
-
-      if ((G.items.铜钱 || 0) >= 1) {
-        G.items.铜钱--;
-        addLog('消耗1枚铜钱进行灵异探测。');
-      } else {
-        G.stats.黄金 = Math.round((G.stats.黄金 - 3) * 10) / 10;
-        addLog('消耗3克黄金进行探测。');
-      }
-
-      var pRate = clamp(55 + G.stats.规则理解 * 0.3 - scene.danger * 5, 20, 92);
-      if (myGhost().passive === 'insight') pRate += 10;
-      if (gp.effect === 'insight_penalty') pRate -= 15;
-
-      var pr = rnd(100);
-
-      if (pr <= pRate) {
-        scene.known = true;
-        addNote(scene.ghost.name, scene.trueLaw);
-        G.stats.规则理解 += 5;
-        addLog('探测成功，确认规律：' + scene.trueLaw, 'good');
-      } else {
-        G.stats.鬼复苏 += 8;
-        addLog('探测遭到反噬，鬼复苏+8。', 'warn');
-      }
-    }
-
-    if (mode === 'trap') {
-      if ((G.items.红绳 || 0) < 1) {
-        addLog('缺少红绳，无法布置陷阱。', 'warn');
-        renderAll();
-        return;
-      }
-
-      G.items.红绳--;
-      scene.prepared = true;
-      scene.danger = clamp(scene.danger - 1, 1, 6);
-      addLog('布置红绳陷阱，危险-1，遭遇后可用诱饵路线。', 'good');
-    }
-
-    if (mode === 'rush') {
-      scene.danger = clamp(scene.danger + 1, 1, 6);
-      addLog('直接深入现场，危险+1，但可能发现更多物资。', 'warn');
-      enterEncounter();
-      return;
-    }
-
-    if (mode === 'leave') {
-      scene = null;
-      addLog('暗中撤退，未惊动鬼。');
-      afterAction();
-      return;
-    }
-
-    enterEncounter();
-  }
-
-  function enterEncounter() {
-    if (!scene) return;
-
-    scene.stage = 'encounter';
-    scene.exposed = false;
-    scene.thinkMax = thinkTimeForScene();
-    scene.thinkLeft = scene.thinkMax;
-    scene.exposeMax = Math.round(clamp(18 - scene.danger * 1.5, 8, 18));
-    scene.exposeLeft = 0;
-
-    addLog('正面遭遇「' + scene.ghost.name + '」！潜伏思考时间 ' + scene.thinkLeft + ' 秒。', 'warn');
-
-    startGameTimer();
-    afterAction();
-  }
-
-  function leaveResolved() {
-    stopGameTimer();
-    scene = null;
-    afterAction();
-  }
-
-  /* ========== 概率计算 ========== */
-  function goldCost() {
-    if (!scene) return 0;
-    var cost = 8 + scene.danger * 2;
-    if (myGhost().passive === 'seal') cost -= 3;
-    return Math.max(5, cost);
-  }
-
-  function goldChance() {
-    if (!scene) return 0;
-    var c = 60 + G.stats.规则理解 * 0.1 + G.stats.平衡 * 0.15 +
-      ((G.containers || 0) > 0 ? 20 : 0) - scene.danger * 5;
-
-    if (myGhost().passive === 'seal' || myGhost().passive === 'balance') c += 20;
-    if (scene.ghost.power.effect === 'gold_penalty') c -= 15;
-
-    return clamp(c, 25, 96);
-  }
-
-  function balanceChance() {
-    if (!scene) return 0;
-    var c = 25 + G.stats.平衡 * 0.8 - scene.danger * 5;
-    if (myGhost().passive === 'balance') c += 20;
-    if (scene.ghost.power.effect === 'balance_penalty') c -= 15;
-    return clamp(c, 10, 92);
-  }
-
-  function trickChance() {
-    if (!scene) return 0;
-    var c = 20 + G.stats.规则理解 * 0.45 - scene.danger * 4;
-    if (myGhost().passive === 'trick') c += 25;
-    return clamp(c, 10, 88);
-  }
-
-  function rescueChance() {
-    if (!scene) return 0;
-    var c = 25 + G.stats.体力 * 0.35 - scene.danger * 5;
-    if (myGhost().passive === 'escape') c += 25;
-    if (scene.ghost.power.effect === 'rescue_penalty') c -= 15;
-    return clamp(c, 10, 85);
-  }
-
-  /* ========== 我的鬼主动能力 ========== */
-  function useMyGhostPower() {
-    if (!scene || scene.powerUsed || scene.resolved) return;
-    if (scene.stage !== 'encounter') return;
-
-    if (G.myGhost === 'none') {
-      addLog('你尚未驾驭任何鬼，没有灵异能力可用。', 'warn');
-      renderAll();
-      return;
-    }
-
-    scene.powerUsed = true;
-
-    if (G.myGhost === 'eye') {
-      G.stats.鬼复苏 += 10;
-
-      if (!scene.known) {
-        scene.known = true;
-        addNote(scene.ghost.name, scene.trueLaw);
-        G.stats.规则理解 += 6;
-        addLog('你动用鬼眼，眼眶渗血，强行看清杀人规律：' + scene.trueLaw, 'good');
-      } else {
-        scene.danger = clamp(scene.danger - 1, 1, 6);
-        G.stats.黄金 += 3;
-        addLog('鬼眼窥破弱点：危险-1，并找出3克黄金。', 'good');
-      }
-    }
-
-    if (G.myGhost === 'shadow') {
-      G.stats.鬼复苏 += 12;
-      scene.danger = clamp(scene.danger - 1, 1, 6);
-      G.stats.平衡 += 4;
-      addLog('无头鬼影探出，暂时压制对面鬼：危险-1，平衡+4。', 'good');
-    }
-
-    if (G.myGhost === 'hand') {
-      G.stats.鬼复苏 += 14;
-      var rate = clamp(35 + G.stats.平衡 * 0.7 + G.stats.规则理解 * 0.2 - scene.danger * 5, 15, 90);
-      var r = rnd(100);
-      addLog('鬼手强行抓取：' + r + '/' + Math.round(rate) + ' → ' + (r <= rate ? '成功' : '失败'), r <= rate ? 'good' : 'warn');
-
-      if (r <= rate) {
-        scene.resolved = true;
-        G.sealed++;
-        G.stats.规则理解 += 4;
-        addLog('鬼手抓住「' + scene.ghost.name + '」并封入容器。', 'good');
-      } else {
-        G.stats.体力 -= 18;
-        G.stats.鬼复苏 += 10;
-        addLog('鬼手被规则弹开，体力-18，复苏上升。', 'warn');
-      }
-    }
-
-    if (G.myGhost === 'hair') {
-      G.stats.鬼复苏 += 9;
-      scene.danger = clamp(scene.danger - 1, 1, 6);
-      scene.resolved = true;
-      G.stats.黄金 += 4;
-      addLog('黑发如潮缠住鬼魂，你趁机撤离并回收4克黄金。', 'good');
-    }
-
-    if (G.myGhost === 'cry') {
-      G.stats.鬼复苏 += 11;
-      scene.danger = clamp(scene.danger - 1, 1, 6);
-      G.stats.规则理解 += 4;
-      addLog('灵异哭声回荡，对面鬼短暂混乱内斗：危险-1，规则理解+4。', 'good');
-    }
-
-    afterAction();
-  }
-
-  /* ========== 外勤任务 ========== */
-  function bumpQuest(type) {
-    if (!G.quest || G.quest.type !== type) return;
-
-    G.quest.cur++;
-
-    if (G.quest.cur >= G.quest.target) {
-      if (G.quest.type === 'seal') {
-        G.stats.黄金 += 15;
-        G.containers++;
-      }
-      if (G.quest.type === 'investigate') {
-        G.stats.黄金 += 10;
-        G.items.铜钱++;
-      }
-      if (G.quest.type === 'rescue') {
-        G.stats.黄金 += 12;
-        G.items.纸人++;
-      }
-
-      G.stats.规则理解 += 5;
-      G.stats.鬼复苏 = Math.max(0, G.stats.鬼复苏 - 5);
-      G.questDone++;
-
-      addLog('【外勤完成】获得对应奖励。', 'good');
-      G.quest = null;
-    }
-  }
-
-  /* ========== 遭遇策略 ========== */
-  function chooseLaw(i) {
-    if (!scene || scene.stage !== 'encounter' || scene.resolved || scene.known) return;
-    if (scene.eliminated.indexOf(i) !== -1) return;
-
-    if (scene.options[i].correct) {
-      scene.known = true;
-      addNote(scene.ghost.name, scene.trueLaw);
-      G.stats.规则理解 += 5;
-      G.stats.鬼复苏 = Math.max(0, G.stats.鬼复苏 - 3);
-      addLog('推断正确：' + scene.trueLaw + '。已记入规则笔记。', 'good');
-      bumpQuest('investigate');
-    } else {
-      scene.eliminated.push(i);
-      var dmg = 12 + (scene.ghost.power.effect === 'fail_heavy' ? 8 : 0);
-      G.stats.体力 -= dmg;
-      G.stats.鬼复苏 += 10 + scene.danger * 2;
-      addLog('推断错误，触发规则反噬！体力-' + dmg + '，鬼复苏上升。', 'warn');
-
-      if (!scene.exposed) {
-        triggerExposed('规律选错，鬼已经发现你了！');
-        return;
-      }
-    }
-
-    afterAction();
-  }
-
-  function doObey() {
-    if (!scene || scene.resolved) return;
-
-    var rate = scene.known ? 95 : clamp(10 + G.stats.规则理解 * 0.35 - scene.danger * 4, 5, 55);
-    if (myGhost().passive === 'insight' && !scene.known) rate += 10;
-
-    var r = rnd(100);
-    var ok = r <= rate;
-
-    addLog('遵守规律撤离：' + r + '/' + Math.round(rate) + ' → ' + (ok ? '成功' : '失败'), ok ? 'good' : 'warn');
-
-    if (ok) {
-      scene.resolved = true;
-      G.stats.规则理解 += scene.known ? 3 : 5;
-
-      if (scene.known) {
-        G.stats.鬼复苏 = Math.max(0, G.stats.鬼复苏 - 2);
-        G.stats.黄金 = Math.round((G.stats.黄金 + 2) * 10) / 10;
-        addLog('严格按规律行动，安全脱离，并回收2克黄金。', 'good');
-      } else {
-        G.stats.鬼复苏 += 3;
-        addLog('凭直觉避开杀人规律，惊险脱身。', 'good');
-      }
-    } else {
-      var d = 20 + (scene.ghost.power.effect === 'fail_heavy' ? 8 : 0);
-      G.stats.体力 -= d;
-      G.stats.鬼复苏 += 12 + scene.danger * 3;
-      addLog('触发禁忌，规则反噬！体力-' + d + '，鬼复苏大涨。', 'warn');
-
-      if (!scene.exposed) {
-        triggerExposed('撤离失败，鬼锁定了你的位置！');
-        return;
-      }
-    }
-
-    afterAction();
-  }
-
-  function doGold() {
-    if (!scene || scene.resolved) return;
-
-    var cost = goldCost();
-    if (G.stats.黄金 < cost) {
-      addLog('黄金不足，需要' + cost + '克。', 'warn');
-      renderAll();
-      return;
-    }
-
-    G.stats.黄金 = Math.round((G.stats.黄金 - cost) * 10) / 10;
-
-    var usedC = false;
-    if ((G.containers || 0) > 0) {
-      G.containers--;
-      usedC = true;
-    }
-
-    var rate = Math.round(goldChance());
-    var r = rnd(100);
-    var ok = r <= rate;
-
-    addLog('黄金封锁（耗' + cost + '克' + (usedC ? '+容器' : '') + '）：' + r + '/' + rate + ' → ' + (ok ? '成功' : '失败'), ok ? 'good' : 'warn');
-
-    if (ok) {
-      scene.resolved = true;
-      G.sealed++;
-      G.stats.规则理解 += 3;
-      G.stats.鬼复苏 = Math.max(0, G.stats.鬼复苏 - 4);
-      addLog('关押「' + scene.ghost.name + '」。累计关押' + G.sealed + '。', 'good');
-      bumpQuest('seal');
-    } else {
-      G.stats.体力 -= 10;
-      G.stats.鬼复苏 += 10;
-      addLog('黄金容器出现裂隙，封锁失败！', 'warn');
-
-      if (!scene.exposed) {
-        triggerExposed('容器失灵，鬼已发现你的位置！');
-        return;}
-      }
-
-      afterAction();
-    }
-
-    function doBalance() {
-      if (!scene || scene.resolved) return;
-
-      var rate = Math.round(balanceChance());
-      var r = rnd(100);
-      var ok = r <= rate;
-
-      addLog('以鬼制鬼压制：' + r + '/' + rate + ' → ' + (ok ? '成功' : '失败'), ok ? 'good' : 'warn');
-
-      if (ok) {
-        scene.resolved = true;
-        G.sealed++;
-        G.stats.平衡 += 5;
-        G.stats.规则理解 += 3;
-        G.stats.鬼复苏 += 10 + scene.danger * 2;
-        addLog('压制「' + scene.ghost.name + '」成功，但体内复苏加快。', 'warn');
-        bumpQuest('seal');
-      } else {
-        G.stats.体力 -= 16;
-        G.stats.平衡 = Math.max(0, G.stats.平衡 - 4);
-        G.stats.鬼复苏 += 20 + scene.danger * 3;
-        addLog('平衡失控，体内鬼反噬！', 'warn');
-
-        if (!scene.exposed) {
-          triggerExposed('压制失败，鬼发现你了！');
-          return;
-        }
-      }
-
-      afterAction();
-    }
-
-    function doTrick() {
-      if (!scene || scene.resolved) return;
-
-      var rate = Math.round(trickChance());
-      var r = rnd(100);
-      var ok = r <= rate;
-
-      addLog('设局祸水东引：' + r + '/' + rate + ' → ' + (ok ? '成功' : '失败'), ok ? 'good' : 'warn');
-
-      if (ok) {
-        scene.resolved = true;
-        G.stats.规则理解 += 6;
-        G.stats.黄金 = Math.round((G.stats.黄金 + 6) * 10) / 10;
-        G.stats.鬼复苏 = Math.max(0, G.stats.鬼复苏 - 4);
-        addLog('成功将鬼引入对家布局，获得6克黄金并脱身。', 'good');
-      } else {
-        G.stats.体力 -= 15;
-        G.stats.鬼复苏 += 15;
-        scene.danger = clamp(scene.danger + 1, 1, 6);
-        addLog('布局失败，鬼被激怒，危险+1。', 'warn');
-
-        if (!scene.exposed) {
-          triggerExposed('设局失败，鬼循着痕迹找到了你！');
-          return;
-        }
-      }
-
-      afterAction();
-    }
-
-    function doRescue() {
-      if (!scene || scene.resolved || scene.saved) return;
-
-      var rate = Math.round(rescueChance());
-      var r = rnd(100);
-      var ok = r <= rate;
-
-      addLog('抢救现场幸存者：' + r + '/' + rate + ' → ' + (ok ? '成功' : '失败'), ok ? 'good' : 'warn');
-      scene.saved = true;
-
-      if (ok) {
-        G.stats.黄金 = Math.round((G.stats.黄金 + 8) * 10) / 10;
-        G.items.纸人 = (G.items.纸人 || 0) + 1;
-        G.stats.规则理解 += 4;
-        G.stats.鬼复苏 += 6;
-        addLog('成功救下幸存者，获得8克黄金与1个替死纸人。', 'good');
-        bumpQuest('rescue');
-      } else {
-        G.stats.体力 -= 18;
-        G.stats.鬼复苏 += 12;
-        addLog('救援失败，鬼魂暴走，体力-18，鬼复苏上升。', 'warn');
-
-        if (!scene.exposed) {
-          triggerExposed('救援失败，惊动了鬼！');
-          return;
-        }
-      }
-
-      afterAction();
-    }
-
-    function doBait() {
-      if (!scene || scene.resolved) return;
-
-      var hasPaper = (G.items.纸人 || 0) > 0;
-      var hasTrap = scene.prepared;
-
-      if (!hasPaper && !hasTrap) {
-        addLog('没有替死纸人，也没有布置陷阱。', 'warn');
-        renderAll();
-        return;
-      }
-
-      if (hasPaper) {
-        G.items.纸人--;
-        var gold = 3;
-        if (scene.ghost.power.effect === 'bait_penalty') gold = 1;
-        G.stats.黄金 = Math.round((G.stats.黄金 + gold) * 10) / 10;
-        scene.resolved = true;
-        addLog('留下替死纸人作诱饵，安全撤离并带走' + gold + '克黄金。', 'good');
-      } else {
-        scene.prepared = false;
-        G.stats.规则理解 += 4;
-        G.stats.黄金 = Math.round((G.stats.黄金 + 5) * 10) / 10;
-        scene.resolved = true;
-        addLog('红绳陷阱成功引开鬼，回收现场5克黄金。', 'good');
-      }
-
-      afterAction();
-    }
-
-    function doDesperado() {
-      if (!scene || scene.resolved) return;
-
-      var rate = clamp(12 + G.stats.体力 * 0.25 - scene.danger * 7, 5, 55);
-      if (myGhost().passive === 'balance') rate += 8;
-
-      var r = rnd(100);
-      var ok = r <= rate;
-
-      addLog('强闯赌命：' + r + '/' + Math.round(rate) + ' → ' + (ok ? '成功' : '失败'), ok ? 'good' : 'warn');
-
-      if (ok) {
-        scene.resolved = true;
-        G.sealed++;
-        G.items.拼图 = (G.items.拼图 || 0) + 1;
-        G.stats.规则理解 += 8;
-        G.stats.鬼复苏 += 12;
-        addLog('强行切入鬼域核心，获得1块残缺拼图并脱身。', 'good');
-      } else {
-        G.stats.体力 -= 28;
-        G.stats.鬼复苏 += 24 + scene.danger * 3;
-        addLog('强闯失败，被杀人规律正面冲击！体力-28，鬼复苏暴增。', 'warn');
-
-        if (!scene.exposed) {
-          triggerExposed('强闯暴露了你的位置，鬼已锁定你！');
-          return;
-        }
-      }
-
-      afterAction();
-    }
-
-    function doRetreat() {
-      if (!scene || scene.resolved) return;
-
-      var cost = 2;
-      var rev = 1;
-
-      if (scene.ghost.power.effect === 'retreat_penalty') cost += 2;
-      if (scene.ghost.power.effect === 'retreat_drain') cost += 3;
-      if (myGhost().passive === 'escape') cost = Math.max(1, cost - 2);
-
-      G.stats.体力 = Math.max(1, G.stats.体力 - cost);
-      G.stats.鬼复苏 += rev;
-
-      stopGameTimer();
-      scene = null;
-
-      addLog('放弃现场，退回街区。体力-' + cost + '，鬼复苏+' + rev + '。', 'warn');
-      afterAction();
-    }
-
-    function rest() {
-      if (scene) return;
-
-      G.stats.体力 = clamp(G.stats.体力 + 10, 0, 100);
-      G.stats.鬼复苏 += 2;
-      G.turn++;
-
-      addLog('在街区休整：体力+10，鬼复苏+2。');
-      onTurnEconomy();
-      afterAction();
-    }
-
-    /* ========== 黑市快捷按钮（也可在组织领配额） ========== */
-    function claimQuota() {
-      if (!scene || scene.loc.id !== 'l4' || !scene.resolved || scene.claimed) return;
-
-      scene.claimed = true;
-      G.stats.黄金 = Math.round((G.stats.黄金 + 8) * 10) / 10;
-      G.stats.鬼复苏 += 2;
-
-      addLog('领取组织外勤配额：黄金+8，鬼复苏+2。', 'good');
-      afterAction();
-    }
-
-    function acceptQuest() {
-      if (!G || G.quest) {
-        addLog('当前已有外勤任务。', 'warn');
-        renderAll();
-        return;
-      }
-
-      var types = ['seal', 'investigate', 'rescue'];
-      var t = types[Math.floor(Math.random() * types.length)];
-
-      if (t === 'seal') {
-        G.quest = { type: 'seal', target: 2, cur: 0, txt: '关押2只厉鬼' };
-      }
-      if (t === 'investigate') {
-        G.quest = { type: 'investigate', target: 2, cur: 0, txt: '洞察记录2条规律' };
-      }
-      if (t === 'rescue') {
-        G.quest = { type: 'rescue', target: 1, cur: 0, txt: '抢救1名现场幸存者' };
-      }
-
-      addLog('接取组织外勤任务：' + G.quest.txt + '。');
-      afterAction();
-    }
-
-    function afterAction() {
-      if (!G) return;
-
-      clampStats();
-      if (checkDeath()) return;
-
-      if (G.sealed >= 1 && G.ach.indexOf('初次关押') === -1) {
-        G.ach.push('初次关押');
-        addLog('【成就】初次关押', 'good');
-      }
-
-      if (G.notes.length >= 1 && G.ach.indexOf('初窥规律') === -1) {
-        G.ach.push('初窥规律');
-        addLog('【成就】初窥规律', 'good');
-      }
-
-      if ((G.items.拼图 || 0) >= 1 && G.ach.indexOf('拼图持有者') === -1) {
-        G.ach.push('拼图持有者');
-        addLog('【成就】拼图持有者', 'good');
-      }
-
-      renderAll();
-    }
-
-    function checkDeath() {
-      if (!G) return false;
-
-      if (G.stats.体力 <= 0) {
-        die('体力归零，被规则吞噬');
-        return true;
-      }
-
-      if (G.stats.鬼复苏 >= 100) {
-        die('体内厉鬼完全复苏，成了新的鬼');
-        return true;
-      }
-
-      return false;
-    }
-
-    function die(reason) {
-      stopGameTimer();
-      G.alive = false;
-
-      addLog('角色死亡：' + reason + '。触发继承。', 'warn');
-
-      G.deathReason = '<b style="color: var(--red);">死因：</b>' + reason;
-      G.deathStats =
-        '存活回合：<b>' + G.turn +
-        '</b> · 累计关押：<b>' + G.sealed +
-        '</b> · 第<b>' + G.gen +
-        '</b>代 · 规律<b>' + G.notes.length +
-        '</b>条';
-
-      G.inheritText =
-        '继承者保留六成笔记、55%规则理解、45%平衡、40%黄金与30%容器、40%现金、80%金库，鬼复苏重置为12。';
-
-      $('deathReason').innerHTML = G.deathReason;
-      $('deathStats').innerHTML = G.deathStats;
-      $('inheritInfo').textContent = G.inheritText;
-      $('heirInput').value = '';
-      $('deathModal').classList.add('on');
-
-      renderAll();
-      saveGame();
-    }
-
-    function doInherit() {
-      if (!G) return;
-
-      ensureEcon(false);
-
-      var name = $('heirInput').value.trim() || ('继承者·第' + (G.gen + 1) + '代');
-      var prev = G.stats;
-      var keep = G.notes.length ? Math.max(1, Math.round(G.notes.length * 0.6)) : 0;
-      var prevItems = G.items || {};
-
-      var preCash = G.cash || 0;
-      var preBank = (G.econ && G.econ.bankGold) || 0;
-      var preRep = (G.econ && G.econ.rep) || 0;
-      var preDebt = (G.econ && G.econ.debt) || 0;
-
-      G.gen++;
-      G.name = name;
-      G.alive = true;
-
-      G.stats = {
-        规则理解: Math.max(18, Math.round(prev.规则理解 * 0.55)),
-        平衡: Math.max(8, Math.round(prev.平衡 * 0.45)),
-        黄金: Math.round(prev.黄金 * 0.4 * 10) / 10,
-        体力: 80,
-        鬼复苏: 12
-      };
-
-      G.containers = Math.floor((G.containers || 0) * 0.3);
-      G.items = {
-        纸人: Math.floor((prevItems.纸人 || 0) * 0.4),
-        红绳: Math.floor((prevItems.红绳 || 0) * 0.4),
-        铜钱: Math.floor((prevItems.铜钱 || 0) * 0.5),
-        拼图: prevItems.拼图 || 0
-      };
-
-      G.cash = Math.round(preCash * 0.4);
-      G.econ.bankGold = Math.round(preBank * 0.8 * 10) / 10;
-      G.econ.rep = Math.max(0, Math.round(preRep * 0.6));
-      G.econ.debt = Math.round(preDebt * 0.5);
-      if (G.econ.debt > 0) G.econ.debtDue = G.turn + 15;
-
-      G.notes = G.notes.slice(-keep);
-      G.quest = null;
-      scene = null;
-
-      $('deathModal').classList.remove('on');
-
-      addLog(
-        '【第' + G.gen + '代】' +
-        name +
-        '继承遗产、道具与' +
-        G.notes.length +
-        '条规则笔记。现金保留40%，金库保留80%，债务保留50%。'
-      );
-
-      afterAction();
-    }
-  </script><script>
-    /* ========== 经济与 NPC 交易 ========== */
-    var econNpcId = 'chen';
-    var econMode = 'buy';
-    var econMsgText = '';
-
-    function setEconMsg(text) {
-      econMsgText = text || '';
-      var el = $('econMsg');
-      if (el) el.textContent = econMsgText;
-    }
-
-    function ensureEcon(forceReset) {
-      if (!G) return;
-
-      if (!G.econ || forceReset) {
-        var origin = G.origin || '普通学生';
-        var rep =
-          origin === '组织相关' ? 20 :
-          origin === '黄金家庭' ? 25 :
-          origin === '正行商家' ? 30 :
-          origin === '孤儿/善堂' ? 5 : 10;
-
-        G.econ = {
-          bankGold: 0,
-          rep: rep,
-          debt: 0,
-          debtDue: 0,
-          marketMult: 1,
-          goldRate: 360,
-          trend: '平稳',
-          lastTurn: -1
-        };
-      }
-
-      if (G.econ.bankGold == null) G.econ.bankGold = 0;
-      if (G.econ.rep == null) G.econ.rep = 10;
-      if (G.econ.debt == null) G.econ.debt = 0;
-      if (G.econ.debtDue == null) G.econ.debtDue = 0;
-      if (G.econ.marketMult == null) G.econ.marketMult = 1;
-      if (G.econ.goldRate == null) G.econ.goldRate = 360;
-      if (G.econ.trend == null) G.econ.trend = '平稳';
-      if (G.econ.lastTurn == null) G.econ.lastTurn = -1;
-
-      if (G.cash == null) {
-        var o = ORIGINS[G.origin] || ORIGINS['普通学生'];
-        G.cash = o.cash;
-      }
-    }
-
-    function refreshMarket() {
-      if (!G) return;
-      ensureEcon(false);
-
-      G.econ.marketMult = Math.round((0.8 + Math.random() * 0.5) * 100) / 100;
-      G.econ.goldRate = Math.round(300 + Math.random() * 200);
-
-      var trends = ['平稳', '偏紧', '抢购', '黑市整顿', '黄金波动'];
-      G.econ.trend = trends[Math.floor(Math.random() * trends.length)];
-
-      if (G.econ.trend === '抢购') {
-        G.econ.marketMult = Math.round(G.econ.marketMult * 1.18 * 100) / 100;
-      }
-
-      if (G.econ.trend === '黑市整顿') {
-        G.econ.marketMult = Math.round(G.econ.marketMult * 1.12 * 100) / 100;
-      }
-
-      addLog(
-        '【黑市行情】倍率 ' +
-        G.econ.marketMult.toFixed(2) +
-        '，黄金汇率 ' +
-        G.econ.goldRate +
-        ' 元/克，趋势：' +
-        G.econ.trend +
-        '。'
-      );
-
-      var roll = rnd(100);
-
-      if (roll <= 10) {
-        G.econ.goldRate = Math.round(G.econ.goldRate * 1.25);
-        addLog('【事件】黄金价格突然上涨，当前 ' + G.econ.goldRate + ' 元/克。', 'good');
-      } else if (roll <= 18) {
-        G.econ.rep = Math.max(0, G.econ.rep - 1);
-        addLog('【事件】黑市查出假货，整体信誉略降。', 'warn');
-      }
-    }
-
-    function onTurnEconomy() {
-      if (!G) return;
-      ensureEcon(false);
-
-      if (G.turn === G.econ.lastTurn) return;
-      G.econ.lastTurn = G.turn;
-
-      refreshMarket();
-
-      if (G.econ.debt > 0 && G.turn > G.econ.debtDue) {
-        G.econ.rep = Math.max(0, G.econ.rep - 3);
-        G.stats.鬼复苏 += 3;
-
-        var take = Math.min(G.econ.debt, 200);
-
-        if (G.cash >= take) {
-          G.cash -= take;
-          G.econ.debt -= take;
-          addLog('【催债】现金被划走 ' + take + ' 元，鬼复苏+3。', 'warn');
-        } else if (G.econ.bankGold > 0) {
-          var gTake = Math.min(1, G.econ.bankGold);
-          G.econ.bankGold = Math.round((G.econ.bankGold - gTake) * 10) / 10;
-          G.econ.debt = Math.max(0, G.econ.debt - Math.round(gTake * G.econ.goldRate * 0.85));
-          addLog('【催债】金库黄金被划走抵债，鬼复苏+3。', 'warn');
-        } else {
-          addLog('【催债】还不上钱，黑市信誉下降，鬼复苏+3。', 'warn');
-        }
-      }
-    }
-
-    function npcDiscountMultiplier() {
-      if (!G) return 1;
-      ensureEcon(false);
-
-      if (G.econ.rep >= 60) return 0.9;
-      if (G.econ.rep >= 30) return 0.95;
-      return 1;
-    }
-
-    function calcNpcBuyPrice(npc, item) {
-      if (!G) return null;
-      ensureEcon(false);
-
-      if (npc.repReq && G.econ.rep < npc.repReq) return null;
-
-      if (item.dynamic === 'buyGold') {
-        return Math.round(G.econ.goldRate * 1.15);
-      }
-
-      var price = item.base * G.econ.marketMult * npcDiscountMultiplier();
-
-      if (item.currency === 'cash') {
-        return Math.max(1, Math.round(price / 10) * 10);
-      }
-
-      return Math.max(1, Math.round(price));
-    }
-
-    function calcNpcSellPrice(npc, item) {
-      if (!G) return null;
-      ensureEcon(false);
-
-      if (item.dynamic === 'sellGold') {
-        return Math.round(G.econ.goldRate * 0.85);
-      }
-
-      if (item.dynamic === 'sellNote') {
-        return 0;
-      }
-
-      var price = item.base;
-
-      if (item.currency === 'cash') {
-        return Math.max(1, Math.round(price / 10) * 10);
-      }
-
-      return Math.max(1, Math.round(price));
-    }
-
-    function openEcon(npcId) {
-      if (!G) {
-        alert('请先创建角色再进入交易系统。');
-        return;
-      }
-
-      ensureEcon(false);
-      econNpcId = npcId || econNpcId || 'chen';
-      econMsgText = '';
-      renderEconModal();
-      $('econModal').classList.add('on');
-    }
-
-    function closeEcon() {
-      $('econModal').classList.remove('on');
-    }
-
-    function switchEconNpc(id) {
-      if (!NPCS[id]) return;
-      econNpcId = id;
-      econMode = 'buy';
-      econMsgText = '';
-      renderEconModal();
-    }
-
-    function switchEconMode(mode) {
-      econMode = mode;
-      econMsgText = '';
-      renderEconModal();
-    }
-
-    /* ========== NPC 交易操作 ========== */
-    function npcBuy(itemId) {
-      try {
-        if (!G || !G.alive) return;
-        ensureEcon(false);
-
-        var npc = NPCS[econNpcId];
-        if (!npc || !npc.buy) return;
-
-        var item = null;
-        for (var i = 0; i < npc.buy.length; i++) {
-          if (npc.buy[i].id === itemId) {
-            item = npc.buy[i];
-            break;
-          }
-        }
-
-        if (!item) return;
-
-        var price = calcNpcBuyPrice(npc, item);
-
-        if (price === null) {
-          setEconMsg('黑市信誉不足，NPC 拒绝接待。');
-          renderEconModal();
-          return;
-        }
-
-        if (item.currency === 'cash') {
-          if (G.cash < price) {
-            setEconMsg('现金不足，需要 ' + price + ' 元。');
-            renderEconModal();
-            return;
-          }
-          G.cash -= price;
-        } else {
-          if (G.stats.黄金 < price) {
-            setEconMsg('黄金不足，需要 ' + price + ' 克。');
-            renderEconModal();
-            return;
-          }
-          G.stats.黄金 = Math.round((G.stats.黄金 - price) * 10) / 10;
-        }
-
-        applyNpcGood(itemId);
-
-        G.econ.rep += 1;
-        clampStats();
-
-        addLog(
-          '向【' +
-          npc.name +
-          '】购买「' +
-          item.name +
-          '」，花费 ' +
-          price +
-          (item.currency === 'cash' ? ' 元' : ' 克黄金') +
-          '。',
-          'good'
-        );
-
-        setEconMsg('购买成功：' + item.name);
-        afterAction();
-        renderEconModal();
-      } catch (e) {
-        setEconMsg('交易出现异常，已自动拦截。');
-        renderEconModal();
-      }
-    }
-
-    function applyNpcGood(id) {
-      if (!G) return;
-
-      if (id === 'energy') {
-        G.stats.体力 = clamp(G.stats.体力 + 12, 0, 100);
-      }
-
-      if (id === 'medkit') {
-        G.stats.体力 = clamp(G.stats.体力 + 25, 0, 100);
-        G.stats.鬼复苏 = Math.max(0, G.stats.鬼复苏 - 2);
-      }
-
-      if (id === 'medkitOrg') {
-        G.stats.体力 = clamp(G.stats.体力 + 35, 0, 100);
-        G.stats.鬼复苏 = Math.max(0, G.stats.鬼复苏 - 5);
-      }
-
-      if (id === 'talisman') {
-        if (Math.random() < 0.5) {
-          G.stats.规则理解 = clamp(G.stats.规则理解 + 2, 0, 100);
-          addLog('平安符似乎有点效果，规则理解+2。', 'good');
-        } else {
-          G.stats.鬼复苏 += 2;
-          addLog('买到假平安符，鬼复苏+2。', 'warn');
-        }
-      }
-
-      if (id === 'intel') {
-        if (scene && !scene.known) {
-          scene.known = true;
-          addNote(scene.ghost.name, scene.trueLaw);
-          addLog('街面情报：确认当前鬼规律。', 'good');
-        } else {
-          var missing = [];
-
-          Object.keys(GHOSTS).forEach(function(k) {
-            var g = GHOSTS[k];
-            g.laws.forEach(function(l) {
-              if (G.notes.indexOf(g.name + '｜' + l) === -1) {
-                missing.push({ g: g, l: l });
-              }
-            });
-          });
-
-          if (!missing.length) {
-            addLog('没有更多新规律可买。');
-          } else {
-            var pick = missing[Math.floor(Math.random() * missing.length)];
-            addNote(pick.g.name, pick.l);
-            addLog('买到情报：「' + pick.g.name + '」— ' + pick.l, 'good');
-          }
-        }
-      }
-
-      if (id === 'archive') {
-        G.stats.规则理解 = clamp(G.stats.规则理解 + 3, 0, 100);
-      }
-
-      if (id === 'coin') {
-        G.items.铜钱 = (G.items.铜钱 || 0) + 1;
-      }
-
-      if (id === 'rope') {
-        G.items.红绳 = (G.items.红绳 || 0) + 1;
-      }
-
-      if (id === 'paper' || id === 'paperCash') {
-        G.items.纸人 = (G.items.纸人 || 0) + 1;
-      }
-
-      if (id === 'container' || id === 'containerOrg') {
-        G.containers = (G.containers || 0) + 1;
-      }
-
-      if (id === 'suppress' || id === 'suppressOrg') {
-        G.stats.鬼复苏 = Math.max(0, G.stats.鬼复苏 - 15);
-      }
-
-      if (id === 'gold1') {
-        if (G.stats.黄金 < 99) {
-          G.stats.黄金 = Math.round((G.stats.黄金 + 1) * 10) / 10;
-        } else {
-          G.econ.bankGold = Math.round((G.econ.bankGold + 1) * 10) / 10;
-          addLog('随身黄金已满，1克黄金自动存入金库。');
-        }
-      }
-    }
-
-    function npcSell(itemId) {
-      try {
-        if (!G || !G.alive) return;
-        ensureEcon(false);
-
-        var npc = NPCS[econNpcId];
-        if (!npc || !npc.sell) return;
-
-        var item = null;
-        for (var i = 0; i < npc.sell.length; i++) {
-          if (npc.sell[i].id === itemId) {
-            item = npc.sell[i];
-            break;
-          }
-        }
-
-        if (!item) return;
-
-        if (item.dynamic === 'sellGold') {
-          if (G.stats.黄金 < 1) {
-            setEconMsg('随身黄金不足 1 克。');
-            renderEconModal();
-            return;
-          }
-
-          var gain = Math.round(G.econ.goldRate * 0.85);
-          G.stats.黄金 = Math.round((G.stats.黄金 - 1) * 10) / 10;
-          G.cash += gain;
-          G.econ.rep += 1;
-          clampStats();
-          addLog('卖出 1 克黄金，获得 ' + gain + ' 元。', 'good');
-          setEconMsg('卖出 1 克黄金，获得 ' + gain + ' 元。');
-          afterAction();
-          renderEconModal();
-          return;
-        }
-
-        if (item.dynamic === 'sellNote') {
-          sellRuleNoteUI();
-          return;
-        }
-
-        var price = calcNpcSellPrice(npc, item);
-
-        if (itemId === 'rope') {
-          if ((G.items.红绳 || 0) < 1) return setEconMsg('没有红绳。');
-          G.items.红绳--;
-        }
-
-        if (itemId === 'paper') {
-          if ((G.items.纸人 || 0) < 1) return setEconMsg('没有替死纸人。');
-          G.items.纸人--;
-        }
-
-        if (itemId === 'coin') {
-          if ((G.items.铜钱 || 0) < 1) return setEconMsg('没有古铜钱。');
-          G.items.铜钱--;
-        }
-
-        if (itemId === 'container') {
-          if ((G.containers || 0) < 1) return setEconMsg('没有黄金容器。');
-          G.containers--;
-        }
-
-        if (itemId === 'fragment' || itemId === 'fragmentOrg') {
-          if ((G.items.拼图 || 0) < 1) return setEconMsg('没有残缺拼图。');
-          if (!confirm('确定卖掉残缺拼图？')) return;
-          G.items.拼图--;
-          if (itemId === 'fragmentOrg') G.econ.rep += 3;
-        }
-
-        if (item.currency === 'cash') {
-          G.cash += price;
-        } else {
-          G.stats.黄金 = Math.round((G.stats.黄金 + price) * 10) / 10;
-
-          if (G.stats.黄金 > 99) {
-            G.econ.bankGold = Math.round((G.econ.bankGold + (G.stats.黄金 - 99)) * 10) / 10;
-            G.stats.黄金 = 99;
-            addLog('随身黄金超限，多余部分自动存入金库。');
-          }
-        }
-
-        G.econ.rep += 1;
-        clampStats();
-
-        addLog(
-          '向【' +
-          npc.name +
-          '】卖出「' +
-          item.name +
-          '」，获得 ' +
-          price +
-          (item.currency === 'cash' ? ' 元' : ' 克黄金') +
-          '。',
-          'good'
-        );
-
-        setEconMsg('卖出成功：' + item.name);
-        afterAction();
-        renderEconModal();
-      } catch (e) {
-        setEconMsg('交易出现异常，已自动拦截。');
-        renderEconModal();
-      }
-    }
-
-    function sellRuleNoteUI() {
-      if (!G || !G.notes.length) {
-        setEconMsg('没有可出售的规则笔记。');
-        renderEconModal();
-        return;
-      }
-
-      var lines = G.notes.map(function(n, idx) {
-        return (idx + 1) + '. ' + n.replace('｜', '：');
-      }).join('\n');
-
-      var num = prompt('输入要卖掉的笔记序号：\n' + lines, '1');
-      if (!num) return;
-
-      var idx = parseInt(num, 10) - 1;
-
-      if (isNaN(idx) || idx < 0 || idx >= G.notes.length) {
-        setEconMsg('序号无效。');
-        renderEconModal();
-        return;
-      }
-
-      var note = G.notes[idx];
-      if (!confirm('确定卖掉这条笔记？\n' + note)) return;
-
-      var gain = Math.round((700 + Math.random() * 800) / 100) * 100;
-      G.notes.splice(idx, 1);
-      G.cash += gain;
-      G.econ.rep += 2;
-
-      addLog('卖掉规则笔记，获得 ' + gain + ' 元，信誉+2。', 'good');
-      setEconMsg('已卖出笔记，获得 ' + gain + ' 元。');
-      afterAction();
-      renderEconModal();
-    }
-
-    /* ========== 钱庄操作 ========== */
-    function bankDeposit() {
-      if (!G) return;
-      ensureEcon(false);
-
-      var input = $('bankAmount');
-      var amount = parseFloat(input && input.value ? input.value : '0');
-
-      if (!amount || amount <= 0) {
-        setEconMsg('请输入正确数量。');
-        return;
-      }
-
-      amount = Math.round(amount * 10) / 10;
-
-      if (G.stats.黄金 < amount) {
-        setEconMsg('随身黄金不足。');
-        return;
-      }
-
-      G.stats.黄金 = Math.round((G.stats.黄金 - amount) * 10) / 10;
-      G.econ.bankGold = Math.round((G.econ.bankGold + amount) * 10) / 10;
-
-      addLog('存入金库 ' + amount + ' 克黄金。', 'good');
-      setEconMsg('已存入 ' + amount + ' 克。');
-      afterAction();
-      renderEconModal();
-    }
-
-    function bankWithdraw() {
-      if (!G) return;
-      ensureEcon(false);
-
-      var input = $('bankAmount');
-      var amount = parseFloat(input && input.value ? input.value : '0');
-
-      if (!amount || amount <= 0) {
-        setEconMsg('请输入正确数量。');
-        return;
-      }
-
-      amount = Math.round(amount * 10) / 10;
-
-      if (G.econ.bankGold < amount) {
-        setEconMsg('金库黄金不足。');
-        return;
-      }
-
-      var space = 99 - G.stats.黄金;
-
-      if (space <= 0) {
-        setEconMsg('随身黄金已达上限 99 克。');
-        return;
-      }
-
-      var take = Math.min(amount, space);
-      G.econ.bankGold = Math.round((G.econ.bankGold - take) * 10) / 10;
-      G.stats.黄金 = Math.round((G.stats.黄金 + take) * 10) / 10;
-
-      addLog('从金库取出 ' + take + ' 克黄金。', 'good');
-      setEconMsg('已取出 ' + take + ' 克。');
-      afterAction();
-      renderEconModal();
-    }
-
-    function takeLoanCash() {
-      if (!G) return;
-      ensureEcon(false);
-
-      var limit = Math.max(500, (10 + G.econ.rep * 150) - G.econ.debt);
-
-      if (limit < 500) {
-        setEconMsg('债务过高，拒绝借款。');
-        return;
-      }
-
-      var amount = Math.min(1000, limit);
-      G.cash += amount;
-      G.econ.debt += Math.round(amount * 1.3);
-      G.econ.debtDue = G.turn + 15;
-
-      addLog('借入 ' + amount + ' 元，15回合后需还 ' + Math.round(amount * 1.3) + ' 元。', 'warn');
-      setEconMsg('已借入 ' + amount + ' 元。');
-      afterAction();
-      renderEconModal();
-    }
-
-    function takeLoanGold() {
-      if (!G) return;
-      ensureEcon(false);
-
-      if (G.econ.debt > 3000) {
-        setEconMsg('债务过高，拒绝借黄金。');
-        return;
-      }
-
-      if (G.stats.黄金 < 99) {
-        G.stats.黄金 = Math.round((G.stats.黄金 + 5) * 10) / 10;
-      } else {
-        G.econ.bankGold = Math.round((G.econ.bankGold + 5) * 10) / 10;
-      }
-
-      var debtAdd = Math.round(5 * G.econ.goldRate * 1.5);
-      G.econ.debt += debtAdd;
-      G.econ.debtDue = G.turn + 15;
-
-      addLog('借入 5 克黄金，债务+' + debtAdd + '元。', 'warn');
-      setEconMsg('已借入 5 克黄金。');
-      afterAction();
-      renderEconModal();
-    }
-
-    function repayCash() {
-      if (!G) return;
-      ensureEcon(false);
-
-      if (G.econ.debt <= 0) {
-        setEconMsg('没有债务。');
-        return;
-      }
-
-      var input = $('repayAmount');
-      var amount = parseInt(input && input.value ? input.value : '0', 10);
-
-      if (!amount || amount <= 0) {
-        amount = Math.min(G.cash, G.econ.debt);
-      }
-
-      amount = Math.min(amount, G.cash, G.econ.debt);
-
-      if (amount <= 0) {
-        setEconMsg('现金不足，无法还款。');
-        return;
-      }
-
-      G.cash -= amount;
-      G.econ.debt -= amount;
-
-      if (G.econ.debt <= 0) {
-        G.econ.debt = 0;
-        G.econ.rep += 2;
-        addLog('还清债务，信誉+2。', 'good');
-      } else {
-        addLog('偿还 ' + amount + ' 元债务。');
-      }
-
-      setEconMsg('已还款 ' + amount + ' 元。');
-      afterAction();
-      renderEconModal();
-    }
-
-    function exchangeGoldToCash() {
-      if (!G) return;
-      ensureEcon(false);
-
-      if (G.stats.黄金 < 1) {
-        setEconMsg('随身黄金不足 1 克。');
-        return;
-      }
-
-      var gain = Math.round(G.econ.goldRate * 0.85);
-      G.stats.黄金 = Math.round((G.stats.黄金 - 1) * 10) / 10;
-      G.cash += gain;
-
-      addLog('卖出 1 克黄金，换得 ' + gain + ' 元。');
-      setEconMsg('卖出 1 克黄金，获得 ' + gain + ' 元。');
-      afterAction();
-      renderEconModal();
-    }
-
-    function exchangeCashToGold() {
-      if (!G) return;
-      ensureEcon(false);
-
-      var cost = Math.round(G.econ.goldRate * 1.15);
-
-      if (G.cash < cost) {
-        setEconMsg('现金不足，需要 ' + cost + ' 元。');
-        return;
-      }
-
-      G.cash -= cost;
-
-      if (G.stats.黄金 < 99) {
-        G.stats.黄金 = Math.round((G.stats.黄金 + 1) * 10) / 10;
-      } else {
-        G.econ.bankGold = Math.round((G.econ.bankGold + 1) * 10) / 10;
-      }
-
-      addLog('用 ' + cost + ' 元买入 1 克黄金。');
-      setEconMsg('买入 1 克黄金成功。');
-      afterAction();
-      renderEconModal();
-    }
-
-    /* ========== 渲染交易弹窗 ========== */
-    function renderEconModal() {
-      if (!G) return;
-      ensureEcon(false);
-
-      var npc = NPCS[econNpcId] || NPCS.chen;
-
-      $('econAssets').innerHTML =
-        '现金：<b>' + G.cash + '</b> 元<br>' +
-        '随身黄金：<b>' + G.stats.黄金.toFixed(1) + '</b> 克<br>' +
-        '金库黄金：<b>' + G.econ.bankGold.toFixed(1) + '</b> 克<br>' +
-        '黑市信誉：<b>' + G.econ.rep + '</b><br>' +
-        '黄金汇率：<b>' + G.econ.goldRate + '</b> 元/克<br>' +
-        '行情倍率：<b>' + G.econ.marketMult.toFixed(2) + '</b>（' + G.econ.trend + '）<br>' +
-        '债务：<b style="color:' + (G.econ.debt > 0 ? '#f0a0a0' : '#9bd6b3') + '">' +
-        Math.round(G.econ.debt) + '</b> 元' +
-        (G.econ.debt > 0 ? '（到期回合 ' + G.econ.debtDue + '）' : '');
-
-      $('econNpcDesc').textContent = npc.name + '：' + npc.desc;
-
-      $('econTabs').innerHTML = Object.keys(NPCS).map(function(id) {
-        return '<button class="econ-tab ' + (id === econNpcId ? 'on' : '') + '" onclick="switchEconNpc(\'' + id + '\')">' + NPCS[id].name.split(' · ')[0] + '</button>';
-      }).join('');
-
-      var body = $('econBody');
-
-      if (npc.special === 'bank') {
-        body.innerHTML =
-          '<div class="econ-tip">金库更安全：继承时金库保留 80%，随身黄金只保留 40%。随身黄金上限 99 克，超出自动存入金库。</div>' +
-          '<div class="econ-input-row">' +
-          '<input id="bankAmount" type="number" step="0.1" placeholder="黄金克数">' +
-          '<button class="econ-buy-btn blue" onclick="bankDeposit()">存入</button>' +
-          '<button class="econ-buy-btn" onclick="bankWithdraw()">取出</button>' +
-          '</div>' +
-          '<div class="econ-row"><div class="econ-row-info"><b>黄金换现金</b><small>卖出 1 克随身黄金，约得 ' + Math.round(G.econ.goldRate * 0.85) + ' 元</small></div><button class="econ-buy-btn" onclick="exchangeGoldToCash()">换钱</button></div>' +
-          '<div class="econ-row"><div class="econ-row-info"><b>现金买黄金</b><small>买入 1 克黄金，约需 ' + Math.round(G.econ.goldRate * 1.15) + ' 元</small></div><button class="econ-buy-btn blue" onclick="exchangeCashToGold()">买金</button></div>' +
-          '<div class="econ-row"><div class="econ-row-info"><b>借现金 1000 元</b><small>债务增加 1300 元，15回合到期</small></div><button class="econ-buy-btn red" onclick="takeLoanCash()">借款</button></div>' +
-          '<div class="econ-row"><div class="econ-row-info"><b>借黄金 5 克</b><small>折算债务约 ' + Math.round(5 * G.econ.goldRate * 1.5) + ' 元</small></div><button class="econ-buy-btn red" onclick="takeLoanGold()">借金</button></div>' +
-          '<div class="econ-input-row">' +
-        '<input id="repayAmount" type="number" placeholder="还款金额，留空还全部">' +
-          '<button class="econ-buy-btn blue" onclick="repayCash()">还款</button>' +
-          '</div>';
-        return;
-      }
-
-      if (npc.repReq && G.econ.rep < npc.repReq) {
-        body.innerHTML = '<div class="econ-tip">该 NPC 需要黑市信誉 ≥ ' + npc.repReq + ' 才接待。当前信誉：' + G.econ.rep + '</div>';
-        return;
-      }
-
-      var html =
-        '<div style="display:flex;gap:5px;flex:0 0 auto">' +
-        '<button class="econ-tab ' + (econMode === 'buy' ? 'on' : '') + '" onclick="switchEconMode(\'buy\')">购买</button>' +
-        '<button class="econ-tab ' + (econMode === 'sell' ? 'on' : '') + '" onclick="switchEconMode(\'sell\')">出售</button>' +
-        '</div>';
-
-      if (econMode === 'buy') {
-        html += (npc.buy || []).map(function(item) {
-          var price = calcNpcBuyPrice(npc, item);
-          var text = price === null ? '信誉不足' : (item.currency === 'cash' ? price + ' 元' : price + ' 克黄金');
-
-          return (
-            '<div class="econ-row">' +
-            '<div class="econ-row-info"><b>' + item.name + '</b><small>' + item.desc + '</small></div>' +
-            '<button class="econ-buy-btn ' + (price === null ? 'red' : '') + '" ' + (price === null ? 'disabled' : '') + ' onclick="npcBuy(\'' + item.id + '\')">' + text + '</button>' +
-            '</div>'
-          );
-        }).join('');
-      } else {
-        html += (npc.sell || []).map(function(item) {
-          var price = calcNpcSellPrice(npc, item);
-          var text = item.dynamic === 'sellNote' ? '选择笔记' : (item.currency === 'cash' ? price + ' 元' : price + ' 克黄金');
-
-          return (
-            '<div class="econ-row">' +
-            '<div class="econ-row-info"><b>' + item.name + '</b><small>' + item.desc + '</small></div>' +
-            '<button class="econ-buy-btn" onclick="npcSell(\'' + item.id + '\')">' + text + '</button>' +
-            '</div>'
-          );
-        }).join('');
-      }
-
-      body.innerHTML = html;
-    }
-
-    /* ========== 沙盘渲染 ========== */
-    function renderAll() {
-      if (!G) return;
-
-      clampStats();
-
-      var mg = myGhost();
-
-      $('charTitle').textContent = G.name + (G.profile.title ? ' · ' + G.profile.title : '') + ' · 第' + G.gen + '代';
-      $('charSub').textContent = G.origin + ' · ' + G.era + ' · ' + rankName() + ' · 本命：' + mg.name;
-
-      $('charCard').innerHTML =
-        (G.profile.gender || '未知') +
-        ' · ' +
-        (G.profile.age || '?') +
-        '岁' +
-        (G.profile.look ? ' · ' + G.profile.look : '') +
-        '<br><b style="color:#9cc6ee">我的鬼能力：' + mg.power + '</b> — ' + mg.desc;
-
-      var bars = [
-        ['体力', G.stats.体力, '#3f9d68'],
-        ['规则理解', G.stats.规则理解, '#4a86c9'],
-        ['平衡', G.stats.平衡, '#b8942e'],
-        ['黄金', G.stats.黄金, '#c9a227'],
-        ['鬼复苏', G.stats.鬼复苏, '#d64545']
-      ];
-
-      $('bars').innerHTML = bars.map(function(item) {
-        return (
-          '<div class="bar-row">' +
-          '<span>' + item[0] + '</span>' +
-          '<div class="bar"><i style="width:' + item[1] + '%;background:' + item[2] + '"></i></div>' +
-          '<b>' + item[1] + '</b>' +
-          '</div>'
-        );
-      }).join('');
-
-      $('charMeta').innerHTML =
-        '回合:<b>' + G.turn + '</b> 关押:<b>' + G.sealed + '</b><br>' +
-        '现金:<b>' + G.cash + '</b>元 金库:<b>' + G.econ.bankGold.toFixed(1) + '</b>克<br>' +
-        '容器:<b>' + (G.containers || 0) + '</b> 纸人:<b>' + (G.items.纸人 || 0) + '</b> ' +
-        '红绳:<b>' + (G.items.红绳 || 0) + '</b> 铜钱:<b>' + (G.items.铜钱 || 0) + '</b>' +
-        ((G.items.拼图 || 0) > 0 ? ' 拼图:<b>' + G.items.拼图 + '</b>' : '') +
-        '<br>信誉:<b>' + G.econ.rep + '</b>' +
-        (G.econ.debt > 0 ? ' 债务:<b style="color:#f0a0a0">' + Math.round(G.econ.debt) + '</b>' : '');
-
-      var locBtn = $('locPickBtn');
-      if (locBtn) {
-        locBtn.textContent = scene
-          ? '📍 当前：' + scene.loc.name + ' · 换地点'
-          : '📍 选择地点（100）';
-      }
-
-      var srv = '';
-
-      if (!scene) {
-        srv += '<button class="srv-btn blue" onclick="rest()">休整：体力+10 鬼复苏+2</button>';
-      } else if (scene.loc.id === 'l3') {
-        srv += '<button class="srv-btn" onclick="openEcon(\'chen\')">老陈杂货</button>';
-        srv += '<button class="srv-btn" onclick="openEcon(\'scar\')">刀疤黄金</button>';
-        srv += '<button class="srv-btn" onclick="openEcon(\'lin\')">林馆长档案</button>';
-        srv += '<button class="srv-btn" onclick="openEcon(\'zhao\')">赵半仙纸扎</button>';
-      } else if (scene.loc.id === 'l4') {
-        if (scene.resolved && !scene.claimed) {
-          srv += '<button class="srv-btn blue" onclick="claimQuota()">领配额 +8金</button>';
-        }
-
-        if (G.quest) {
-          srv += '<span class="srv-btn blue">任务：' + G.quest.cur + '/' + G.quest.target + '</span>';
-        } else {
-          srv += '<button class="srv-btn blue" onclick="acceptQuest()">接外勤任务</button>';
-        }
-
-        srv += '<button class="srv-btn" onclick="openEcon(\'zhou\')">周干事后勤</button>';
-      }
-
-      srv += '<button class="srv-btn" onclick="openEcon()">💰 全部 NPC 交易</button>';
-
-      $('serviceBar').innerHTML = srv;
-
-      var box = $('sceneBox');
-      var acts = $('actions');
-
-      if (!scene) {
-        box.innerHTML =
-          '<div class="scene-title">街区入口</div>' +
-          '<p class="clue-line">点击「选择地点」打开完整列表，或随机探索。进入后先调查，再遭遇鬼魂。</p>' +
-          '<p class="clue-line"><b>我的鬼：</b>' + mg.name + ' · ' + mg.power + '</p>' +
-          '<p class="clue-line"><b>提示：</b>地下黑市可找老陈/刀疤/林馆长/赵半仙交易；组织外勤找周干事；顶部「交易」可打开钱庄。</p>';
-        acts.innerHTML = '';
-      } else if (scene.stage === 'investigate') {
-        var gp = scene.ghost.power;
-
-        box.innerHTML =
-          '<div class="scene-title">' + scene.loc.icon + ' ' + scene.loc.name + ' · 外围调查</div>' +
-          '<div class="clue-line"><b>地点危险：</b>' + scene.danger + ' · 传闻鬼魂：「' + scene.ghost.name + '」</div>' +
-          '<div class="power-line"><b>对面鬼能力：</b>' + gp.name + ' — ' + gp.desc + '</div>' +
-          '<div class="clue-line"><b>表面痕迹：</b>' + scene.surface + '</div>' +
-          '<div class="myghost-line"><b>我的鬼：</b>' + mg.name + ' · ' + mg.power + ' — ' + mg.desc + '</div>' +
-          '<div class="choice-group"><div class="choice-title">选择调查方式（不同选择结果不同）</div>' +
-          '<button class="choice-btn good" onclick="investigate(\'observe\')"><b>谨慎观察现场</b><small>成功率 ' + Math.round(clamp(35 + G.stats.规则理解 * 0.5 - scene.danger * 4, 15, 90)) + '% · 成功排除错误规律；失败危险+1</small></button>' +
-          '<button class="choice-btn" onclick="investigate(\'probe\')"><b>灵异探测</b><small>消耗1铜钱或3克黄金 · 成功直接确认规律；失败鬼复苏+8</small></button>' +
-          '<button class="choice-btn" onclick="investigate(\'trap\')"><b>布置红绳陷阱</b><small>消耗1红绳 · 危险-1，遭遇后可用诱饵</small></button>' +
-          '<button class="choice-btn danger" onclick="investigate(\'rush\')"><b>直接深入现场</b><small>危险+1 · 跳过调查立即遭遇</small></button>' +
-          '<button class="choice-btn" onclick="investigate(\'leave\')"><b>暗中撤退</b><small>不惊动鬼，直接离开</small></button></div>';
-
-        acts.innerHTML = '<button class="act-btn" style="grid-column:1/-1" onclick="doRetreat()"><b>直接撤退回街区</b><small>按对面鬼能力计算消耗</small></button>';
-      } else {
-        var g = scene.ghost;
-        var gp2 = g.power;
-        var lawHtml = '';
-
-        if (scene.known) {
-          lawHtml = '<div class="law-box known"><b>已确认规律：</b>' + scene.trueLaw + '</div>';
-        } else {
-          var optsHtml = scene.options.map(function(o, i) {
-            var bad = scene.eliminated.indexOf(i) !== -1;
-            return '<button class="law-btn ' + (bad ? 'bad' : '') + '" ' + (bad ? 'disabled' : '') + ' onclick="chooseLaw(' + i + ')">' + (bad ? '✗ ' : '') + o.t + '</button>';
-          }).join('');
-
-          lawHtml =
-            '<div class="law-box"><b>杀人规律未知：</b>根据线索选一条（选错立刻被鬼发现）</div>' +
-            '<div class="choice-group">' + optsHtml + '</div>';
-        }
-
-        var timerHtml =
-          '<div id="timerBox" class="timer-box ' + (scene.exposed ? 'exposed' : '') + '">' +
-          '<div class="timer-row"><span id="timerLabel">' + (scene.exposed ? '⚠ 已被发现 · 暴露应变剩余' : '潜伏思考剩余时间') + '</span><span id="timerVal">' + (scene.exposed ? scene.exposeLeft + ' 秒' : scene.thinkLeft + ' 秒') + '</span></div>' +
-          '<div class="timer-track"><div id="timerFill" class="timer-fill ' + (scene.exposed ? 'danger' : '') + '" style="width:' + (scene.exposed ? 100 : 100) + '%"></div></div>' +
-          '</div>';
-
-        var ghostPowerUsed = (G.myGhost === 'none') || scene.powerUsed;
-
-        box.innerHTML =
-          '<div class="scene-title">' + scene.loc.icon + ' ' + scene.loc.name + ' · 遭遇「' + g.name + '」</div>' +
-          '<div class="clue-line"><b>危险：</b>' + scene.danger + ' · <b>线索：</b>' + scene.surface + '</div>' +
-          '<div class="clue-line"><b>深层线索：</b>' + scene.deepClue + '</div>' +
-          '<div class="power-line"><b>对面鬼能力：</b>' + gp2.name + ' — ' + gp2.desc + '</div>' +
-          '<div class="myghost-line"><b>我的鬼：</b>' + mg.name + ' · ' + mg.power + '（' + (scene.powerUsed ? '本场景已用' : '可用一次') + '）</div>' +
-          timerHtml +
-          lawHtml +
-          '<div class="choice-group"><div class="choice-title">选择应对策略（不同选择结果不同）</div>' +
-          '<button class="choice-btn good" onclick="useMyGhostPower()" ' + (ghostPowerUsed ? 'disabled' : '') + '><b>发动我的鬼能力：' + mg.power + '</b><small>' + (G.myGhost === 'none' ? '尚未驾驭本命鬼' : (scene.powerUsed ? '本场景已使用' : '主动发动能力，产生专属结果；消耗鬼复苏')) + '</small></button>' +
-          '<button class="choice-btn good" onclick="doObey()"><b>遵守规律·撤离</b><small>成功率 ' + (scene.known ? 95 : Math.round(clamp(10 + G.stats.规则理解 * 0.35 - scene.danger * 4, 5, 55))) + '% · 稳定活命，回收少量黄金</small></button>' +
-          '<button class="choice-btn" onclick="doGold()"><b>黄金容器封锁</b><small>耗 ' + goldCost() + ' 克' + ((G.containers || 0) > 0 ? '+容器' : '') + ' · 成功率 ' + Math.round(goldChance()) + '% · 成功关押</small></button>' +
-          '<button class="choice-btn danger" onclick="doBalance()"><b>以鬼制鬼·驾驭</b><small>成功率 ' + Math.round(balanceChance()) + '% · 成功关押但鬼复苏大涨；失败反噬</small></button>' +
-          '<button class="choice-btn" onclick="doTrick()"><b>祸水东引·设局</b><small>成功率 ' + Math.round(trickChance()) + '% · 成功拿黄金脱身；失败危险+1</small></button>' +
-          (!scene.saved ? '<button class="choice-btn" onclick="doRescue()"><b>抢救现场幸存者</b><small>成功率 ' + Math.round(rescueChance()) + '% · 成功得黄金+纸人；失败反噬</small></button>' : '') +
-          '<button class="choice-btn" onclick="doBait()"><b>诱饵撤退</b><small>消耗替死纸人或已布置红绳陷阱 · 安全撤离并拿黄金</small></button>' +
-          '<button class="choice-btn danger" onclick="doDesperado()"><b>强闯赌命·找拼图</b><small>低成功率 · 成功关押并得1块残缺拼图；失败重伤</small></button></div>';
-
-        if (scene.resolved) {
-          acts.innerHTML = '<button class="act-btn" style="grid-column:1/-1" onclick="leaveResolved()"><b>返回街区</b><small>选择下一处地点或休整</small></button>';
-        } else {
-          acts.innerHTML =
-            '<button class="act-btn" onclick="doRetreat()"><b>撤退回街区</b><small>按对面鬼能力计算消耗</small></button>' +
-            '<button class="act-btn" onclick="openEcon()"><b>交易/补给</b><small>打开 NPC 交易</small></button>';
-        }
-
-        updateTimerUI();
-      }
-
-      var noteList = $('noteList');
-
-      if (sideMode === 'codex') {
-        $('sideTitle').textContent = '图鉴与成就';
-        noteList.innerHTML =
-          '<div class="note-item">段位：<b style="color:var(--gold)">' + rankName() + '</b></div>' +
-          '<div class="note-item">已遇鬼：' + G.seen.length + '/100</div>' +
-          '<div class="note-item">成就：' + (G.ach.join(' / ') || '暂无') + '</div>';
-      } else {
-        $('sideTitle').textContent = '规则笔记';
-        noteList.innerHTML = G.notes.length
-          ? G.notes.map(function(n) {
-              return '<div class="note-item">' + n.replace('｜', '：') + '</div>';
-            }).join('')
-          : '<div style="color:var(--dim)">尚未记录规律。看线索推断、探测，或去林馆长/老陈处买情报。</div>';
-      }
-
-      $('logList').innerHTML = G.log.map(function(x) {
-        return '<div class="log-item ' + x.type + '">' + x.msg + '</div>';
-      }).join('');
-
-      saveGame();
-    }
-
-    function switchSide(mode) {
-      sideMode = mode;
-      renderAll();
-    }
-
-    function show(id) {
-      document.querySelectorAll('.view').forEach(function(v) {
-        v.classList.remove('on');
-      });
-      $(id).classList.add('on');
-    }
-
-    /* ========== 地点列表 ========== */
-    var locFilter = 'all';
-
-    function openLocPicker() {
-      $('locSearch').value = '';
-      renderLocList();
-      $('locModal').classList.add('on');
-    }
-
-    function closeLocPicker() {
-      $('locModal').classList.remove('on');
-    }
-
-    function setLocFilter(filter, btn) {
-      locFilter = filter;
-      document.querySelectorAll('#locFilter .fbtn').forEach(function(b) {
-        b.classList.toggle('on', b === btn);
-      });
-      renderLocList();
-    }
-
-    function renderLocList() {
-      var q = ($('locSearch').value || '').trim().toLowerCase();
-
-      var list = LOCS.filter(function(l) {
-        var ghostNames = l.ghosts.map(function(gid) {
-          var g = GHOSTS[gid];
-          return g ? g.name + ' ' + g.power.name : '';
-        }).join(' ');
-
-        var text = (l.name + ' ' + l.tip + ' ' + ghostNames).toLowerCase();
-
-        if (q && text.indexOf(q) === -1) return false;
-        if (locFilter === 'safe' && l.risk > 2) return false;
-        if (locFilter === 'mid' && (l.risk < 3 || l.risk > 4)) return false;
-        if (locFilter === 'high' && l.risk < 5) return false;
-
-        if (locFilter === 'key') {
-          var isKey =
-            l.id === 'l3' ||
-            l.id === 'l4' ||
-            l.id === 'l6' ||
-            l.name.indexOf('黑市') !== -1 ||
-            l.name.indexOf('组织') !== -1 ||
-            l.name.indexOf('关押') !== -1;
-
-          if (!isKey) return false;
-        }
-
-        return true;
-      });
-
-      if (!list.length) {
-        $('locList').innerHTML = '<div class="loc-empty">没有匹配的场景</div>';
-        return;
-      }
-
-      $('locList').innerHTML = list.map(function(l) {
-        var g = GHOSTS[l.ghosts[0]];
-        return (
-          '<button class="loc-row" onclick="pickLoc(\'' + l.id + '\')">' +
-          '<span class="loc-icon">' + l.icon + '</span>' +
-          '<span class="loc-info">' +
-          '<b>' + l.name + '</b>' +
-          '<small>危险 ' + l.risk + ' · ' + l.tip + (g ? ' · 常见：' + g.name + '（' + g.power.name + '）' : '') + '</small>' +
-          '</span>' +
-          '<span class="loc-enter">进入 ›</span>' +
-          '</button>'
-        );
-      }).join('');
-    }
-
-    function pickLoc(id) {
-      closeLocPicker();
-      enterLoc(id);
-    }
-
-    function randomExplore() {
-      if (!G || !G.alive) return;
-      var l = LOCS[Math.floor(Math.random() * LOCS.length)];
-      enterLoc(l.id);
-    }
-
-    /* ========== 存档 ========== */
-    function saveGame() {
-      if (!G) return;
-
-      try {
-        localStorage.setItem(
-          SAVE_KEY,
-          JSON.stringify({
-            G: G,
-            scene: scene
-          })
-        );
-      } catch (e) {}
-    }
-
-    function loadGame() {
-      try {
-        var raw = localStorage.getItem(SAVE_KEY);
-        if (!raw) return false;
-
-        var data = JSON.parse(raw);
-        if (!data || !data.G) return false;
-
-        G = data.G;
-        scene = data.scene || null;
-
-        ['notes', 'log', 'seen', 'ach'].forEach(function(k) {
-          if (!Array.isArray(G[k])) G[k] = [];
-        });
-
-        if (G.containers == null) G.containers = 0;
-        if (!G.profile) G.profile = {};
-        if (!G.items) G.items = { 纸人: 0, 红绳: 0, 铜钱: 0, 拼图: 0 };
-        if (!G.myGhost) G.myGhost = 'none';
-
-        ensureEcon(false);
-        clampStats();
-
-        $('simSetup').style.display = 'none';
-        $('simGame').style.display = 'grid';
-
-        if (scene && scene.stage === 'encounter' && !scene.resolved) {
-          if (!scene.thinkMax) scene.thinkMax = thinkTimeForScene();
-          if (!scene.thinkLeft) scene.thinkLeft = scene.thinkMax;
-          startGameTimer();
-        }
-
-        renderAll();
-
-        if (!G.alive) {
-          $('deathReason').innerHTML = G.deathReason || '';
-          $('deathStats').innerHTML = G.deathStats || '';
-          $('inheritInfo').textContent = G.inheritText || '';
-          $('deathModal').classList.add('on');
-        }
-
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    /* ========== 初始化 ========== */
-    renderWiki();
-
-    if (loadGame()) {
-      show('sim');
-    }
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(function() {});
-    }
-  </script>
+  evaluateGodOutcome();
+  renderAll();
+};
+
+// 初始化界面
+initGhostSelect();
+updateComboPreview();
+</script>
 </body>
 </html>
-  
