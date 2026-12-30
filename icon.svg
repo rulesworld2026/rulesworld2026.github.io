@@ -1,14 +1,7 @@
-"icons": [
-  {
-    "src": "./icon.png",
-    "sizes": "192x192",
-    "type": "image/png",
-    "purpose": "any maskable"
-  },
-  {
-    "src": "./icon.png",
-    "sizes": "512x512",
-    "type": "image/png",
-    "purpose": "any maskable"
-  }
-]
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#080b10"/>
+  <ellipse cx="256" cy="230" rx="118" ry="156" fill="#161f2b" stroke="#b8942e" stroke-width="12"/>
+  <ellipse cx="205" cy="212" rx="22" ry="36" fill="#d64545"/>
+  <ellipse cx="307" cy="212" rx="22" ry="36" fill="#d64545"/>
+  <text x="256" y="452" text-anchor="middle" fill="#b8942e" font-size="42" font-family="sans-serif" font-weight="700">规则沙盘</text>
+</svg>
